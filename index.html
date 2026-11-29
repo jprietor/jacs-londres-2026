@@ -849,7 +849,7 @@ const DAYS=[
 {id:'28',d:'2026-12-28',tab:'Lun 28',name:'Lunes 28 · Llegada',sub:'Vuelo, autobús y primera noche en Ilford',items:[
  {t:'16:05',p:'stn',v:'fly',h:'Vuelo Zaragoza → Stansted',x:'Llegada a las 17:15, hora de Londres. En Reino Unido es una hora menos que en España: el móvil cambia solo, el reloj de pulsera no.',tags:['ok:Comprado']},
  {t:'17:45',p:'stn',h:'Autobús Stansted → Stratford',x:'Sale de la estación de autobuses del aeropuerto, al salir de llegadas. Duración aproximada; mirad la hora exacta en el billete.',tags:['todo:Billete por comprar','chk:Revisar horario']},
- {t:'19:00',p:'str',v:'bus',h:'Stratford',x:'Bajad del autobús y entrad en la estación de tren.',a:'eliz'},
+ {t:'19:00',p:'str',v:'bus',h:'Stratford',x:'Bajad del autobús y entrad en la estación. Antes de coger el tren, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'eliz'},
  {t:'19:10',p:'ilf',v:'el',go:'<b>Elizabeth line</b> dirección <b>Shenfield</b>. Es la 4.ª parada (Maryland, Forest Gate, Manor Park, Ilford).',h:'Ilford: check-in en el piso',x:'Check-in hasta las 22:00. Comprad el desayuno de mañana de camino.',tags:['ok:Reservado','todo:Avisar de que llegamos hacia las 19:30']}
 ]},
 {id:'29',d:'2026-12-29',tab:'Mar 29',name:'Martes 29 · Museos y Winter Wonderland',sub:'Dinosaurios por la mañana, patines y luces por la tarde',items:[
@@ -1069,11 +1069,13 @@ function renderInfo(){
  $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
  <div class="info">
  <div class="note"><h3>Metro y Elizabeth line</h3><ul>
-  <li>Desde Ilford, todos los trenes de la Elizabeth line van al centro.</li>
-  <li>De vuelta, coged solo los trenes con destino <b>Shenfield</b>. Los de Abbey Wood no paran en Ilford.</li>
-  <li>Cada adulto paga con su tarjeta contactless o su móvil, siempre la misma al entrar y al salir.</li>
-  <li>Zonas 1–4: 3,60 £ fuera de hora punta y 4,80 £ en punta. Tope diario: 12,80 £.</li>
-  <li>La de 8 años viaja gratis con un adulto. La de 12, con Oyster "Young Visitor".</li>
+  <li>Ilford está en la zona 4: se paga como zonas 1–4.</li>
+  <li>Desde Ilford, todos los trenes de la Elizabeth line van al centro. De vuelta, coged solo los que van a <b>Shenfield</b>; los de Abbey Wood no paran en Ilford.</li>
+  <li>Cada adulto paga con su propia tarjeta o móvil, y entra y sale siempre con el mismo. Acercad solo esa tarjeta al lector, nunca la cartera entera.</li>
+  <li>Si se os olvida pasar la tarjeta al salir, el cobro se puede reclamar en la cuenta de TfL.</li>
+  <li>Tope diario por adulto en zonas 1–4: 12,80 £, igual en hora punta que fuera de ella. Estos días lo normal es llegar al tope; la hora punta (6:30–9:30 y 16:00–19:00) solo cambia lo llenos que van los trenes.</li>
+  <li>La de 8 años viaja gratis con un adulto que paga.</li>
+  <li>La de 12: Oyster (7 £ más saldo) con descuento "Young Visitor", a mitad de precio hasta 14 días. Lo pone el personal de una estación de metro, con ella delante: mejor al llegar a Stratford.</li>
   <li>En las escaleras mecánicas, a la derecha.</li></ul></div>
  <div class="note"><h3>Documentos y vuelos</h3><ul>
   <li>Pasaporte de los 4 (el DNI no vale) y ETA de los 4.</li>
