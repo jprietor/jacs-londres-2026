@@ -859,7 +859,7 @@ const DAYS=[
  {t:'14:00',p:'ww',v:'pi',go:'<b>Piccadilly line</b> de South Kensington a Hyde Park Corner (2 paradas), o 25 min andando por Exhibition Road y el parque.',h:'Hyde Park Winter Wonderland',x:'Entrada en la franja 14:00–15:00. Paseo y mercadillos.',tags:['todo:Comprar esta semana','pay:≈88,50 £ en total'],a:'ww'},
  {t:'16:00',p:'ww',h:'Pista de hielo',x:'Sesión 16:00–16:45. Estad en la cola a las 15:45. Patines incluidos; las menores de 12 patinan con un adulto.',tags:['pay:Familiar 55 £']},
  {t:'16:45',p:'ww',h:'Atracciones y picoteo',x:'Saldo de 30 £ (cuesta 28 £). Noria 4,50 £, tobogán de hielo 5,50 £, Wave Swinger 5,50 £, Snow Jet 6,50 £ por persona.'},
- {t:'19:00',p:'ham',v:'walk',go:'Salid por Marble Arch y caminad por Oxford Street hacia el este (unos 20 min): ese paseo ya son las luces.',h:'Luces de Oxford St y Regent St, y Hamleys',x:'Hamleys está en Regent Street, a 3 min de Oxford Circus.',tags:['free:Gratis'],a:'ham'},
+ {t:'19:00',p:'ham',v:'walk',w:[[51.5133,-0.1590],[51.5146,-0.1500],[51.5152,-0.1419]],go:'Salid por Marble Arch y caminad por Oxford Street hacia el este (unos 20 min): ese paseo ya son las luces.',h:'Luces de Oxford St y Regent St, y Hamleys',x:'Hamleys está en Regent Street, a 3 min de Oxford Circus.',tags:['free:Gratis'],a:'ham'},
  {t:'20:30',p:'bnd',v:'walk',go:'A pie hasta la estación de Bond Street.',h:'Vuelta a Ilford',x:'Elizabeth line hacia el este: solo valen los trenes con destino Shenfield. Los de Abbey Wood no pasan por Ilford.',tags:['chk:Hora estimada']},
  {t:'21:10',p:'ilf',v:'el',h:'Llegada al piso'}
 ],extra:'<h3>Si llueve mucho</h3><p>Cambiad este día por el miércoles 30. La entrada de Winter Wonderland permite cambiar de fecha, y el Science Museum sirve de plan a cubierto.</p>'},
@@ -988,14 +988,15 @@ function renderDay(d){
 const THAMES=[[-0.20,51.466],[-0.186,51.474],[-0.175,51.481],[-0.16,51.4835],[-0.145,51.4845],[-0.13,51.4865],[-0.1225,51.494],[-0.1215,51.5015],[-0.1185,51.5075],[-0.112,51.5097],[-0.104,51.5095],[-0.096,51.5085],[-0.087,51.5078],[-0.0755,51.5053],[-0.063,51.5045],[-0.05,51.5065],[-0.036,51.5085],[-0.026,51.503],[-0.016,51.491],[-0.004,51.489],[0.004,51.499],[0.01,51.507],[0.03,51.5085],[0.06,51.505],[0.1,51.504],[0.15,51.49]];
 let map=null,meLayer=null,meLL=null,meAcc=0,watchId=null,dayBounds=null,routeFail=false;
 const rcache=ls.get('lon-routes')||{};
-function stops(d,nums){const s=[];d.items.forEach((it,i)=>{const last=s[s.length-1];if(last&&last.n===nums[i])return;s.push({n:nums[i],k:it.p,v:it.v,opt:it.opt,t:it.t,h:it.h,ll:P[it.p],again:s.some(x=>x.n===nums[i])})});return s}
+function stops(d,nums){const s=[];d.items.forEach((it,i)=>{const last=s[s.length-1];if(last&&last.n===nums[i])return;s.push({n:nums[i],k:it.p,v:it.v,w:it.w,opt:it.opt,t:it.t,h:it.h,ll:P[it.p],again:s.some(x=>x.n===nums[i])})});return s}
 function mapMsg(t){const m=$('#mapmsg');if(m){m.textContent=t;m.hidden=!t}}
-async function walkRoute(a,b){
- const key=[a[0],a[1],b[0],b[1]].map(v=>(+v).toFixed(4)).join(',');
+async function walkRoute(a,b,w){
+ const pts=[a,...(w||[]),b];
+ const key=pts.map(p=>(+p[0]).toFixed(4)+','+(+p[1]).toFixed(4)).join(';');
  if(rcache[key])return rcache[key];
  try{
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
-  const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:ctl.signal});
+  const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${pts.map(p=>p[1]+','+p[0]).join(';')}?overview=full&geometries=geojson`,{signal:ctl.signal});
   clearTimeout(tm);if(!r.ok)return null;
   const j=await r.json();const rt=j.routes&&j.routes[0];if(!rt)return null;
   const res={c:rt.geometry.coordinates.map(p=>[+p[1].toFixed(5),+p[0].toFixed(5)]),m:Math.round(rt.distance)};
@@ -1041,7 +1042,7 @@ function drawMap(d,nums){
    if(v==='walk'){
     const tmp=L.polyline([[a[0],a[1]],[b[0],b[1]]],{className:'walk',weight:4,dashArray:'2 8',opacity:.8}).addTo(map);
     const m0=map;
-    walkRoute(a,b).then(r=>{if(map!==m0)return;if(!r){if(!routeFail){routeFail=true;mapMsg('Los tramos a pie se ven en línea recta porque aquí no se puede calcular la ruta por calles.')}return}
+    walkRoute(a,b,s.w).then(r=>{if(map!==m0)return;if(!r){if(!routeFail){routeFail=true;mapMsg('Los tramos a pie se ven en línea recta porque aquí no se puede calcular la ruta por calles.')}return}
      tmp.remove();
      L.polyline(r.c,{className:'walkc',weight:8,interactive:false}).addTo(map);
      L.polyline(r.c,{className:'walk',weight:4.5}).bindTooltip('A pie: '+(r.m<1000?r.m+' m':(r.m/1000).toFixed(1).replace('.',',')+' km')+' · unos '+Math.max(1,Math.round(r.m/70))+' min',{sticky:true}).addTo(map);
