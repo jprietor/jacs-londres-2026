@@ -783,7 +783,7 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
     <svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="21" fill="none" stroke="#e1251b" stroke-width="9"/><rect x="2" y="22" width="52" height="12" fill="#fff"/><rect x="4" y="24" width="48" height="8" fill="#3a2a72"/></svg>
     <div>
       <h1>Londres en familia</h1>
-      <p>28 de diciembre – 1 de enero · base en Ilford</p>
+      <p>28 de diciembre – 1 de enero · base en Tottenham Hale</p>
     </div>
     <div class="now" id="now"><b>Ahora</b><span>Cargando…</span></div>
   </div>
@@ -817,7 +817,10 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
 const P={
  stn:[51.8860,0.2389,'Aeropuerto de Stansted'],
  str:[51.5416,-0.0033,'Stratford'],
- ilf:[51.5591,0.0686,'Ilford (piso)'],
+ th:[51.5882,-0.0601,'Tottenham Hale (hotel)'],
+ gp:[51.5067,-0.1428,'Green Park'],
+ oc:[51.5152,-0.1418,'Oxford Circus'],
+ lsq:[51.5113,-0.1281,'Leicester Square'],
  nhm:[51.4967,-0.1764,'Natural History Museum'],
  sci:[51.4978,-0.1745,'Science Museum'],
  ww:[51.5068,-0.1585,'Winter Wonderland'],
@@ -841,64 +844,64 @@ const P={
  lea:[51.5129,-0.0834,'Leadenhall Market'],
  lst:[51.5178,-0.0823,'Liverpool Street']
 };
-const FAR={stn:1,ilf:1,str:1};
-const LINES={el:['Elizabeth line','#6950a1'],ju:['Jubilee line','#7c868d'],pi:['Piccadilly line','#0019a8'],di:['District line','#00782a'],me:['Circle / Metropolitan','#9b0056'],ce:['Central line','#dc241f'],bus:['Autobús','#e1251b'],walk:['A pie',''],fly:['Avión','#7c868d']};
+const FAR={stn:1,th:1,str:1};
+const LINES={el:['Elizabeth line','#6950a1'],vi:['Victoria line','#0098d4'],sx:['Stansted Express','#7c868d'],tr:['Tren','#7c868d'],ju:['Jubilee line','#7c868d'],pi:['Piccadilly line','#0019a8'],di:['District line','#00782a'],me:['Circle / Metropolitan','#9b0056'],ce:['Central line','#dc241f'],bus:['Autobús','#e1251b'],walk:['A pie',''],fly:['Avión','#7c868d']};
 
 /* ---------- Agenda ---------- */
 const DAYS=[
-{id:'28',d:'2026-12-28',tab:'Lun 28',name:'Lunes 28 · Llegada',sub:'Vuelo, autobús y primera noche en Ilford',items:[
+{id:'28',d:'2026-12-28',tab:'Lun 28',name:'Lunes 28 · Llegada',sub:'Vuelo, Stansted Express y primera noche en el hotel',items:[
  {t:'16:05',p:'stn',v:'fly',h:'Vuelo Zaragoza → Stansted',x:'Llegada a las 17:15, hora de Londres. En Reino Unido es una hora menos que en España: el móvil cambia solo, el reloj de pulsera no.',tags:['ok:Comprado']},
- {t:'17:45',p:'stn',h:'Autobús Stansted → Stratford',x:'Sale de la estación de autobuses del aeropuerto, al salir de llegadas. Duración aproximada; mirad la hora exacta en el billete.',tags:['todo:Billete por comprar','chk:Revisar horario']},
- {t:'19:00',p:'str',v:'bus',h:'Stratford',x:'Bajad del autobús y entrad en la estación. Antes de coger el tren, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'eliz'},
- {t:'19:10',p:'ilf',v:'el',go:'<b>Elizabeth line</b> dirección <b>Shenfield</b>. Es la 4.ª parada (Maryland, Forest Gate, Manor Park, Ilford).',h:'Ilford: check-in en el piso',x:'Check-in hasta las 22:00. Comprad el desayuno de mañana de camino.',tags:['ok:Reservado','todo:Avisar de que llegamos hacia las 19:30']}
+ {t:'17:58',p:'stn',h:'Stansted Express → Tottenham Hale',x:'El tren sale de la estación que hay debajo de la terminal. El 28 solo circula entre Stansted y Tottenham Hale, justo lo que necesitamos. Billete solo hasta Tottenham Hale. Si os da tiempo, coged uno anterior.',tags:['todo:Billete por comprar','chk:Revisar horario']},
+ {t:'18:35',p:'th',v:'sx',h:'Tottenham Hale',x:'Antes de salir de la estación, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal del metro el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'vic'},
+ {t:'18:45',p:'th',v:'walk',go:'4 min a pie desde la estación.',h:'Check-in en el hotel',x:'Opción cómoda: cenar en el restaurante del hotel con el Meal Deal, que incluye el desayuno del 29 (las niñas desayunan gratis). Preguntad en recepción si el restaurante abre en Nochevieja y reservad mesa.',tags:['ok:Reservado','todo:Preguntar por la cena del 31']}
 ]},
 {id:'29',d:'2026-12-29',tab:'Mar 29',name:'Martes 29 · Museos y Winter Wonderland',sub:'Dinosaurios por la mañana, patines y luces por la tarde',items:[
- {t:'9:10',p:'ilf',h:'Salida de Ilford',x:'Unos 50 minutos hasta los museos.',tags:['chk:Hora estimada']},
- {t:'10:00',p:'nhm',v:'pi',go:'<b>Elizabeth line</b> hasta Bond Street, <b>Jubilee</b> una parada a Green Park y <b>Piccadilly</b> hasta South Kensington. Seguid el túnel peatonal "Museums".',h:'Natural History Museum',x:'Ballena azul, dinosaurios y el volcán. Entrada gratis con reserva previa.',tags:['free:Gratis','todo:Reservar','chk:Revisar horario'],a:'nhm'},
+ {t:'9:15',p:'th',h:'Salida del hotel',x:'Unos 35–40 minutos hasta los museos. Antes, desayuno en el hotel.',tags:['chk:Hora estimada']},
+ {t:'10:00',p:'nhm',v:'pi',go:'<b>Victoria line</b> hasta Green Park (8 paradas) y <b>Piccadilly</b> hasta South Kensington (3 paradas). Seguid el túnel peatonal "Museums".',h:'Natural History Museum',x:'Ballena azul, dinosaurios y el volcán. Entrada gratis con reserva previa.',tags:['free:Gratis','todo:Reservar','chk:Revisar horario'],a:'nhm'},
  {t:'12:30',p:'sci',v:'walk',go:'Al lado, 2 minutos a pie por Exhibition Road.',h:'Science Museum (opcional)',x:'Gratis con reserva; el Wonderlab es de pago. Comida por South Kensington.',tags:['free:Gratis','pay:Wonderlab de pago','todo:Reservar si vamos'],a:'sci',opt:1},
  {t:'14:00',p:'ww',v:'pi',go:'<b>Piccadilly line</b> de South Kensington a Hyde Park Corner (2 paradas), o 25 min andando por Exhibition Road y el parque.',h:'Hyde Park Winter Wonderland',x:'Entrada en la franja 14:00–15:00. Paseo y mercadillos.',tags:['todo:Comprar esta semana','pay:≈88,50 £ en total'],a:'ww'},
  {t:'16:00',p:'ww',h:'Pista de hielo',x:'Sesión 16:00–16:45. Estad en la cola a las 15:45. Patines incluidos; las menores de 12 patinan con un adulto.',tags:['pay:Familiar 55 £']},
  {t:'16:45',p:'ww',h:'Atracciones y picoteo',x:'Saldo de 30 £ (cuesta 28 £). Noria 4,50 £, tobogán de hielo 5,50 £, Wave Swinger 5,50 £, Snow Jet 6,50 £ por persona.'},
  {t:'19:00',p:'ham',v:'walk',w:[[51.5133,-0.1590],[51.5146,-0.1500],[51.5152,-0.1419]],go:'Salid por Marble Arch y caminad por Oxford Street hacia el este (unos 20 min): ese paseo ya son las luces.',h:'Luces de Oxford St y Regent St, y Hamleys',x:'Hamleys está en Regent Street, a 3 min de Oxford Circus.',tags:['free:Gratis'],a:'ham'},
- {t:'20:30',p:'bnd',v:'walk',go:'A pie hasta la estación de Bond Street.',h:'Vuelta a Ilford',x:'Elizabeth line hacia el este: solo valen los trenes con destino Shenfield. Los de Abbey Wood no pasan por Ilford.',tags:['chk:Hora estimada']},
- {t:'21:10',p:'ilf',v:'el',h:'Llegada al piso'}
+ {t:'20:30',p:'oc',v:'walk',go:'3 min a pie desde Hamleys hasta Oxford Circus.',h:'Vuelta al hotel',x:'Victoria line dirección Walthamstow Central, 7 paradas hasta Tottenham Hale. Unos 15 min.',tags:['chk:Hora estimada']},
+ {t:'20:55',p:'th',v:'vi',h:'Llegada al hotel'}
 ],extra:'<h3>Si llueve mucho</h3><p>Cambiad este día por el miércoles 30. La entrada de Winter Wonderland permite cambiar de fecha, y el Science Museum sirve de plan a cubierto.</p>'},
 {id:'30',d:'2026-12-30',tab:'Mié 30',name:'Miércoles 30 · Westminster y luces del centro',sub:'Abbey Road, Big Ben, guardia a caballo y luces de Navidad',items:[
- {t:'8:15',p:'ilf',h:'Salida de Ilford',x:'Unos 50 minutos hasta St John\'s Wood.'},
- {t:'9:05',p:'abb',v:'ju',go:'<b>Elizabeth line</b> hasta Bond Street y <b>Jubilee line</b> hasta St John\'s Wood. Luego 5 min a pie por Grove End Road.',h:'Paso de cebra de Abbey Road',x:'Gratis. Hay tráfico de verdad: la foto, rápido y con cuidado. Un adulto vigila los coches.',tags:['free:Gratis'],a:'abb'},
+ {t:'8:30',p:'th',h:'Salida del hotel',x:'Unos 30 minutos hasta St John\'s Wood. Antes, desayuno en el hotel.'},
+ {t:'9:05',p:'abb',v:'ju',go:'<b>Victoria line</b> hasta Green Park y <b>Jubilee line</b> hasta St John\'s Wood (3 paradas). Luego 5 min a pie por Grove End Road.',h:'Paso de cebra de Abbey Road',x:'Gratis. Hay tráfico de verdad: la foto, rápido y con cuidado. Un adulto vigila los coches.',tags:['free:Gratis'],a:'abb'},
  {t:'10:00',p:'wes',v:'ju',go:'<b>Jubilee line</b> directa de St John\'s Wood a Westminster, unos 12 min.',h:'Big Ben, Parlamento y Abadía (por fuera)',tags:['free:Gratis por fuera'],a:'wes'},
  {t:'10:45',p:'hg',v:'walk',go:'5 min a pie por Whitehall.',h:'Cambio de guardia a caballo',x:'Horse Guards Parade. Empieza a las 11:00 y dura una media hora: llegad a las 10:45 para coger sitio en primera fila.',tags:['free:Gratis','chk:Confirmar en householddivision.org.uk'],a:'hg'},
  {t:'11:40',p:'buc',v:'walk',go:'Cruzad St James\'s Park hasta el palacio, unos 15 min.',h:'St James\'s Park y Buckingham (opcional)',x:'Por fuera. En el lago del parque viven pelícanos.',tags:['free:Gratis'],a:'buc',opt:1},
  {t:'12:15',p:'sb',v:'walk',go:'A pie por el puente de Westminster, unos 20 min desde Buckingham.',h:'South Bank y mercadillo de invierno',x:'London Eye opcional (unas 110–140 £ los 4). Mejor no: el Sky Garden de mañana es gratis.',tags:['free:Paseo gratis','pay:London Eye de pago'],a:'sb'},
- {t:'13:30',p:'ilf',v:'el',go:'Desde Waterloo, <b>Jubilee</b> a Bond Street o andando a Tottenham Court Road, y <b>Elizabeth line</b> a Ilford. Unos 40 min.',h:'Comida y descanso en el piso'},
- {t:'16:20',p:'kx',v:'me',go:'<b>Elizabeth line</b> hasta Farringdon y una parada en <b>Circle / Metropolitan / Hammersmith & City</b> hasta King\'s Cross St Pancras. Unos 35 min.',h:'Andén 9¾ en King\'s Cross',x:'Solo si os apetece: hay que salir de Ilford a las 16:20 en vez de a las 17:00. La foto con el carrito es gratis (suele haber cola); la foto profesional y la tienda son de pago. Llegada hacia las 17:00.',tags:['hp:Harry Potter · opcional','free:Foto gratis','chk:Sin confirmar en el plan'],a:'kx',opt:1},
- {t:'17:40',p:'cg',v:'pi',go:'<b>Piccadilly line</b> de King\'s Cross a Leicester Square (4 paradas) y 5 min a pie. Si no vais al andén: salida de Ilford a las 17:00.',h:'Luces de Covent Garden',x:'Chocolate caliente y cena por la zona.',tags:['free:Gratis'],a:'cg'},
+ {t:'13:30',p:'th',v:'vi',go:'Desde Waterloo, <b>Jubilee</b> hasta Green Park y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min.',h:'Comida por South Bank y descanso en el hotel'},
+ {t:'16:40',p:'kx',v:'me',go:'<b>Victoria line</b> directa de Tottenham Hale a King\'s Cross St Pancras (4 paradas). Unos 10 min.',h:'Andén 9¾ en King\'s Cross',x:'Solo si os apetece: hay que salir del hotel a las 16:40 en vez de a las 17:10. La foto con el carrito es gratis (suele haber cola); la foto profesional y la tienda son de pago. Llegada hacia las 17:00.',tags:['hp:Harry Potter · opcional','free:Foto gratis','chk:Sin confirmar en el plan'],a:'kx',opt:1},
+ {t:'17:40',p:'cg',v:'pi',go:'<b>Piccadilly line</b> de King\'s Cross a Leicester Square (4 paradas) y 5 min a pie. Si no vais al andén: salida del hotel a las 17:10, <b>Victoria</b> hasta Green Park y <b>Piccadilly</b> hasta Leicester Square.',h:'Luces de Covent Garden',x:'Chocolate caliente y cena por la zona.',tags:['free:Gratis'],a:'cg'},
  {t:'19:00',p:'tra',v:'walk',go:'5 min a pie bajando por St Martin\'s Lane.',h:'Trafalgar Square y su árbol',tags:['free:Gratis'],a:'tra'},
- {t:'20:30',p:'tcr',v:'walk',go:'10 min a pie por Charing Cross Road.',h:'Vuelta desde Tottenham Court Road',x:'Elizabeth line, trenes con destino Shenfield.'},
- {t:'21:10',p:'ilf',v:'el',h:'Llegada al piso'}
+ {t:'20:30',p:'lsq',v:'walk',go:'5 min a pie hasta Leicester Square.',h:'Vuelta desde Leicester Square',x:'<b>Piccadilly line</b> hasta Green Park (2 paradas) y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min. Alternativa: volver antes y cenar en el hotel con el Meal Deal, que incluye el desayuno del 31.'},
+ {t:'21:05',p:'th',v:'vi',h:'Llegada al hotel'}
 ]},
-{id:'31',d:'2026-12-31',tab:'Jue 31',name:'Jueves 31 · La City y Nochevieja',sub:'Castillo, puente, mercado y mirador; cena en casa',items:[
- {t:'8:50',p:'ilf',h:'Salida de Ilford',x:'Unos 30–35 minutos.',tags:['chk:Hora estimada']},
- {t:'9:30',p:'tow',v:'di',go:'<b>Elizabeth line</b> hasta Whitechapel y <b>District line</b> dos paradas hasta Tower Hill.',h:'Torre de Londres',x:'Joyas de la Corona, cuervos y Beefeaters. Id primero a las Joyas, que luego se llena.',tags:['todo:Comprar entradas','pay:De pago','chk:Revisar horario'],a:'tow'},
+{id:'31',d:'2026-12-31',tab:'Jue 31',name:'Jueves 31 · La City y Nochevieja',sub:'Castillo, puente, mercado y mirador; cena en el hotel',items:[
+ {t:'8:50',p:'th',h:'Salida del hotel',x:'Unos 35 minutos. Antes, desayuno en el hotel.',tags:['chk:Hora estimada']},
+ {t:'9:30',p:'tow',v:'me',go:'<b>Victoria line</b> hasta King\'s Cross St Pancras y <b>Circle line</b> hacia Liverpool Street hasta Tower Hill.',h:'Torre de Londres',x:'Joyas de la Corona, cuervos y Beefeaters. Id primero a las Joyas, que luego se llena.',tags:['todo:Comprar entradas','pay:De pago','chk:Revisar horario'],a:'tow'},
  {t:'12:30',p:'tb',v:'walk',go:'Saliendo de la Torre, el puente está a 3 min.',h:'Cruzar Tower Bridge a pie',tags:['free:Gratis'],a:'tb'},
  {t:'13:00',p:'bor',v:'walk',go:'15 min a pie por la orilla sur, pasando junto al barco HMS Belfast.',h:'Comida en Borough Market',x:'En los puestos. Mejor pronto: es Nochevieja y algunos puestos cierran antes.',tags:['chk:Horario de Nochevieja'],a:'bor'},
  {t:'14:10',p:'mil',v:'walk',go:'15 min a pie hacia el oeste por Bankside, pasando por el teatro Globe.',h:'Millennium Bridge',x:'Opcional: cruzad hasta la catedral de San Pablo y caminad 20 min hasta el Sky Garden. Va justo de tiempo; si vais tarde, saltadlo.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'mil',opt:1},
  {t:'15:00',p:'sky',v:'walk',go:'Desde Borough Market, cruzad London Bridge a pie (15 min). Desde San Pablo, 20 min.',h:'Sky Garden',x:'Mirador gratis con reserva. Hay control de seguridad como en el aeropuerto.',tags:['free:Gratis','todo:Reservar'],a:'sky'},
  {t:'16:00',p:'lea',v:'walk',go:'3 min a pie por Lime Street.',h:'Leadenhall Market',x:'Opcional, cubierto y gratis. A esta hora ya es de noche y está iluminado.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'lea',opt:1},
- {t:'16:30',p:'lst',v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Elizabeth line, trenes con destino Shenfield. Unos 20 min.'},
- {t:'20:00',p:'ilf',v:'el',h:'Cena de Nochevieja en el piso',x:'Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.'}
+ {t:'16:30',p:'lst',v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Tren de Greater Anglia directo a Tottenham Hale (unos 15 min; vale la tarjeta contactless). Si no os cuadra, Central line hasta Oxford Circus y Victoria line.'},
+ {t:'20:00',p:'th',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
 ]},
 {id:'1',d:'2027-01-01',tab:'Vie 1',name:'Viernes 1 · Vuelta a casa',sub:'Es festivo: el transporte va con horario especial',items:[
- {t:'6:00',p:'ilf',h:'Salida hacia Stansted',x:'Elizabeth line a Stratford y autobús al aeropuerto. Es 1 de enero: comprobad antes el primer tren y el autobús.',tags:['chk:Comprobar horario festivo','todo:Billete de autobús']},
- {t:'6:15',p:'str',v:'el',go:'<b>Elizabeth line</b> dirección centro, 4 paradas.',h:'Stratford: autobús al aeropuerto'},
- {t:'7:30',p:'stn',v:'bus',h:'Aeropuerto de Stansted',x:'Solo maleta de cabina: directos al control de seguridad.',tags:['chk:Hora estimada']},
+ {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno en el aeropuerto o algo comprado la víspera: el del hotel abre más tarde.',tags:['chk:Comprobar horario festivo','todo:Billete Stansted Express']},
+ {t:'6:18',p:'th',v:'walk',h:'Stansted Express',x:'Llega a Stansted a las 06:55. Si vais con tiempo, hay otro a las 05:48.'},
+ {t:'6:55',p:'stn',v:'sx',h:'Aeropuerto de Stansted',x:'Solo maleta de cabina: directos al control de seguridad.',tags:['chk:Hora estimada']},
  {t:'9:05',p:'stn',h:'Vuelo Stansted → Zaragoza',x:'Llegada a las 12:20, hora española.',tags:['ok:Comprado']}
 ]}
 ];
 
 /* ---------- Audioguías ---------- */
 const A={
-eliz:{h:'La Elizabeth line',s:['La línea morada se llama Elizabeth line, en honor a la reina Isabel Segunda.','Se abrió en el año 2022, así que es la línea más nueva de Londres.','Sus trenes son larguísimos: más de doscientos metros, ¡como dos campos de fútbol seguidos!','En el metro de Londres oiréis mucho una frase: "Mind the gap". Significa "cuidado con el hueco" entre el tren y el andén.','Y en las escaleras mecánicas, la gente se pone a la derecha para dejar pasar por la izquierda.'],r:'Contad cuántas veces oís "Mind the gap" durante el viaje.'},
+vic:{h:'La Victoria line',s:['La línea azul clarito se llama Victoria line, por la reina Victoria, que reinó en el siglo diecinueve.','Se abrió entre 1968 y 1971 y fue de las primeras líneas de metro del mundo en las que el tren se conduce solo: el conductor va dentro, pero sobre todo abre y cierra las puertas.','Es una de las líneas más rápidas y con más trenes de Londres: en hora punta pasa uno cada dos minutos, más o menos.','En el metro de Londres oiréis mucho una frase: "Mind the gap". Significa "cuidado con el hueco" entre el tren y el andén.','Y en las escaleras mecánicas, la gente se pone a la derecha para dejar pasar por la izquierda.'],r:'Contad cuántas veces oís "Mind the gap" durante el viaje.'},
 nhm:{h:'Natural History Museum',s:['¡Bienvenidas al Museo de Historia Natural! El edificio parece un castillo o una catedral, pero está lleno de animales.','Si os fijáis en la fachada y en las columnas, veréis monos, peces y pájaros tallados en la piedra. En un lado hay animales que viven hoy y en el otro, animales que ya se extinguieron.','En el gran salón cuelga el esqueleto de una ballena azul de veinticinco metros. Se llama Hope, que significa esperanza. La ballena azul es el animal más grande que ha existido nunca, más que cualquier dinosaurio.','En la sala de los dinosaurios hay un Tiranosaurio Rex que se mueve y ruge.','Y en la zona roja podéis subir por una escalera mecánica que entra dentro de una enorme bola que representa la Tierra.'],r:'Buscad un mono tallado en la piedra del edificio. ¿Quién lo encuentra primero?'},
 sci:{h:'Science Museum',s:['El Museo de la Ciencia guarda inventos que cambiaron el mundo.','Aquí está Puffing Billy, una de las locomotoras de vapor más antiguas que existen. Tiene más de doscientos años.','En la sala del espacio veréis la cápsula de verdad del Apolo 10, que dio vueltas a la Luna en 1969 con tres astronautas dentro. Fijaos qué pequeña es: ¡imaginad pasar ocho días ahí metidos!','También hay motores, aviones, ordenadores antiguos y hasta los primeros teléfonos.'],r:'Encontrad la cápsula del Apolo 10 y mirad lo quemada que está por fuera. Se quemó al volver a entrar en la Tierra.'},
 ww:{h:'Hyde Park y Winter Wonderland',s:['Estáis en Hyde Park, uno de los parques más grandes del centro de Londres.','Hace casi quinientos años era el bosque donde el rey Enrique Octavo cazaba ciervos.','Cada invierno, una parte del parque se convierte en Winter Wonderland: una feria de Navidad con noria, casetas de madera, pista de hielo y luces por todas partes.','Dentro del parque hay un lago largo y curvado que se llama Serpentine, porque tiene forma de serpiente.'],r:'Mirad desde arriba de la noria y buscad el lago Serpentine.'},
@@ -1068,21 +1071,21 @@ function renderAudio(){
 function renderInfo(){
  $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
  <div class="info">
- <div class="note"><h3>Metro y Elizabeth line</h3><ul>
-  <li>Ilford está en la zona 4: se paga como zonas 1–4.</li>
-  <li>Desde Ilford, todos los trenes de la Elizabeth line van al centro. De vuelta, coged solo los que van a <b>Shenfield</b>; los de Abbey Wood no paran en Ilford.</li>
+ <div class="note"><h3>Metro y Stansted Express</h3><ul>
+  <li>Tottenham Hale está en la zona 3: se paga como zonas 1–3.</li>
+  <li>La Victoria line (azul claro) va directa de Tottenham Hale al centro: Oxford Circus en unos 15 min. Hacia el hotel, trenes dirección <b>Walthamstow Central</b>.</li>
   <li>Cada adulto paga con su propia tarjeta o móvil, y entra y sale siempre con el mismo. Acercad solo esa tarjeta al lector, nunca la cartera entera.</li>
   <li>Si se os olvida pasar la tarjeta al salir, el cobro se puede reclamar en la cuenta de TfL.</li>
-  <li>Tope diario por adulto en zonas 1–4: 12,80 £, igual en hora punta que fuera de ella. Estos días lo normal es llegar al tope; la hora punta (6:30–9:30 y 16:00–19:00) solo cambia lo llenos que van los trenes.</li>
+  <li>Tope diario por adulto en zonas 1–3 (algo menos que los 12,80 £ de zonas 1–4; revisar en TfL), igual en hora punta que fuera de ella. El autobús también cuenta para el tope. Estos días lo normal es llegar al tope; la hora punta (6:30–9:30 y 16:00–19:00) solo cambia lo llenos que van los trenes.</li>
   <li>La de 8 años viaja gratis con un adulto que paga.</li>
-  <li>La de 12: Oyster (7 £ más saldo) con descuento "Young Visitor", a mitad de precio hasta 14 días. Lo pone el personal de una estación de metro, con ella delante: mejor al llegar a Stratford.</li>
+  <li>La de 12: Oyster (7 £ más saldo) con descuento "Young Visitor", a mitad de precio hasta 14 días. Lo pone el personal de una estación de metro, con ella delante: mejor al llegar a Tottenham Hale.</li>
   <li>En las escaleras mecánicas, a la derecha.</li></ul></div>
  <div class="note"><h3>Documentos y vuelos</h3><ul>
   <li>Pasaporte de los 4 (el DNI no vale) y ETA de los 4.</li>
   <li>Ida: lun 28, 16:05 → 17:15.</li>
   <li>Vuelta: vie 1, 9:05 → 12:20.</li>
   <li>Solo maleta de cabina de 10 kg.</li>
-  <li>Piso en Ilford: check-in hasta las 22:00.</li></ul></div>
+  <li>Hotel junto a la estación de Tottenham Hale. Desayuno desde 11,99 £ por adulto; las niñas desayunan gratis con él.</li></ul></div>
  <div class="note"><h3>Revisar antes de ir</h3><ul>
   <li><a href="https://www.nhm.ac.uk" target="_blank" rel="noopener">Natural History Museum</a> y <a href="https://www.sciencemuseum.org.uk" target="_blank" rel="noopener">Science Museum</a>: reserva gratis y horario del 29.</li>
   <li><a href="https://www.householddivision.org.uk" target="_blank" rel="noopener">Cambio de guardia</a> del 30.</li>
@@ -1090,7 +1093,7 @@ function renderInfo(){
   <li><a href="https://boroughmarket.org.uk" target="_blank" rel="noopener">Borough Market</a>: horario de Nochevieja.</li>
   <li><a href="https://tfl.gov.uk" target="_blank" rel="noopener">TfL</a>: primer tren del 1 de enero y obras de fin de semana.</li></ul></div>
  <div class="note"><h3>Para usarla sin internet</h3><ul>
-  <li>Abrid la app una vez con wifi en el piso: la agenda y las audioguías ya quedan cargadas mientras no cerréis la pestaña.</li>
+  <li>Abrid la app una vez con wifi en el hotel: la agenda y las audioguías ya quedan cargadas mientras no cerréis la pestaña.</li>
   <li>El mapa de calles necesita datos; las zonas y rutas a pie que ya hayáis visto quedan guardadas.</li><li>"Mi ubicación" pide permiso la primera vez y marca un punto azul.</li>
   <li>"Cómo llegar" abre Google Maps con la ruta en transporte público.</li>
   <li>Lo que marcáis como hecho se guarda solo en vuestro móvil.</li></ul></div>
