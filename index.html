@@ -814,6 +814,58 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
 .larr svg{width:18px;height:18px;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))}
 .trn.ok{box-shadow:0 0 0 4px #0b7a3b,0 1px 5px rgba(0,0,0,.5)}
 .mkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.xchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--xc,var(--pur));border-color:var(--xc,var(--pur));color:#fff}
+.chip:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.xfig{margin-top:12px;height:clamp(340px,60vh,600px)}
+.xfig>#xmap{position:absolute;inset:0;width:100%;height:100%;background:var(--soft)}
+.xm{width:30px;height:30px;border-radius:50%;background:var(--xc);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);display:grid;place-items:center;font-size:15px;line-height:1;position:relative;transition:transform .15s}
+.xm.p::after{content:"£";position:absolute;right:-7px;top:-7px;width:16px;height:16px;border-radius:50%;background:#d9231b;color:#fff;font:800 11px/16px "Hanken Grotesk",sans-serif;text-align:center;border:1.5px solid #fff}
+.xm.f{box-shadow:0 0 0 2.5px #0b7a3b,0 1px 5px rgba(0,0,0,.45)}
+.xm.on{transform:scale(1.35);z-index:2}
+.xm.h{background:#17131f;color:#fff;font:800 15px/1 "Hanken Grotesk",sans-serif}
+.kd{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-right:4px;font-size:10px;color:#fff;border:2px solid #fff}
+.kd.f{background:#5b3f9e;box-shadow:0 0 0 2px #0b7a3b}.kd.p{background:#d9231b}.kd.h{background:#17131f}
+.xcard{margin-top:14px;border:2px solid var(--pur);border-radius:16px;padding:16px;scroll-margin-top:70px}
+.xh{display:flex;gap:12px;align-items:flex-start}
+.xh>div{flex:1}
+.xh h3{font-size:22px;font-weight:800}
+.xx{min-height:40px;min-width:40px;justify-content:center}
+.xe{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--xc);display:grid;place-items:center;font-size:17px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.xe.big{width:44px;height:44px;font-size:22px}
+.xcats{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.xprice{margin-top:12px;padding:10px 12px;border-radius:12px;display:flex;flex-direction:column;gap:2px;border-left:6px solid}
+.xprice.f{background:light-dark(#e3f5ea,#123222);border-color:var(--ok)}.xprice.p{background:light-dark(#fdebea,#3a1513);border-color:var(--red)}
+.xprice b{font-size:20px;font-weight:800}.xprice.f b{color:var(--ok)}.xprice.p b{color:var(--red)}
+.xprice small{color:var(--mut);font-weight:700;font-size:14px}
+.xfacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0}
+.xfacts dt{font-weight:800;white-space:nowrap}.xfacts dd{margin:0}
+.xdays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.xd{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;font-size:12px;font-weight:700;background:var(--soft);text-align:center}
+.xd b{font-size:13px}
+.xd.xy{background:light-dark(#e3f5ea,#123222);color:var(--ok)}.xd.xn{background:light-dark(#fdebea,#3a1513);color:var(--red)}.xd.xp{background:light-dark(#fff3dc,#33260b);color:var(--warn)}.xd.xq{color:var(--mut)}
+.xcard p{margin:12px 0 0}
+.xkid{font-weight:700}
+.xnut{background:light-dark(#fff3dc,#33260b);border-radius:10px;padding:8px 10px;color:var(--ink)}
+.xcard h4{margin:16px 0 4px;font-size:16px}
+.xst{padding:8px 0;border-top:1px solid var(--line)}
+.xst .legs{margin-top:6px}
+.xul{margin:6px 0 0;padding-left:20px}.xul li{margin:4px 0}
+.xsrc{margin-top:12px}
+.xlh{margin-top:22px;font-size:16px;color:var(--mut)}
+.xlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px;margin-top:8px}
+.xrow{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;min-height:56px}
+.xrow:hover,.xrow.on{border-color:var(--pur)}
+.xrow.on{background:var(--soft)}
+.xn{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.xn small{color:var(--mut);font-size:13px;margin-top:2px}
+.xpr{flex:0 0 auto;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.xpr.f{color:var(--ok)}.xpr.p{color:var(--red)}
+.btn[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.stars{color:#e0a100;letter-spacing:1px;font-size:14px;white-space:nowrap}.stars i{font-style:normal;color:var(--line)}
+.xrate{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:10px 0 0!important}.xrate .stars{font-size:20px}.xrate span:last-child{color:var(--mut);font-size:15px}
+.xn .stars{margin-top:1px}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -967,7 +1019,23 @@ tb:{h:'Tower Bridge',s:['Mucha gente lo llama London Bridge, pero este es Tower 
 bor:{h:'Borough Market',s:['Borough Market es uno de los mercados de comida más antiguos de Londres. Dicen que hay mercado en esta zona desde hace unos mil años.','Hay quesos enormes, pan, dulces, setas raras y comida de todos los países.','El mercado está debajo de las vías del tren, así que a veces oiréis pasar los trenes por encima.'],r:'Cada una elige una cosa que no haya probado nunca.'},
 mil:{h:'Millennium Bridge',s:['Este puente es solo para personas, sin coches. Se abrió en el año 2000.','Pero tuvo un problema: con tanta gente andando a la vez, empezó a balancearse. Los londinenses lo llamaron "el puente que se tambalea". Lo cerraron dos días después y tardaron casi dos años en arreglarlo.','En la película Harry Potter y el misterio del príncipe, unos mortífagos lo destruyen al principio.','A un lado está la cúpula de la catedral de San Pablo, y al otro, un museo de arte en una antigua central eléctrica: la Tate Modern.'],r:'Saltad las dos a la vez en el centro. ¿Se mueve? Tranquilas: ya no.'},
 sky:{h:'Sky Garden',s:['Estáis en lo alto del edificio Walkie-Talkie, que se llama así porque tiene forma de walkie-talkie, el aparato para hablar a distancia.','Arriba hay un jardín con plantas de verdad, en las plantas treinta y cinco a treinta y siete.','Su fachada curvada tuvo una historia curiosa: en 2013, el reflejo del sol en sus cristales calentó tanto la calle que derritió piezas de un coche aparcado abajo. Tuvieron que poner un parasol.','Desde aquí se ven la Torre de Londres, Tower Bridge, el Támesis y el rascacielos puntiagudo del Shard.'],r:'Encontrad desde arriba la Torre de Londres, que habéis rodeado esta mañana.'},
-lea:{h:'Leadenhall Market',s:['Este mercado cubierto tiene un techo de hierro y cristal de la época victoriana, del año 1881. Lo diseñó el mismo arquitecto que Tower Bridge.','En la primera película de Harry Potter, este mercado sale como el Callejón Diagon, la calle donde Harry compra su varita.','Una tienda de la esquina hizo de puerta del Caldero Chorreante.','Y debajo del suelo, hace casi dos mil años, había una gran plaza de los romanos.'],r:'Buscad los dragones pintados en el techo y en las paredes.'}
+lea:{h:'Leadenhall Market',s:['Este mercado cubierto tiene un techo de hierro y cristal de la época victoriana, del año 1881. Lo diseñó el mismo arquitecto que Tower Bridge.','En la primera película de Harry Potter, este mercado sale como el Callejón Diagon, la calle donde Harry compra su varita.','Una tienda de la esquina hizo de puerta del Caldero Chorreante.','Y debajo del suelo, hace casi dos mil años, había una gran plaza de los romanos.'],r:'Buscad los dragones pintados en el techo y en las paredes.'},
+abbey:{h:'La Abadía de Westminster',s:['Esta iglesia enorme es la Abadía de Westminster. Aquí se corona a los reyes de Inglaterra desde el día de Navidad del año 1066.','Dentro hay una silla de madera muy antigua, la Silla de la Coronación, de hace unos setecientos años. Todos los reyes se han sentado en ella el día de su coronación.','También están enterradas más de tres mil personas, entre ellas científicos muy famosos como Isaac Newton, el de la gravedad, y Charles Darwin, el de la evolución.','Hay una tumba especial, la del Soldado Desconocido. Es la única de toda la abadía que nadie pisa: se rodea por respeto.'],r:'Contad cuántas torres tiene la fachada principal y buscad el reloj más cercano: ¿qué hora marca?'},
+pic:{h:'Piccadilly Circus',s:['Piccadilly Circus es como una plaza de luces. Esas pantallas gigantes llevan encendidas día y noche desde hace muchos años.','El nombre viene de los piccadills, unos cuellos con volantes que vendía un sastre por aquí hace casi cuatrocientos años.','La estatua de la fuente se llama Eros, aunque en realidad representa a su hermano, Anteros. Fue una de las primeras estatuas del mundo hechas de aluminio.','En la película "Harry Potter y las reliquias de la Muerte", Harry, Ron y Hermione aparecen aquí de golpe y casi los atropella un autobús de dos pisos.'],r:'Contad cuántos autobuses rojos de dos pisos pasan en un minuto. ¿Alguno lleva el número 9 o el 19?'},
+eye:{h:'El London Eye',s:['Esta noria gigante es el London Eye, el Ojo de Londres. Mide ciento treinta y cinco metros, como un edificio de cuarenta pisos.','Se abrió en el año 2000 para celebrar el nuevo milenio. Iba a estar solo cinco años, pero gustó tanto que se quedó.','Tiene treinta y dos cabinas, una por cada barrio de Londres. Pero se numeran hasta el treinta y tres, porque se salta el número trece, que da mala suerte.','Da una vuelta entera en unos treinta minutos, tan despacio que casi no se para para subir.'],r:'Contad las cabinas que veis desde abajo. Si subís, buscad el Big Ben y la cúpula de St Paul\'s.'},
+stp:{h:'La catedral de St Paul\'s',s:['Esta catedral tiene una de las cúpulas más grandes del mundo. La diseñó un arquitecto llamado Christopher Wren.','Antes había otra catedral, pero se quemó en el Gran Incendio de Londres, en el año 1666. La nueva se terminó en 1710.','Dentro de la cúpula hay una galería redonda, la Galería de los Susurros. Si alguien susurra pegado a la pared, se oye al otro lado, a más de treinta metros.','Su escalera de caracol de piedra aparece en "Harry Potter y el prisionero de Azkaban", como la escalera que sube a la clase de Adivinación.'],r:'Desde fuera, contad las columnas de la entrada principal. ¿Cuántas hay abajo y cuántas arriba?'},
+cec:{h:'Cecil Court',s:['Este callejón estrecho está lleno de librerías antiguas, con libros viejos, mapas y grabados.','Se cuenta que estas tiendas pequeñas y apretadas inspiraron el Callejón Diagon, la calle donde Harry compra su varita y sus libros de magia.','Aquí vivió un niño muy famoso: Mozart. Llegó a Londres con ocho años, en 1764, y ya tocaba el piano para los reyes.'],r:'Buscad la placa de Mozart y un escaparate con un libro que tenga más de cien años.'},
+wbs:{h:'Los estudios de Harry Potter',s:['Aquí, en los estudios Warner Bros de Leavesden, se rodaron las ocho películas de Harry Potter.','Los decorados son los de verdad: el Gran Comedor, el despacho de Dumbledore, el Callejón Diagon y la casa de los Dursley.','También está la locomotora del Expreso de Hogwarts, en su andén nueve y tres cuartos.','Al final hay una maqueta enorme de Hogwarts. Hicieron falta muchísimas personas y miles de horas para construirla.','En Navidad, el Gran Comedor se decora con nieve y árboles, como en las películas.'],r:'Buscad la varita de cada personaje en la tienda de Ollivanders y adivinad de quién es cada una.'},
+reg:{h:'Las luces de Regent Street',s:['Regent Street es una calle curva y elegante. La diseñó un arquitecto llamado John Nash hace más de doscientos años.','Desde 1954 se cuelgan luces de Navidad de un lado a otro de la calle. Fue de las primeras calles de Londres en hacerlo.','Cada tarde, cuando anochece, se encienden todas a la vez y la calle parece un túnel de luz.'],r:'Contad cuántas guirnaldas de luces cruzan la calle desde Hamleys hasta Piccadilly Circus.'},
+bm:{h:'El British Museum',s:['El British Museum es uno de los museos más antiguos del mundo: se abrió en 1759 y es gratis.','Aquí está la Piedra de Rosetta. Tiene el mismo texto escrito en tres idiomas, y gracias a ella se aprendió a leer los jeroglíficos egipcios.','En el piso de arriba hay momias de verdad, con sus sarcófagos pintados, y hasta momias de gatos.','Y hay unas piezas de ajedrez muy antiguas, de marfil de morsa: las piezas de Lewis. Algunos guerreros se muerden el escudo de rabia.'],r:'Encontrad la momia de un gato y una pieza de ajedrez que se muerda el escudo.'},
+ng:{h:'La National Gallery',s:['La National Gallery guarda más de dos mil cuadros, desde hace setecientos años hasta hace poco más de cien.','Es gratis desde que se abrió, en 1824, para que cualquiera pudiera ver arte.','Aquí están los Girasoles de Van Gogh, pintados con amarillos muy fuertes, y cuadros de Velázquez, un pintor español.'],r:'En el cuadro de los Girasoles: ¿cuántas flores veis? ¿Hay alguna que ya esté seca?'},
+va:{h:'El V&A',s:['El V&A se llama así por la reina Victoria y su marido, el príncipe Alberto. Es un museo de arte y diseño.','Tiene vestidos de hace siglos, joyas, armaduras y espadas.','Una de sus piezas más famosas es el Tigre de Tipu: un tigre de madera que se come a un soldado. Por dentro tiene un pequeño órgano que hace rugir al tigre y gritar al soldado.','En las salas de los moldes hay copias gigantes de estatuas y columnas, tan altas que una se tuvo que cortar en dos.'],r:'Encontrad el Tigre de Tipu. ¿De qué color es la chaqueta del soldado?'},
+tm:{h:'La Tate Modern',s:['La Tate Modern era una central eléctrica que quemaba petróleo para dar luz a Londres. Su chimenea mide noventa y nueve metros.','En el año 2000 se convirtió en museo de arte moderno, gratis para todos.','La primera sala es la Sala de Turbinas, tan grande que dentro cabría un edificio de varios pisos.','Arriba, en la planta diez, hay un mirador desde el que se ve St Paul\'s al otro lado del río.'],r:'Buscad una obra que no sea un cuadro ni una estatua. ¿De qué está hecha?'},
+yva:{h:'El Young V&A',s:['El Young V&A es un museo pensado para niños y niñas. Antes se llamaba Museo de la Infancia.','Tiene juguetes de todas las épocas: muñecas de hace cientos de años, trenes, peluches y videojuegos.','Hay casas de muñecas antiguas con muebles diminutos, y zonas para tocar, construir y disfrazarse.'],r:'Encontrad un juguete que sea más viejo que vuestros abuelos y otro que tengáis en casa.'},
+ltm:{h:'El Museo del Transporte',s:['Este museo cuenta cómo se ha movido la gente por Londres en los últimos doscientos años.','Hay un autobús tirado por caballos, de los primeros que hubo, y los famosos autobuses rojos de dos pisos.','El metro de Londres fue el primero del mundo: se abrió en 1863 y al principio los trenes eran de vapor, ¡bajo tierra!','Aquí podéis subir a los autobuses y sentaros en la cabina de un tren de metro.'],r:'Encontrad el autobús más antiguo, el de los caballos. ¿Cuántas personas caben arriba?'},
+nmm:{h:'Greenwich y el Museo Marítimo',s:['Greenwich fue durante siglos el gran puerto de la marina inglesa.','En el Museo Marítimo hay barcos, mapas antiguos y el abrigo que llevaba el almirante Nelson en la batalla de Trafalgar, con el agujero de la bala.','Fuera está el Cutty Sark, un velero de 1869 que traía té desde China. Era de los más rápidos de su tiempo.','En lo alto de la colina está el Observatorio Real, donde pasa el meridiano cero, la línea desde la que se cuentan las horas del mundo. Ahora está cerrado por obras.'],r:'Encontrad el abrigo de Nelson. ¿En qué lado está el agujero?'},
+dia:{h:'El parque de Peter Pan',s:['Este parque infantil se hizo en memoria de Diana, la princesa de Gales, a la que le encantaban los niños.','El barco pirata de madera está inspirado en Peter Pan. El escritor del libro, J. M. Barrie, vivía muy cerca y paseaba por estos jardines.','Muy cerca, junto al lago, hay una estatua de Peter Pan tocando la flauta, rodeado de hadas, ardillas y conejos.'],r:'Buscad el barco pirata. ¿Cuántos mástiles tiene?'},
+hms:{h:'El HMS Belfast',s:['Este barco gris es el HMS Belfast, un barco de guerra de la Segunda Guerra Mundial. Se botó en 1938.','Participó en el desembarco de Normandía en 1944, disparando a la costa desde el mar.','Sus cañones podían lanzar proyectiles a unos veinte kilómetros. Dicen que ahora apuntan a una gasolinera de autopista que está a esa distancia.','Dentro vivían unos ochocientos marineros, con cocina, hospital y hasta peluquería.'],r:'Contad los cañones de las torres de delante. ¿Cuántos hay en cada torre?'}
 };
 
 /* ---------- Estado ---------- */
@@ -996,7 +1064,7 @@ function todayId(){const n=new Date();const iso=n.getFullYear()+'-'+String(n.get
 function tabs(cur){
  const tid=todayId();
  $('#tabs').innerHTML=DAYS.map(d=>`<a href="#dia-${d.id}" class="${d.id===tid?'today':''}" ${cur==='dia-'+d.id?'aria-current="page"':''}>${d.tab}</a>`).join('')+
-  `<a href="#metro" ${cur==='metro'?'aria-current="page"':''}>🚇 Metro cerca</a><a href="#audioguias" ${cur==='audioguias'?'aria-current="page"':''}>Audioguías</a><a href="#info" ${cur==='info'?'aria-current="page"':''}>Info útil</a>`;
+  `<a href="#explorar" ${cur==='explorar'?'aria-current="page"':''}>🗺️ Explorar</a><a href="#metro" ${cur==='metro'?'aria-current="page"':''}>🚇 Metro cerca</a><a href="#audioguias" ${cur==='audioguias'?'aria-current="page"':''}>Audioguías</a><a href="#info" ${cur==='info'?'aria-current="page"':''}>Info útil</a>`;
  const c=$('#tabs [aria-current]');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
 }
 function route(){
@@ -1004,6 +1072,8 @@ function route(){
  if(!h){const t=todayId();h=t?'dia-'+t:'dia-28'}
  tabs(h);
  if(h!=='metro')stopMetro();
+ if(h!=='explorar'&&xmap){xmap.remove();xmap=null}
+ if(h==='explorar')return renderExplore();
  if(h==='metro')return renderMetro();
  if(h==='audioguias')return renderAudio();
  if(h==='info')return renderInfo();
@@ -1223,7 +1293,7 @@ function renderMetro(){
  $('#mlegsel').onchange=e=>{mx.leg=L.find(x=>x.id===e.target.value)||null;drawLeg();prepSeq().then(()=>{drawList();drawMetroMap()});drawList();drawMetroMap()};
  $('#mgps').onclick=()=>locateMetro();
  $('#mplace').onchange=e=>{const k=e.target.value;if(!k)return;mx.pos=[P[k][0],P[k][1]];mx.where='junto a '+P[k][2];findStations()};
- if(mx.stations.length){drawList();showMap();startTimers();refreshArr()}else locateMetro();
+ if(mx.stations.length){drawList();showMap();startTimers();refreshArr()}else if(mx.goto&&mx.pos){mx.goto=0;findStations()}else locateMetro();
 }
 function drawLeg(){const el=$('#mlegs');if(!el)return;
  if(!mx.leg){el.innerHTML='<span class="small">Sin trayecto elegido: se ven todos los trenes igual.</span>';return}
@@ -1375,6 +1445,199 @@ function moveTrains(){
  });
  Object.keys(mly.trnM).forEach(k=>{if(!seen[k]){mly.trnM[k].remove();delete mly.trnM[k]}});
 }
+
+/* ---------- Explorar: sitios de interés ----------
+   c: categorías (la primera manda en el icono) · f: gratis · pr: precio · pp: aprox. por persona
+   dd: abierto 28,29,30,31,1 → '1' sí, '0' cerrado, 'p' horario especial, '?' sin confirmar
+   st: [estación, líneas TfL, min a pie] · th: desde el hotel · src: of = web oficial, gu = guía, pl = plan del viaje
+   ck: fecha de la comprobación · a: audioguía (clave de A) */
+const CAT={imp:['⭐','Imprescindibles','#5b3f9e'],mus:['🏛️','Museos','#0b6e99'],mer:['🎄','Mercados navideños','#0b7a3b'],luz:['✨','Luces de Navidad','#b26b00'],hp:['⚡','Harry Potter','#8a1c2b'],nin:['🧒','Para las niñas','#d9231b']};
+const NUT='Aviso para Sofía: en los puestos de dulces suele haber frutos de cáscara (turrón, garrapiñadas, crepes con Nutella). Llevadle algo suyo o preguntad "Does this contain nuts?".';
+const SITES=[
+{k:'wes',r:5,rz:'Icono de Londres, gratis y muy visual.',c:['imp'],f:1,pr:'Gratis por fuera',dur:'30–45 min',hr:'Por fuera, a cualquier hora. Big Ben da las horas.',dd:'11111',i:'El Parlamento y la torre del reloj, junto al río. La mejor foto, desde el puente de Westminster.',kid:'Esperad a que den las horas: la campana suena fuerte.',st:[['Westminster','jubilee district circle',2]],th:'Victoria line hasta Green Park y Jubilee line hasta Westminster: unos 30 min.',a:'wes',src:'pl'},
+{k:'abbey',r:2,rz:'Cara para 4 (92 £) y es mucho texto y explicaciones en inglés.',n:'Abadía de Westminster',ll:[51.4994,-0.1273],c:['imp'],pr:'32 £ adulto · 14 £ niña (6–17)',pp:'≈ 23 £ por persona (92 £ los 4)',dur:'1,5 h',hr:'Visitas normalmente lun–sáb 9:30–15:30. Es una iglesia: en Navidad cambia por los oficios y puede cerrar sin aviso.',dd:'?????',i:'Aquí se coronan los reyes desde 1066 y están enterrados Isaac Newton y Charles Darwin. Por fuera es gratis.',kid:'Buscad la Silla de la Coronación, de hace unos 700 años.',st:[['Westminster','jubilee district circle',4],["St James's Park",'district circle',6]],th:'Victoria line hasta Green Park y Jubilee line hasta Westminster: unos 30 min.',a:'abbey',url:'https://www.westminster-abbey.org/visit-us/prices-and-entry-times',src:'of'},
+{k:'buc',r:4,rz:'Gratis y lo reconocen; por dentro no se visita en invierno.',n:'Palacio de Buckingham',c:['imp'],f:1,pr:'Gratis por fuera',dur:'30 min (1 h con el cambio de guardia)',hr:'Por fuera, siempre. Cambio de guardia: lun 28 y mié 30 dic a las 11:00 (calendario no oficial; puede cancelarse).',dd:'11111',i:'La casa del rey en Londres. Por dentro solo se visita en verano.',kid:'Si hay bandera real arriba, el rey está en casa.',st:[['Green Park','victoria jubilee piccadilly',8],["St James's Park",'district circle',9],['Victoria','victoria district circle',10]],th:'Victoria line directa hasta Green Park: unos 20 min, y 8 min a pie por el parque.',a:'buc',url:'https://www.householddivision.org.uk/changing-the-guard-calendar',src:'gu'},
+{k:'hg',r:5,rz:'Caballos y soldados de cerca, gratis y sin aglomeraciones.',c:['imp','nin'],f:1,pr:'Gratis',dur:'45 min',hr:'Relevo a caballo cada día a las 11:00 (domingo 10:00). Llegad a las 10:45.',dd:'11111',i:'Soldados a caballo con casco y coraza. Hay menos gente que en Buckingham.',kid:'Los caballos están muy cerca: se pueden ver de frente.',st:[['Charing Cross','northern bakerloo',6],['Embankment','northern bakerloo district circle',6],['Westminster','jubilee district circle',7]],th:'Victoria line hasta Green Park y Jubilee hasta Westminster: unos 30 min.',a:'hg',src:'pl'},
+{k:'tra',r:4,rz:'Leones, árbol de Noruega y mercadillo, todo gratis.',c:['imp','luz','mer'],f:1,pr:'Gratis',dur:'30 min',hr:'Siempre abierta. Mercado de Navidad hasta el 3 ene, 10:00–22:00.',dd:'11111',i:'La columna de Nelson, los leones y el árbol de Navidad que regala Noruega. Mercadillo con casetas.',kid:'Los leones de bronce: la foto típica es a su lado (sin subir si hay hielo).',nut:NUT,st:[['Charing Cross','northern bakerloo',2],['Leicester Square','northern piccadilly',5],['Embankment','northern bakerloo district circle',6]],th:'Victoria line hasta Oxford Circus y Bakerloo hasta Charing Cross: unos 25 min.',a:'tra',url:'https://www.timeout.com/london/news/christmas-market-opening-dates-2026-110626',src:'gu'},
+{k:'pic',r:4,rz:'Pantallas gigantes y escena de Harry Potter; mejor de noche.',n:'Piccadilly Circus',ll:[51.5100,-0.1347],c:['imp','hp','luz'],f:1,pr:'Gratis',dur:'15 min',hr:'Siempre. Las pantallas gigantes lucen más de noche.',dd:'11111',i:'Pantallas enormes y la estatua que todos llaman Eros. Aquí casi atropella un autobús a Harry, Ron y Hermione en "Las reliquias de la Muerte".',kid:'Contad cuántos autobuses rojos de dos pisos pasan en un minuto.',st:[['Piccadilly Circus','piccadilly bakerloo',1]],th:'Victoria line hasta Oxford Circus y Bakerloo una parada: unos 22 min.',a:'pic',src:'pl'},
+{k:'eye',r:3,rz:'Espectacular, pero 110–140 £ los 4; el Sky Garden da vistas gratis.',n:'London Eye',ll:[51.5033,-0.1196],c:['imp','nin'],pr:'Desde 29 £ adulto online (39 £ en taquilla); niñas algo menos',pp:'≈ 28–35 £ por persona (110–140 £ los 4)',dur:'30 min la vuelta + cola',hr:'Hoy 10:00–20:30. Horario de Navidad sin publicar en la web: revisadlo.',dd:'?????',i:'La noria de 135 m junto al río. Una vuelta dura media hora. Desde el Sky Garden se ve Londres gratis.',kid:'Desde arriba se ve el Big Ben y la cúpula de St Paul\'s.',st:[['Waterloo','jubilee northern bakerloo waterloo-city',6],['Westminster','jubilee district circle',7],['Embankment','northern bakerloo district circle',8]],th:'Victoria line hasta Green Park y Jubilee hasta Waterloo: unos 30 min.',a:'eye',url:'https://www.londoneye.com/tickets/',src:'of'},
+{k:'sb',r:4,rz:'Casetas, luces y río con vistas al Big Ben, gratis.',n:'South Bank Winter Market',c:['mer','imp'],f:1,pr:'Gratis (se paga lo que comáis)',dur:'45 min',hr:'Hasta el 4 ene, 11:00–22:00. CERRADO el 25 y el 31 dic.',dd:'1110?',i:'Casetas de madera junto al río, al lado del London Eye. Comida caliente y luces.',kid:'Paseo con vistas al Big Ben al otro lado del río.',nut:NUT,st:[['Waterloo','jubilee northern bakerloo waterloo-city',5],['Embankment','northern bakerloo district circle',7]],th:'Victoria line hasta Green Park y Jubilee hasta Waterloo: unos 30 min.',a:'sb',url:'https://southbank.london/whats-on/winter-market',src:'of'},
+{k:'tow',r:4,rz:'Castillo y cuervos por fuera gratis; dentro, 114 £ los 4.',c:['imp','nin'],pr:'38 £ adulto · 19 £ niña. Por fuera, gratis',pp:'≈ 28,50 £ por persona (114 £ los 4)',dur:'Por fuera 45 min · dentro 3 h',hr:'Muelle del río (Tower Wharf) gratis, 7:00–19:00. Horario de dentro en Navidad: revisadlo.',dd:'?????',i:'Castillo de casi mil años con las Joyas de la Corona. El 2x1 del tren no vale del 19 al 31 dic.',kid:'Los cuervos: dice la leyenda que si se van, el reino caerá.',st:[['Tower Hill','district circle',3],['Tower Gateway','dlr',4]],th:'Tren a Liverpool Street (15 min) y Circle line hasta Tower Hill: unos 30 min.',a:'tow',url:'https://www.hrp.org.uk/tower-of-london/visit/',src:'pl'},
+{k:'tb',r:5,rz:'El puente que más les va a impresionar, y cruzarlo es gratis.',c:['imp','nin'],f:1,pr:'Cruzar, gratis. Por dentro: familia 2+2 desde 43,74 £ online',pp:'Por dentro ≈ 11 £ por persona',dur:'20 min cruzar · 1 h por dentro',hr:'Se cruza a cualquier hora. Por dentro, revisad el horario de Navidad.',dd:'11111',i:'El puente con dos torres que se abre para dejar pasar barcos. Por dentro hay pasarelas con suelo de cristal.',kid:'Mirad hacia abajo por el suelo de cristal (si entráis).',st:[['Tower Hill','district circle',8],['London Bridge','jubilee northern',12]],th:'Tren a Liverpool Street y Circle line hasta Tower Hill: unos 30 min.',a:'tb',url:'https://www.towerbridge.org.uk',src:'pl'},
+{k:'stp',r:2,rz:'Bonita, pero 64,50 £ la familia y poco para niñas.',n:"Catedral de St Paul's",ll:[51.5138,-0.0984],c:['imp','hp'],pr:'27 £ adulto · 10,50 £ niña (6–17) · familia 2+2: 64,50 £',pp:'≈ 16 £ por persona (64,50 £ los 4)',dur:'1,5–2 h',hr:'Visitas lun–sáb desde las 8:30, última entrada hacia las 16:00. Domingo, solo misas. En Navidad, mirad su calendario.',dd:'????0',i:'La gran cúpula de Christopher Wren, terminada en 1710 tras el Gran Incendio. Su escalera de caracol sale en "El prisionero de Azkaban". Por fuera es gratis.',kid:'En la Galería de los Susurros, si habláis bajito pegados a la pared, se os oye al otro lado.',st:[["St Paul's",'central',3],['Mansion House','district circle',6]],th:'Tren a Liverpool Street y Central line dos paradas hasta St Paul\'s: unos 30 min.',a:'stp',url:'https://www.stpauls.co.uk/visit',src:'of'},
+{k:'mil',r:3,rz:'Paseo con vistas y guiño a Harry Potter; se hace en 10 min.',c:['hp','imp'],f:1,pr:'Gratis',dur:'15 min',hr:'Siempre.',dd:'11111',i:'Puente peatonal entre St Paul\'s y la Tate Modern. Los mortífagos lo destruyen al principio de "El misterio del príncipe".',kid:'Desde el centro se ven St Paul\'s, el Shard y Tower Bridge.',st:[["St Paul's",'central',6],['Mansion House','district circle',7],['Blackfriars','district circle',8]],th:'Tren a Liverpool Street y Central line hasta St Paul\'s: unos 30 min.',a:'mil',src:'pl'},
+{k:'sky',r:5,rz:'Vistas de todo Londres, ya reservado con la comida.',c:['imp','nin'],f:1,pr:'Gratis con reserva (el 31 va con la comida de Larch)',dur:'1 h',hr:'Jue 31: subís después de comer en Larch (13:00–14:30).',dd:'???1?',i:'Jardín con vistas en lo alto del edificio Walkie-Talkie.',kid:'Buscad el río y contad los puentes.',st:[['Monument','district circle',3],['Bank','central northern waterloo-city dlr',5]],th:'Tren a Liverpool Street y 12 min a pie: unos 30 min.',a:'sky',url:'https://skygarden.london',src:'pl'},
+{k:'lea',r:4,rz:'Parece el Callejón Diagon de verdad, gratis y cubierto.',c:['hp'],f:1,pr:'Gratis',dur:'20 min',hr:'Calle cubierta, siempre abierta; las tiendas cierran en festivos.',dd:'11111',i:'Mercado victoriano de 1881 que hizo de Callejón Diagon en "La piedra filosofal".',kid:'Buscad la puerta azul de la óptica de Bull\'s Head Passage: es la entrada al Caldero Chorreante.',st:[['Monument','district circle',5],['Bank','central northern waterloo-city dlr',5],['Liverpool Street','central circle hammersmith-city metropolitan elizabeth',8]],th:'Tren a Liverpool Street y 8 min a pie: unos 25 min.',a:'lea',src:'pl'},
+{k:'kx',r:5,rz:'La foto de Harry Potter que más les va a gustar, gratis.',n:"Andén 9¾ (King's Cross)",c:['hp','nin'],f:1,pr:'Foto con el carrito gratis (la del fotógrafo, de pago)',pp:'Gratis si hacéis la foto vosotros',dur:'30–60 min (hay cola)',hr:'Tienda: lun–sáb 8:00–22:00, dom 9:00–20:00. Horario de Navidad sin publicar.',dd:'11111',i:'El carrito que se mete en la pared entre los andenes 9 y 10, y la tienda oficial de Harry Potter.',kid:'Os dejan una bufanda de vuestra casa de Hogwarts para la foto.',st:[["King's Cross St Pancras",'victoria northern piccadilly circle hammersmith-city metropolitan',2]],th:'Victoria line directa: unos 10 min.',a:'kx',url:'https://harrypottershop.co.uk/pages/platform934',src:'of'},
+{k:'cec',r:2,rz:'Curioso, pero solo son librerías: mejor si pasáis cerca.',n:'Cecil Court',ll:[51.5106,-0.1275],c:['hp'],f:1,pr:'Gratis',dur:'15 min',hr:'Calle, siempre. Las librerías abren de día.',dd:'11111',i:'Callejón de librerías antiguas que, según se cuenta, inspiró el Callejón Diagon.',kid:'Buscad la placa de Mozart: vivió aquí con 8 años.',st:[['Leicester Square','northern piccadilly',2],['Charing Cross','northern bakerloo',4]],th:'Victoria line hasta Green Park y Piccadilly hasta Leicester Square: unos 25 min.',a:'cec',src:'pl'},
+{k:'wbs',r:3,rz:'Lo mejor para fans de Harry Potter, pero 192 £ + tren y medio día.',n:'Estudios de Harry Potter (Warner Bros)',ll:[51.6903,-0.4181],c:['hp','nin'],pr:'61 £ adulto · 48 £ niña (5–15) · familia 192 £',pp:'≈ 48 £ por persona (192 £ los 4) + tren',dur:'Medio día largo (3–4 h dentro + 1,5 h de viaje cada trayecto)',hr:'"Hogwarts en la nieve" del 14 nov al 17 ene. Hay que reservar antes; no se vende en la puerta.',dd:'?????',i:'Los decorados de verdad: el Gran Comedor, el Callejón Diagon y el Expreso de Hogwarts. Está fuera de Londres (Leavesden).',kid:'El Gran Comedor decorado de Navidad y la cerveza de mantequilla.',st:[['Watford Junction (tren + bus lanzadera)','',0]],th:'Victoria line a Euston, tren a Watford Junction y bus lanzadera: 1,5 h aprox. Mucho dinero y tiempo para este viaje.',a:'wbs',url:'https://wbstudiotour.co.uk/es/tickets',src:'of'},
+{k:'cg',r:5,rz:'Artistas callejeros, luces y ambiente navideño: gratis y sin idioma.',c:['imp','luz','mer','nin'],f:1,pr:'Gratis',dur:'45 min',hr:'Mercado de Navidad hasta el 2 ene: lun–sáb 10:00–21:00, dom 12:00–17:00.',dd:'11111',i:'Antiguo mercado con artistas callejeros, el gran árbol y adornos gigantes.',kid:'Los artistas callejeros: magos y malabaristas que no necesitan hablar.',nut:NUT,st:[['Covent Garden','piccadilly',2],['Leicester Square','northern piccadilly',5]],th:'Victoria line hasta Green Park y Piccadilly hasta Covent Garden: unos 28 min.',a:'cg',url:'https://www.timeout.com/london/news/christmas-market-opening-dates-2026-110626',src:'gu'},
+{k:'lsq',r:4,rz:'Mercadillo y pista para mirar; al lado, LEGO y M&M\'s.',n:'Leicester Square: mercado y pista',ll:[51.5103,-0.1301],c:['mer','nin'],f:1,pr:'Entrar gratis (pista de hielo, de pago)',dur:'30 min',hr:'Hasta el 3 ene, 10:00–22:00.',dd:'11111',i:'Casetas de Navidad alrededor de la pista de hielo. Al lado están la tienda de LEGO y M&M\'s World.',kid:'Se puede mirar a los patinadores desde fuera sin pagar.',nut:NUT,st:[['Leicester Square','northern piccadilly',2],['Piccadilly Circus','piccadilly bakerloo',4]],th:'Victoria line hasta Green Park y Piccadilly hasta Leicester Square: unos 25 min.',url:'https://www.timeout.com/london/news/christmas-market-opening-dates-2026-110626',src:'gu'},
+{k:'lego',r:4,rz:'Les encanta a esas edades y entrar es gratis (cuidado con comprar).',n:"LEGO Store y M&M's World",ll:[51.5104,-0.1314],c:['nin'],f:1,pr:'Entrar gratis',dur:'45 min',hr:'Abiertas cada día; horario de Navidad sin comprobar.',dd:'?????',i:'La tienda de LEGO tiene un Big Ben y un vagón de metro hechos con piezas. M&M\'s World tiene cuatro plantas.',kid:'Buscad el vagón de metro de LEGO y sentaos dentro.',st:[['Leicester Square','northern piccadilly',2],['Piccadilly Circus','piccadilly bakerloo',3]],th:'Victoria line hasta Green Park y Piccadilly hasta Leicester Square: unos 25 min.',src:'rv'},
+{k:'ham',r:5,rz:'Siete plantas de juguetes con demostraciones: imprescindible con niñas.',c:['nin','luz'],f:1,pr:'Entrar gratis',dur:'45 min–1 h',hr:'Abierta cada día; horario de Navidad sin comprobar.',dd:'?????',i:'Siete plantas de juguetes en Regent Street; los dependientes hacen demostraciones.',kid:'Los dependientes enseñan los juguetes sin hablar casi: se entiende todo.',st:[['Oxford Circus','victoria central bakerloo',4],['Piccadilly Circus','piccadilly bakerloo',6]],th:'Victoria line directa hasta Oxford Circus: unos 17 min.',a:'ham',src:'rv'},
+{k:'reg',r:5,rz:'Las luces de Navidad más bonitas, gratis.',n:'Luces de Regent Street',ll:[51.5115,-0.1395],c:['luz','imp'],f:1,pr:'Gratis',dur:'30 min paseando',hr:'Cada tarde desde que anochece (hacia las 16:00) hasta medianoche, hasta principios de enero.',dd:'11111',i:'Ángeles de luz sobre la calle curva más elegante de Londres. Sigue hasta Piccadilly Circus.',kid:'Desde la acera de Hamleys se ven las luces una detrás de otra, como un túnel.',st:[['Oxford Circus','victoria central bakerloo',2],['Piccadilly Circus','piccadilly bakerloo',4]],th:'Victoria line directa hasta Oxford Circus: unos 17 min.',a:'reg',url:'https://londonist.com/london/christmas-in-london/london-west-end-christmas-lights-map-where-when-to-see',src:'gu'},
+{k:'oxs',r:3,rz:'Luces bonitas, pero mucha gente y sobre todo tiendas.',n:'Luces de Oxford Street',ll:[51.5152,-0.1440],c:['luz'],f:1,pr:'Gratis',dur:'30 min paseando',hr:'Cada tarde de 16:00 a medianoche, hasta principios de enero.',dd:'11111',i:'La gran calle de tiendas, con luces de lado a lado. Hay mucha gente: id de la mano.',st:[['Oxford Circus','victoria central bakerloo',2],['Bond Street','central jubilee elizabeth',8],['Tottenham Court Road','central northern elizabeth',8]],th:'Victoria line directa hasta Oxford Circus: unos 17 min.',url:'https://londonist.com/london/christmas-in-london/london-west-end-christmas-lights-map-where-when-to-see',src:'gu'},
+{k:'car',r:3,rz:'Calle corta y vistosa; combina con Regent Street.',n:'Carnaby Street',ll:[51.5131,-0.1389],c:['luz'],f:1,pr:'Gratis',dur:'20 min',hr:'Luces cada tarde desde las 16:00.',dd:'11111',i:'Calle peatonal con una decoración distinta cada año, colgada sobre las cabezas.',st:[['Oxford Circus','victoria central bakerloo',4]],th:'Victoria line directa hasta Oxford Circus: unos 17 min.',url:'https://londonist.com/london/christmas-in-london/london-west-end-christmas-lights-map-where-when-to-see',src:'gu'},
+{k:'ww',r:5,rz:'Feria de Navidad con pista y atracciones: ya comprado.',c:['mer','nin'],pr:'Comprado para el mar 29 (88,50 £)',pp:'Entrada suelta desde 5,50 £; atracciones 4,50–6,50 £',dur:'3–4 h',hr:'Hasta el 3 ene, normalmente 10:00–22:00.',dd:'11111',i:'La gran feria de Navidad de Hyde Park: pista de hielo, atracciones y mercadillo.',kid:'La pista de hielo y el tobogán de hielo.',nut:NUT,st:[['Hyde Park Corner','piccadilly',5],['Marble Arch','central',8]],th:'Victoria line hasta Green Park y Piccadilly una parada: unos 25 min.',a:'ww',url:'https://hydeparkwinterwonderland.com',src:'pl'},
+{k:'kxm',r:3,rz:'Mercadillo agradable si vais al Andén 9¾.',n:"Mercado de invierno de King's Cross",ll:[51.5354,-0.1253],c:['mer'],f:1,pr:'Gratis',dur:'30 min',hr:'Hasta el 3 ene: dom–jue 11:00–22:00, vie–sáb 11:00–23:00.',dd:'11111',i:'Casetas en Granary Square, junto a las fuentes del canal. Combina con el Andén 9¾.',nut:NUT,st:[["King's Cross St Pancras",'victoria northern piccadilly circle hammersmith-city metropolitan',6]],th:'Victoria line directa a King\'s Cross: unos 10 min, y 6 min a pie.',url:'https://www.timeout.com/london/news/christmas-market-opening-dates-2026-110626',src:'gu'},
+{k:'wbr',r:3,rz:'Mercadillo con vistas a Tower Bridge, de paso el 31.',n:'Winter by the River',ll:[51.5052,-0.0850],c:['mer'],f:1,pr:'Gratis',dur:'30 min',hr:'Hasta el 3 ene, 11:00–22:00.',dd:'11111',i:'Mercado junto al río entre London Bridge y Tower Bridge, con vistas a la Torre.',nut:NUT,st:[['London Bridge','jubilee northern',4]],th:'Victoria line hasta Green Park y Jubilee hasta London Bridge: unos 35 min.',url:'https://www.timeout.com/london/news/christmas-market-opening-dates-2026-110626',src:'gu'},
+{k:'bor',r:4,rz:'Mercado de comida muy animado y gratis de pasear; el 31 os pilla de camino.',c:['mer'],f:1,pr:'Gratis (se paga lo que comáis)',dur:'45 min',hr:'Jue 31: 10:00–15:00. Otros días de diciembre: lun–vie 10:00–17:00, sáb 9:00–17:00, dom 10:00–16:00.',dd:'111p?',i:'Mercado de comida de hace unos mil años, debajo de las vías del tren.',kid:'Puestos de queso gigante y pan recién hecho.',nut:'Aviso para Sofía: muchos puestos llevan frutos de cáscara. Llevadle algo suyo o preguntad "Does this contain nuts?".',st:[['London Bridge','jubilee northern',3],['Borough','northern',7]],th:'Victoria line hasta Green Park y Jubilee hasta London Bridge: unos 35 min.',a:'bor',url:'https://boroughmarket.org.uk',src:'pl'},
+{k:'bm',r:4,rz:'Momias y Egipto les encantan; gratis, aunque es enorme.',n:'British Museum',ll:[51.5194,-0.1270],c:['mus','imp','nin'],f:1,pr:'Gratis (mejor con entrada gratis reservada)',dur:'2 h',hr:'10:00–17:00 (viernes hasta las 20:30). Cerrado 24–26 dic. El 1 ene no lo dice la web.',dd:'1111?',i:'Momias egipcias, la Piedra de Rosetta y el gran patio con techo de cristal.',kid:'Las momias (salas 62–63) y los guerreros de ajedrez de Lewis que se muerden el escudo.',st:[['Russell Square','piccadilly',5],['Tottenham Court Road','central northern elizabeth',7],['Holborn','central piccadilly',7]],th:'Victoria line hasta Oxford Circus y Central line una parada: unos 25 min.',a:'bm',url:'https://www.britishmuseum.org/visit',src:'of'},
+{k:'ng',r:2,rz:'Gratis, pero cuadros y más cuadros: se cansan pronto.',n:'National Gallery',ll:[51.5089,-0.1283],c:['mus'],f:1,pr:'Gratis',dur:'1–1,5 h',hr:'10:00–18:00 (viernes hasta las 21:00). Cerrada 24–26 dic y el 1 ene.',dd:'11110',i:'Más de 2.000 cuadros, de Velázquez a Van Gogh. Está en Trafalgar Square.',kid:'Los Girasoles de Van Gogh (sala 43): ¿cuántas flores veis?',st:[['Charing Cross','northern bakerloo',3],['Leicester Square','northern piccadilly',4]],th:'Victoria line hasta Oxford Circus y Bakerloo hasta Charing Cross: unos 25 min.',a:'ng',url:'https://www.nationalgallery.org.uk/visiting/opening-times-and-admission',src:'of'},
+{k:'nhm',r:5,rz:'Dinosaurios y la ballena: gratis y ya reservado.',c:['mus','nin','imp'],f:1,pr:'Gratis (reservado el mar 29 a las 11:45)',dur:'2 h',hr:'Mar 29 reservado. Horario de los otros días: revisad su web.',dd:'?1???',i:'Dinosaurios, la ballena azul colgada del techo y una sala de terremotos.',kid:'El T. rex que se mueve y ruge.',st:[['South Kensington','piccadilly district circle',5]],th:'Victoria line hasta Green Park y Piccadilly hasta South Kensington: unos 35 min.',a:'nhm',url:'https://www.nhm.ac.uk',src:'pl'},
+{k:'sci',r:5,rz:'Cohetes e inventos que se entienden sin inglés; reservado.',c:['mus','nin'],f:1,pr:'Gratis (reservado el mar 29). Wonderlab, de pago',dur:'1,5–2 h',hr:'Mar 29 reservado, entrada 10:00–10:30. Otros días: revisad su web.',dd:'?1???',i:'Inventos que cambiaron el mundo: locomotoras, cohetes y la cápsula del Apolo 10.',kid:'La sala del espacio y los cohetes de verdad.',st:[['South Kensington','piccadilly district circle',6]],th:'Victoria line hasta Green Park y Piccadilly hasta South Kensington: unos 35 min.',a:'sci',url:'https://www.sciencemuseum.org.uk',src:'pl'},
+{k:'va',r:2,rz:'Gratis, pero más para adultos.',n:'V&A (Victoria and Albert Museum)',ll:[51.4966,-0.1722],c:['mus'],f:1,pr:'Gratis',dur:'1–1,5 h',hr:'10:00–17:45 (viernes hasta las 22:00). La web no dice nada de Navidad: revisadlo.',dd:'?????',i:'Museo de arte y diseño: vestidos, joyas, espadas y copias gigantes de estatuas.',kid:'El Tigre de Tipu, un tigre de madera que se come a un soldado y suena como un órgano.',st:[['South Kensington','piccadilly district circle',5]],th:'Victoria line hasta Green Park y Piccadilly hasta South Kensington: unos 35 min.',a:'va',url:'https://www.vam.ac.uk/visit',src:'of'},
+{k:'tm',r:2,rz:'Arte moderno: gratis y con vistas, poco atractivo para ellas.',n:'Tate Modern',ll:[51.5076,-0.0994],c:['mus'],f:1,pr:'Gratis (las exposiciones especiales, de pago)',dur:'1 h',hr:'Dom–jue 10:00–18:00, vie–sáb 10:00–21:00. Navidad sin publicar: revisadlo.',dd:'?????',i:'Arte moderno dentro de una antigua central eléctrica. Desde la planta 10 hay vistas gratis.',kid:'La Sala de Turbinas, enorme, y el mirador de arriba.',st:[['Blackfriars','district circle',9],['Southwark','jubilee',10],["St Paul's",'central',12]],th:'Victoria line hasta Green Park y Jubilee hasta Southwark: unos 35 min.',a:'tm',url:'https://www.tate.org.uk/visit/tate-modern',src:'of'},
+{k:'yva',r:4,rz:'Museo hecho para su edad, gratis y para tocar.',n:'Young V&A',ll:[51.5291,-0.0553],c:['mus','nin'],f:1,pr:'Gratis, sin reserva',dur:'1,5 h',hr:'10:00–17:45. Cerrado 24–26 dic. El 1 ene no lo dice la web.',dd:'1111?',i:'Museo pensado para niños: juguetes de todas las épocas, casas de muñecas y zonas para tocar y crear.',kid:'Aquí se puede tocar y jugar: está hecho para su edad.',st:[['Bethnal Green','central',2]],th:'Tren a Liverpool Street (15 min) y Central line dos paradas: unos 30 min.',a:'yva',url:'https://www.vam.ac.uk/young/visit',src:'of'},
+{k:'ltm',r:3,rz:'Divertido para subirse a los autobuses, pero 54 £.',n:'Museo del Transporte de Londres',ll:[51.5120,-0.1215],c:['mus','nin'],pr:'27 £ adulto · menores de 18, gratis',pp:'≈ 13,50 £ por persona (54 £ los 4). La entrada de adulto vale un año',dur:'1,5 h',hr:'10:00–18:00 (última entrada 17:15). Navidad: revisadlo.',dd:'?????',i:'Autobuses, tranvías y trenes de metro antiguos en Covent Garden.',kid:'Se suben a los autobuses y se sientan en la cabina de un tren.',st:[['Covent Garden','piccadilly',3],['Leicester Square','northern piccadilly',6]],th:'Victoria line hasta Green Park y Piccadilly hasta Covent Garden: unos 28 min.',a:'ltm',url:'https://www.ltmuseum.co.uk',src:'gu'},
+{k:'nmm',r:2,rz:'Lejos y el Observatorio (lo mejor) está cerrado.',n:'Greenwich: Museo Marítimo',ll:[51.4810,-0.0054],c:['mus','imp'],f:1,pr:'Museo Marítimo gratis. Cutty Sark, de pago',dur:'Medio día (con el parque)',hr:'Museo Marítimo y Cutty Sark: 10:00–17:00. El Observatorio Real (el meridiano) está CERRADO por obras.',dd:'?????',i:'Barcos, mapas y el abrigo de Nelson. Al lado, el velero Cutty Sark y el parque de Greenwich.',kid:'El abrigo de Nelson con el agujero de la bala.',st:[['Cutty Sark','dlr',8]],th:'Tren a Stratford, DLR hasta Cutty Sark: unos 50 min.',a:'nmm',url:'https://www.rmg.co.uk/plan-your-visit/opening-times',src:'of'},
+{k:'dia',r:3,rz:'Barco pirata genial para la de 8; a la de 12 puede quedarle pequeño.',n:'Parque infantil Diana (Peter Pan)',ll:[51.5067,-0.1883],c:['nin'],f:1,pr:'Gratis',dur:'45 min',hr:'Noviembre a enero: 10:00–15:45 (última entrada 15:30). Solo entran adultos con niños de hasta 12 años.',dd:'?????',i:'Gran barco pirata de madera en Kensington Gardens, inspirado en Peter Pan.',kid:'Al barco pirata. Cerca está la estatua de Peter Pan.',st:[['Queensway','central',7],['Bayswater','district circle',9]],th:'Victoria line hasta Oxford Circus y Central line hasta Queensway: unos 30 min.',a:'dia',url:'https://www.royalparks.org.uk/visit/parks/kensington-gardens/diana-memorial-playground',src:'of'},
+{k:'sh',r:2,rz:'Ya patináis en Winter Wonderland.',n:'Pista de hielo de Somerset House',ll:[51.5110,-0.1172],c:['nin'],pr:'Adulto desde 13 £ · niña (hasta 12) desde 11 £, más 1,50 £ de gestión por entrada',pp:'≈ 13,50 £ por persona',dur:'1 h',hr:'Hasta el 10 ene. 28–30 dic 9:00–22:00 (última sesión); 31 dic hasta las 17:00; 1 ene desde las 12:00.',dd:'111pp',i:'Pista de hielo en el patio de un palacio. Ya patináis en Winter Wonderland: esta es la alternativa.',st:[['Temple','district circle',3],['Covent Garden','piccadilly',8]],th:'Victoria line hasta Green Park, Piccadilly hasta Covent Garden y 8 min a pie: unos 35 min.',url:'https://www.somersethouse.org.uk/skate-times-tickets-faqs',src:'of'},
+{k:'hms',r:2,rz:'Interesante por fuera; dentro, precio sin confirmar y poco para niñas.',c:['imp','nin'],pr:'Por fuera, gratis. Por dentro, de pago (precio sin comprobar)',dur:'Por fuera 15 min · dentro 2 h',hr:'Revisad el horario de Navidad en la web del IWM.',dd:'?????',i:'Barco de guerra de la Segunda Guerra Mundial atracado en el Támesis.',kid:'Sus cañones podían disparar a unos 20 km.',st:[['London Bridge','jubilee northern',7],['Tower Hill','district circle',12]],th:'Victoria line hasta Green Park y Jubilee hasta London Bridge: unos 35 min.',a:'hms',url:'https://www.iwm.org.uk/visits/hms-belfast',src:'rv'},
+{k:'abb',r:3,rz:'Foto divertida y gratis, aunque hay que desviarse.',c:['imp'],f:1,pr:'Gratis',dur:'20 min',hr:'Siempre. Hay tráfico real.',dd:'11111',i:'El paso de cebra de la portada de los Beatles.',kid:'Foto cruzando en fila, rápido y con cuidado.',st:[["St John's Wood",'jubilee',6]],th:'Victoria line hasta Green Park y Jubilee hasta St John\'s Wood: unos 30 min.',a:'abb',src:'pl'}
+];
+/* ---------- Explorar: mapa de sitios ---------- */
+const HOTEL={k:'hotel',n:'Hotel (Tottenham Hale)',ll:[P.th[0],P.th[1]]};
+SITES.forEach(s=>{if(!s.ll)s.ll=[P[s.k][0],P[s.k][1]];if(!s.n)s.n=P[s.k][2]});
+const XDAYS=[['28','Lun 28'],['29','Mar 29'],['30','Mié 30'],['31','Jue 31'],['1','Vie 1']];
+const SRC={of:'Web oficial, comprobado el 7 dic 2026',gu:'Guía (no la web oficial), mirado el 7 dic 2026: confirmadlo',pl:'Del plan del viaje',rv:'Sin comprobar: miradlo antes de ir'};
+let ex=Object.assign({cats:[],free:false,day:'',ord:'r'},ls.get('lon-explora')||{});ex.sel=null;ex.all=false;
+let xmap=null,xly={},xme=null,xwatch=null;
+const norm=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
+function xsave(){ls.set('lon-explora',{cats:ex.cats,free:ex.free,day:ex.day,ord:ex.ord})}
+const stars=n=>`<span class="stars" aria-label="${n} de 5 estrellas">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
+function xdayIdx(){return XDAYS.findIndex(d=>d[0]===ex.day)}
+function xvisible(){const di=xdayIdx();return SITES.filter(s=>(!ex.cats.length||s.c.some(c=>ex.cats.includes(c)))&&(!ex.free||s.f)&&(di<0||s.dd[di]!=='0'))}
+function xdist(s){return meLL?hav(meLL,s.ll):null}
+const km=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
+function xlines(s){const r=[];(s.st||[]).forEach(t=>t[1].split(' ').forEach(l=>{if(l&&TL[l]&&!r.includes(l))r.push(l)}));return r}
+function renderExplore(){
+ if(xmap){xmap.remove();xmap=null}
+ $('#view').innerHTML=`<section class="sec"><h2>Explorar Londres</h2><p>Sitios de interés en el mapa, con el metro. Tocad uno para ver si es gratis, cuánto cuesta, cuánto tiempo lleva, cómo llegar y su audioguía.</p>
+ <div class="xchips" role="group" aria-label="Filtrar por tipo"><button class="chip" data-xc="" aria-pressed="${!ex.cats.length}">Todo</button>${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}">${v[0]} ${esc(v[1])}</button>`).join('')}</div>
+ <div class="mbar"><button class="chip" id="xfree" aria-pressed="${ex.free}">💷 Solo gratis</button>
+  <select id="xday" aria-label="Abierto el día"><option value="">Cualquier día</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abierto el ${d[1]}</option>`).join('')}</select>
+  <select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>Más interesantes primero</option><option value="d" ${ex.ord==='d'?'selected':''}>Más cerca primero</option></select></div>
+ <div class="fig xfig" id="xfig"></div>
+ <div class="mkey"><span><b class="kd f"></b> Gratis</span><span><b class="kd p">£</b> De pago</span><span><b class="kd h">H</b> Hotel</span><span><span class="me" style="display:inline-block;width:14px;height:14px;vertical-align:middle;border-width:2px"></span> Vosotros</span><span>Líneas: metro de TfL</span></div>
+ <p id="xmsg" class="small" hidden></p>
+ <div id="xcard"></div>
+ <h3 class="xlh" id="xlh"></h3><div id="xlist" class="xlist"></div>
+ <p class="small" style="margin-top:18px">Precios y horarios: cada ficha dice de dónde salen y cuándo se miraron. Cambian: confirmadlos en la web oficial antes de ir. Datos del metro: Powered by TfL Open Data.</p></section>`;
+ document.querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{const c=b.dataset.xc;if(!c)ex.cats=[];else ex.cats=ex.cats.includes(c)?ex.cats.filter(x=>x!==c):[...ex.cats,c];
+  document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.xc?ex.cats.includes(x.dataset.xc):!ex.cats.length));xsave();xrefresh(true)});
+ $('#xfree').onclick=e=>{ex.free=!ex.free;e.currentTarget.setAttribute('aria-pressed',ex.free);xsave();xrefresh(true)};
+ $('#xday').onchange=e=>{ex.day=e.target.value;xsave();xrefresh(true)};
+ $('#xord').onchange=e=>{ex.ord=e.target.value;xsave();if(ex.ord==='d'&&!meLL)xlocate(false);xlist(xvisible())};
+ xdrawMap();xrefresh(true);xcard();
+ if(meLL)xdrawMe();
+ try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')xlocate(false)}).catch(()=>{})}catch(e){}
+}
+function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
+function xdrawMap(){
+ const fig=$('#xfig');
+ if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
+ fig.innerHTML='<div id="xmap"></div><div class="mapbtns"><button class="btn sm" id="xball">Ver todo</button><button class="btn sm" id="xbme">📍 Mi ubicación</button><button class="btn sm" id="xbhot">🏨 Hotel</button><button class="btn sm" id="xbmet" aria-pressed="false">🚇 Todo el metro</button></div>';
+ xmap=L.map('xmap',{zoomSnap:.5,tap:true});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
+ ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
+ xmap.setView([51.508,-0.115],12.5);
+ L.marker(HOTEL.ll,{icon:L.divIcon({className:'',html:'<div class="xm h">H</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:900,title:HOTEL.n}).on('click',()=>xselect('hotel')).addTo(xmap);
+ $('#xball').onclick=()=>xfit();
+ $('#xbme').onclick=()=>xlocate(true);
+ $('#xbhot').onclick=()=>xselect('hotel');
+ $('#xbmet').onclick=e=>{ex.all=!ex.all;e.currentTarget.setAttribute('aria-pressed',ex.all);xmetro()};
+ xmetro();
+}
+function xfit(){const v=xvisible();if(!xmap||!v.length)return;const b=L.latLngBounds(v.filter(s=>s.k!=='wbs').map(s=>s.ll));if(v.length===1)b.extend(v[0].ll);xmap.fitBounds(b,{padding:[30,30],maxZoom:15})}
+function xrefresh(fit){
+ if(!xmap)return;
+ xly.sites.clearLayers();
+ const v=xvisible();
+ v.forEach(s=>{const c=CAT[s.c[0]];
+  L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="xm ${s.f?'f':'p'} ${ex.sel===s.k?'on':''}" style="--xc:${c[2]}">${c[0]}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:ex.sel===s.k?1000:500,title:s.n,keyboard:true})
+   .bindTooltip(esc(s.n)+' '+'★'.repeat(s.r),{direction:'top',offset:[0,-14]}).on('click',()=>xselect(s.k)).addTo(xly.sites)});
+ if(fit)xfit();
+ xlist(v);
+}
+function xprice(s){return`<span class="xpr ${s.f?'f':'p'}">${s.f?'Gratis':'£ De pago'}</span>`}
+function xlist(v){
+ const el=$('#xlist');if(!el)return;
+ const near=ex.ord==='d'&&meLL;const d=[...v].sort((a,b)=>near?xdist(a)-xdist(b):(b.r-a.r)||((meLL?xdist(a)-xdist(b):0)));
+ $('#xlh').textContent=v.length+' sitios · '+(near?'los más cercanos primero':'los más interesantes para vosotros primero')+(ex.ord==='d'&&!meLL?' (sin ubicación todavía)':'');
+ el.innerHTML=d.map(s=>{const c=CAT[s.c[0]];const m=xdist(s);
+  return`<button class="xrow ${ex.sel===s.k?'on':''}" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b>${stars(s.r)}<small>${esc(s.pp||s.pr)} · ${esc(s.dur)}${m!=null?' · a '+km(m):''}</small></span>${xprice(s)}</button>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
+}
+function xdays(s){return`<div class="xdays" aria-label="Qué días abre">${XDAYS.map((d,i)=>{const v=s.dd[i];return`<span class="xd x${v==='1'?'y':v==='0'?'n':v==='p'?'p':'q'}"><b>${d[1]}</b>${v==='1'?'Abierto':v==='0'?'Cerrado':v==='p'?'Especial':'¿?'}</span>`}).join('')}</div>`}
+function xstations(st){return st.map(t=>`<div class="xst"><b>${esc(t[0])}</b>${t[2]?` <span class="small">${t[2]} min a pie</span>`:''}<div class="legs">${t[1].split(' ').filter(Boolean).map(l=>pill(l)).join('')}</div></div>`).join('')}
+function xcard(){
+ const el=$('#xcard');if(!el)return;
+ if(!ex.sel){el.innerHTML='';return}
+ if(ex.sel==='hotel'){
+  el.innerHTML=`<div class="xcard"><div class="xh"><span class="xe big" style="--xc:#17131f">🏨</span><div><h3>${esc(HOTEL.n)}</h3><p class="small">Junto a la estación de Tottenham Hale (zona 3)</p></div><button class="btn sm xx" data-xclose aria-label="Cerrar">✕</button></div>
+  <h4>Cómo se mueve uno desde aquí</h4>
+  <div class="xst"><b>Tottenham Hale</b> <span class="small">4 min a pie</span><div class="legs">${pill('victoria')}</div></div>
+  <ul class="xul"><li><b>Victoria line</b> directa al centro: King's Cross en unos 10 min, Oxford Circus en unos 17, Green Park en unos 19 y Victoria en unos 21. Hacia el hotel, trenes dirección <b>Walthamstow Central</b>.</li>
+  <li><b>Tren</b> (Greater Anglia) a Liverpool Street en unos 15 min y a Stratford: se paga igual con la tarjeta.</li>
+  <li><b>Stansted Express</b> al aeropuerto: el de las 06:18 del 1 ene.</li></ul>
+  <div class="acts"><button class="btn au" data-xlive="hotel">🚆 Trenes en directo</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">Cómo volver</a></div></div>`;
+  return;
+ }
+ const s=SITES.find(x=>x.k===ex.sel);if(!s){el.innerHTML='';return}
+ const m=xdist(s);
+ el.innerHTML=`<div class="xcard"><div class="xh"><span class="xe big" style="--xc:${CAT[s.c[0]][2]}">${CAT[s.c[0]][0]}</span><div><h3>${esc(s.n)}</h3><div class="xcats">${s.c.map(c=>`<span class="tag" style="color:${CAT[c][2]}">${CAT[c][0]} ${esc(CAT[c][1])}</span>`).join('')}</div></div><button class="btn sm xx" data-xclose aria-label="Cerrar">✕</button></div>
+ <p class="xrate">${stars(s.r)} <span>${esc(s.rz)}</span></p>
+ <div class="xprice ${s.f?'f':'p'}"><b>${s.f?'Gratis':'De pago'}</b><span>${esc(s.pr)}</span>${s.pp?`<small>${esc(s.pp)}</small>`:''}</div>
+ <dl class="xfacts"><dt>⏱️ Visita</dt><dd>${esc(s.dur)}</dd><dt>🕒 Horario</dt><dd>${esc(s.hr)}</dd>${m!=null?`<dt>📍 Distancia</dt><dd>A ${km(m)} de vosotros</dd>`:''}</dl>
+ ${xdays(s)}
+ <p>${esc(s.i)}</p>${s.kid?`<p class="xkid">👧 ${esc(s.kid)}</p>`:''}${s.nut?`<p class="xnut">⚠️ ${esc(s.nut)}</p>`:''}
+ <h4>Metro para llegar</h4>${xstations(s.st)}
+ <div class="go" style="--c:#0098d4"><b>Desde el hotel:</b> ${esc(s.th)}</div>
+ <div class="acts">${s.a&&A[s.a]?`<button class="btn au" data-a="${s.a}">▶ Audioguía</button>`:''}<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">🚆 Trenes en directo</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Web</a>`:''}</div>
+ <p class="small xsrc">${esc(SRC[s.src])}.</p></div>`;
+}
+function xselect(k){
+ ex.sel=k;xcard();xrefresh(false);xmetro();
+ const s=k==='hotel'?HOTEL:SITES.find(x=>x.k===k);
+ if(s&&xmap)xmap.setView(s.ll,Math.max(xmap.getZoom(),k==='wbs'?11:14.5));
+ const c=$('#xcard');if(c&&c.firstElementChild)setTimeout(()=>{const r=$('#xfig').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*.5)c.scrollIntoView({behavior:'smooth',block:'start'})},50);
+}
+/* Líneas de metro: las del sitio elegido y la Victoria line (hotel); con "Todo el metro", todas las de TfL */
+const ALLX=['victoria','central','northern','piccadilly','jubilee','district','circle','bakerloo','metropolitan','hammersmith-city','waterloo-city','elizabeth','dlr'];
+async function xmetro(){
+ if(!xmap)return;
+ const s=ex.sel&&ex.sel!=='hotel'?SITES.find(x=>x.k===ex.sel):null;
+ const want=ex.all?ALLX:['victoria',...(s?xlines(s):[])].filter((l,i,a)=>a.indexOf(l)===i);
+ const draw=()=>{if(!xmap)return;xly.lines.clearLayers();xly.st.clearLayers();
+  const hi=s?xlines(s):[];const names=s?s.st.map(t=>norm(t[0])):[norm('Tottenham Hale')];const done={};
+  want.forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;const strong=!s||hi.includes(l)||(!ex.all&&l==='victoria');
+   sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:strong?5:3,opacity:strong?.85:.4,interactive:false}).addTo(xly.lines));
+   Object.values(sq.st).forEach(c=>{const n=norm(c[2]);const key=n;if(done[key])return;const on=names.includes(n);if(!on&&!ex.all&&!hi.includes(l)&&l!=='victoria')return;done[key]=1;
+    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).addTo(xly.st)})});
+ };
+ draw();
+ let fail=0;
+ for(const l of want){if(!mx.seq[l]){const r=await loadSeq(l);if(!r)fail++;else draw()}}
+ if(fail)xmsg('No se han podido cargar algunas líneas de metro (hace falta conexión).');else xmsg('');
+}
+function xdrawMe(){
+ if(!xmap||!meLL)return;
+ if(xme)xme.remove();
+ xme=L.layerGroup([L.circle(meLL,{radius:meAcc,className:'meacc',weight:1,interactive:false}),L.marker(meLL,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1100}).bindPopup('Estáis aquí')]).addTo(xly.me);
+}
+function xlocate(center){
+ if(!navigator.geolocation){xmsg('Este navegador no puede dar vuestra ubicación.');return}
+ const b=$('#xbme');if(b&&!meLL)b.textContent='Buscando…';
+ navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#xbme');if(b)b.textContent='📍 Centrar en mí';xmsg('');xdrawMe();xlist(xvisible());xcard();if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
+  e=>{const b=$('#xbme');if(b)b.textContent='📍 Mi ubicación';xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
+  {enableHighAccuracy:true,maximumAge:20000,timeout:20000});
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-xs]');if(r){xselect(r.dataset.xs);return}
+ if(e.target.closest('[data-xclose]')){ex.sel=null;xcard();xrefresh(false);xmetro();return}
+ const lv=e.target.closest('[data-xlive]');if(lv){const k=lv.dataset.xlive;const s=k==='hotel'?HOTEL:SITES.find(x=>x.k===k);if(!s)return;
+  mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a '+s.n;mx.stations=[];mx.goto=1;location.hash='#metro'}
+});
 
 /* ---------- Lectura en voz alta ---------- */
 const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
