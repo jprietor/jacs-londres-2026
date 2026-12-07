@@ -951,6 +951,25 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .bnav a[aria-current=page] em{display:inline}
 .player{bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 .top .logo{width:22px!important;height:22px!important}
+.mstep{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.mlab1{font-weight:700;font-size:13px;color:var(--mut);margin-bottom:6px}.mlab1 small{font-weight:400}
+.mstep .mbar{margin-top:0}
+.mstep>select{font:inherit;font-size:14px;width:100%;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.mstep #mgps{flex:0 0 auto;min-height:36px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.mstep #mlegs:empty{display:none}.mstep #mlegs{margin-top:6px}
+.mkey{font-size:12.5px;gap:4px 12px}.mkey i{display:inline-block;vertical-align:-2px;margin-right:3px}
+.kme{width:12px;height:12px;border-radius:50%;background:#1a73e8;border:2px solid #fff;box-shadow:0 0 0 1px #1a73e8}
+.kpin{width:10px;height:10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5b3f9e}
+.knst{width:11px;height:11px;border-radius:50%;border:3px solid #17131f;background:#fff}
+.mpin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#5b3f9e;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.stpop b{display:block;margin-bottom:4px}.stpop .legs{margin:4px 0 8px}.stpop .btn{width:100%}
+.lcks{display:flex;flex-direction:column;gap:2px;margin:4px 0 8px}.lcks.two{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.lck{display:flex;align-items:center;gap:6px;font-size:13.5px;min-height:30px;cursor:pointer}.lck input{width:18px;height:18px;margin:0;accent-color:#5b3f9e}
+.lsw{display:inline-block;width:16px;height:5px;border-radius:3px;background:var(--lc)}
+.mfig .mapbtns .btn{padding:4px 8px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mrad{font-weight:400;font-size:13px;display:flex;align-items:center;gap:4px}
+.mrad select{font:inherit;font-size:13px;min-height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 4px}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1312,7 +1331,7 @@ function renderInfo(){
  <div class="note"><h3>Para usarla sin internet</h3><ul>
   <li>Abrid la app una vez con wifi en el hotel: la agenda y las audioguías ya quedan cargadas mientras no cerréis la pestaña.</li>
   <li>El mapa de calles necesita datos; las zonas y rutas a pie que ya hayáis visto quedan guardadas.</li><li>"Mi ubicación" pide permiso la primera vez y marca un punto azul.</li>
-  <li>"Metro cerca" necesita datos: muestra los próximos trenes en directo de las estaciones a menos de 1 km.</li>
+  <li>"Metro cerca" necesita datos: muestra los próximos trenes en directo de las estaciones cercanas (radio de 250 m a 5 km; 1 km por defecto).</li>
   <li>"Cómo llegar" abre Google Maps con la ruta en transporte público.</li>
   <li>Lo que marcáis como hecho se guarda solo en vuestro móvil.</li></ul></div>
  </div></section>`;
@@ -1372,43 +1391,15 @@ function serves(a){
 function mStatus(t,err){const m=$('#mst');if(m){m.textContent=t;m.classList.toggle('err',!!err)}}
 function stopMetro(){clearInterval(mx.timer);clearInterval(mx.tick);clearInterval(mx.mv);mx.timer=mx.tick=mx.mv=null}
 function showMap(){drawMetroMap();const k=$('#mkey');if(k)k.hidden=false}
-function renderMetro(){
- stopMetro();if(mmap){mmap.remove();mmap=null}
- const L=legs();if(!mx.leg)mx.leg=defLeg(L);
- const places=Object.keys(P).filter(k=>k!=='stn');
- $('#view').innerHTML=`<section class="sec"><h2>Metro cerca</h2><p>Estaciones de metro, Elizabeth line, Overground y DLR a menos de 1 km, con los próximos trenes en directo. Los que os sirven para el trayecto elegido salen en verde con ✓.</p>
- <div class="mleg"><label for="mlegsel">Vuestro trayecto en metro</label>
-  <select id="mlegsel"><option value="">Ninguno (solo ver trenes)</option>${DAYS.filter(d=>L.some(x=>x.d===d)).map(d=>`<optgroup label="${esc(d.tab)}">${L.filter(x=>x.d===d).map(x=>`<option value="${esc(x.id)}" ${mx.leg&&mx.leg.id===x.id?'selected':''}>${esc(x.it.t+' · '+x.it.h)}</option>`).join('')}</optgroup>`).join('')}</select>
-  <div class="legs" id="mlegs"></div></div>
- <div class="mbar"><button class="btn au" id="mgps">📍 Buscar cerca de mí</button>
-  <select id="mplace" aria-label="O buscar junto a un sitio de la agenda"><option value="">…o junto a un sitio de la agenda</option>${places.map(k=>`<option value="${k}">${esc(P[k][2])}</option>`).join('')}</select></div>
- <p id="mst" aria-live="polite"></p>
- <div class="fig mfig" id="mfig" hidden></div>
- <div class="mkey" id="mkey" hidden><span>⚪ Estaciones a menos de 1 km (verde: vuestra línea)</span><span>Línea gruesa con flechas: vuestro trayecto</span><span>Círculos de color: trenes que llegan, posición estimada</span></div>
- <div id="mlist"></div>
- <p class="small" style="margin-top:18px">Datos: Powered by TfL Open Data. Los trenes de National Rail (Stansted Express, Greater Anglia) no salen aquí: mirad las pantallas de la estación.</p></section>`;
- drawLeg();
- $('#mlegsel').onchange=e=>{mx.leg=L.find(x=>x.id===e.target.value)||null;drawLeg();prepSeq().then(()=>{drawList();drawMetroMap()});drawList();drawMetroMap()};
- $('#mgps').onclick=()=>locateMetro();
- $('#mplace').onchange=e=>{const k=e.target.value;if(!k)return;mx.pos=[P[k][0],P[k][1]];mx.where='junto a '+P[k][2];findStations()};
- if(mx.stations.length){drawList();showMap();startTimers();refreshArr()}else if(mx.goto&&mx.pos){mx.goto=0;findStations()}else locateMetro();
-}
 function drawLeg(){const el=$('#mlegs');if(!el)return;
  if(!mx.leg){el.innerHTML='<span class="small">Sin trayecto elegido: se ven todos los trenes igual.</span>';return}
  el.innerHTML=mx.leg.parts.map((p,i)=>`${i?'<span aria-hidden="true">→</span>':''}${pill(p.l)}<span>hasta <b>${esc(p.n)}</b></span>`).join(' ');
 }
 async function prepSeq(){if(!mx.leg)return;for(const p of mx.leg.parts)await loadSeq(p.l)}
-function locateMetro(){
- if(!navigator.geolocation){mStatus('Este navegador no da la ubicación. Elegid un sitio de la agenda.',1);return}
- mStatus('Buscando vuestra ubicación…');
- navigator.geolocation.getCurrentPosition(p=>{mx.pos=[p.coords.latitude,p.coords.longitude];mx.where='cerca de vosotros';const s=$('#mplace');if(s)s.value='';findStations()},
-  e=>mStatus(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador o elegid un sitio de la agenda.':'No llega la ubicación. Probad otra vez o elegid un sitio de la agenda.',1),
-  {enableHighAccuracy:true,maximumAge:30000,timeout:20000});
-}
 async function findStations(){
  if(!mx.pos)return;mStatus('Buscando estaciones '+mx.where+'…');
  try{
-  const j=await getJ(`/StopPoint?lat=${mx.pos[0].toFixed(5)}&lon=${mx.pos[1].toFixed(5)}&stopTypes=NaptanMetroStation,NaptanRailStation&radius=1000&modes=tube,elizabeth-line,overground,dlr&returnLines=true`);
+  const j=await getJ(`/StopPoint?lat=${mx.pos[0].toFixed(5)}&lon=${mx.pos[1].toFixed(5)}&stopTypes=NaptanMetroStation,NaptanRailStation&radius=${mrad()}&modes=tube,elizabeth-line,overground,dlr&returnLines=true`);
   const by={};
   (j.stopPoints||[]).forEach(s=>{
    const lines=(s.lineModeGroups||[]).filter(g=>g.modeName!=='national-rail'&&g.modeName!=='bus').flatMap(g=>g.lineIdentifier);
@@ -1416,8 +1407,8 @@ async function findStations(){
    const n=clean(s.commonName);const o=by[n]||(by[n]={n,d:s.distance,ids:[],lines:[],ll:[s.lat,s.lon]});
    o.d=Math.min(o.d,s.distance);o.ids.push(s.naptanId);lines.forEach(l=>{if(!o.lines.includes(l))o.lines.push(l)});
   });
-  mx.stations=Object.values(by).sort((a,b)=>a.d-b.d).slice(0,12);mx.arr={};mx.open={};
-  if(!mx.stations.length){mStatus('No hay estaciones a menos de 1 km '+mx.where+'.');$('#mlist').innerHTML='';return}
+  mx.stations=Object.values(by).sort((a,b)=>a.d-b.d).slice(0,mrad()>1000?20:12);mx.arr={};mx.open={};
+  if(!mx.stations.length){mStatus('No hay estaciones a menos de '+kmTxt(mrad())+' '+mx.where+'. Probad con un radio mayor.');$('#mlist').innerHTML='';return}
   if(mmap){mmap.remove();mmap=null}
   await prepSeq();
   drawList();showMap();startTimers();await refreshArr();loadMapLines();
@@ -1482,27 +1473,106 @@ function legPath(){
  }
  return out;
 }
+/* ---------- Red de metro completa (todas las líneas de TfL) ---------- */
+const NET={idx:{},ok:false,p:null};
+function netIndex(){const idx={};ALLX.forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.st)return;Object.values(sq.st).forEach(c=>{const k=norm(c[2]);const o=idx[k]||(idx[k]={k,n:c[2],ll:[c[0],c[1]],lines:[]});if(!o.lines.includes(l))o.lines.push(l)})});NET.idx=idx;return idx}
+function loadNet(){
+ if(NET.ok)return Promise.resolve(true);if(NET.p)return NET.p;
+ return NET.p=(async()=>{const todo=ALLX.filter(l=>!mx.seq[l]);
+  for(let i=0;i<todo.length;i+=4)await Promise.all(todo.slice(i,i+4).map(l=>loadSeq(l)));
+  netIndex();NET.ok=ALLX.every(l=>mx.seq[l]);NET.p=null;return NET.ok})();
+}
+function netStations(){if(!Object.keys(NET.idx).length)netIndex();return Object.values(NET.idx).sort((a,b)=>a.n.localeCompare(b.n,'es'))}
+function stPopup(s,where){return`<div class="stpop"><b>🚇 ${esc(s.n)}</b><div class="legs">${s.lines.map(l=>pill(l)).join('')}</div><button class="btn sm au" data-stgo="${esc(s.k)}">🚆 Trenes aquí</button></div>`}
+/* Dibuja la red: líneas (las de hi resaltadas) y todas las estaciones, que se pueden pulsar */
+function drawNet(m,lyL,lyS,hi,mark,vis){
+ hi=hi||[];mark=mark||[];const V=vis||ALLX;
+ if(!m._cv)m._cv=L.canvas({padding:.3});
+ V.forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;const strong=!hi.length||hi.includes(l);
+  sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:strong?4.5:3,opacity:strong?.85:.35,interactive:false,renderer:m._cv}).addTo(lyL))});
+ Object.values(NET.idx).forEach(s=>{const on=mark.includes(s.k);if(!on&&!s.lines.some(l=>V.includes(l)))return;const ic=s.lines.length>1;
+  L.circleMarker(s.ll,{renderer:m._cv,radius:on?7:ic?4.5:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:ic?1.6:1.2,fillColor:'#fff',fillOpacity:1})
+   .bindTooltip(esc(s.n),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''})
+   .bindPopup(stPopup(s),{maxWidth:240}).addTo(lyS)});
+}
+function goStation(k){const s=NET.idx[k];if(!s)return false;mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a la estación '+s.n;mx.stations=[];return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stgo]');if(!b)return;e.preventDefault();if(!goStation(b.dataset.stgo))return;
+ if(location.hash==='#metro'){if(mmap)mmap.closePopup();const s=$('#mplace');if(s)s.value='e:'+b.dataset.stgo;findStations()}
+ else{mx.goto=1;history.replaceState(null,'','#metro');showSheet(null);route();scrollTo(0,0)}});
+
+function placeOpts(){
+ const sites=Object.keys(P).filter(k=>k!=='stn'&&k!=='th').map(k=>({v:'s:'+k,n:(SITE[k]&&SITE[k].n)||P[k][2]}));
+ SITES.forEach(s=>{if(!P[s.k])sites.push({v:'x:'+s.k,n:s.n})});
+ sites.sort((a,b)=>a.n.localeCompare(b.n,'es'));
+ const st=netStations();
+ return`<option value="">…o junto a…</option><option value="h:">🏨 El hotel</option><optgroup label="⭐ Sitios de interés">${sites.map(o=>`<option value="${o.v}">📍 ${esc(o.n)}</option>`).join('')}</optgroup>`+
+  (st.length?`<optgroup label="🚇 Estaciones de metro">${st.map(s=>`<option value="e:${esc(s.k)}">🚇 ${esc(s.n)}</option>`).join('')}</optgroup>`:'<optgroup label="🚇 Estaciones de metro"><option disabled>Cargando estaciones…</option></optgroup>');
+}
+function renderMetro(){
+ stopMetro();if(mmap){mmap.remove();mmap=null}
+ const LG=legs();
+ $('#view').innerHTML=`<section class="sec"><h2>Metro cerca</h2><p class="lead">Trenes en directo en las estaciones cercanas.</p>
+ <div class="mstep"><div class="mlab1 mrow">1 · ¿Dónde estáis?<label class="mrad">Radio <select id="mrad" aria-label="Radio de búsqueda">${RADS.map(r=>`<option value="${r}" ${r===mrad()?'selected':''}>${kmTxt(r)}</option>`).join('')}</select></label></div>
+  <div class="mbar"><button class="btn au" id="mgps">📍 Cerca de mí</button>
+  <select id="mplace" aria-label="O buscar junto a un sitio o una estación">${placeOpts()}</select></div></div>
+ <div class="mstep"><div class="mlab1">2 · Trayecto de la agenda <small>(opcional)</small></div>
+  <select id="mlegsel" aria-label="Trayecto de la agenda"><option value="">Ninguno</option>${DAYS.filter(d=>LG.some(x=>x.d===d)).map(d=>`<optgroup label="${esc(d.tab)}">${LG.filter(x=>x.d===d).map(x=>`<option value="${esc(x.id)}" ${mx.leg&&mx.leg.id===x.id?'selected':''}>${esc(x.it.t+' · '+x.it.h)}</option>`).join('')}</optgroup>`).join('')}</select>
+  <div class="legs" id="mlegs"></div></div>
+ <p id="mst" aria-live="polite"></p>
+ <div class="fig mfig" id="mfig" hidden></div>
+ <div class="mkey" id="mkey" hidden><span><i class="kme"></i> Vosotros</span><span><i class="kpin"></i> Punto de búsqueda</span><span><i class="knst"></i> Estación en el radio</span><span>⚪ Pulsad cualquier estación</span></div>
+ <div id="mlist"></div>
+ <p class="small" style="margin-top:18px">Datos: Powered by TfL Open Data. Los trenes de National Rail (Stansted Express, Greater Anglia) no salen aquí: mirad las pantallas de la estación.</p></section>`;
+ drawLeg();
+ $('#mlegsel').onchange=e=>{mx.leg=LG.find(x=>x.id===e.target.value)||null;drawLeg();prepSeq().then(()=>{drawList();drawMetroMap()});drawList();drawMetroMap()};
+ $('#mgps').onclick=()=>locateMetro();
+ $('#mrad').onchange=e=>{ls.set('lon-mrad',+e.target.value);if(mx.pos){findStations()}};
+ $('#mplace').onchange=e=>{const v=e.target.value;if(!v)return;const t=v[0],k=v.slice(2);
+  if(t==='h'){mx.pos=[HOTEL.ll[0],HOTEL.ll[1]];mx.where='junto al hotel'}
+  else if(t==='e'){if(!goStation(k))return}
+  else{const s=t==='x'?SITE[k]:(SITE[k]||{n:P[k][2],ll:P[k]});mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a '+s.n}
+  findStations()};
+ if(!NET.ok)loadNet().then(ok=>{if(!ok||location.hash!=='#metro')return;const s=$('#mplace');if(s){const v=s.value;s.innerHTML=placeOpts();s.value=v}drawMetroMap()});
+ if(mx.stations.length){drawList();showMap();startTimers();refreshArr()}else if(mx.goto&&mx.pos){mx.goto=0;findStations()}else locateMetro();
+}
+function locateMetro(){
+ if(!navigator.geolocation){mStatus('Este navegador no da la ubicación. Elegid un sitio o una estación.',1);return}
+ mStatus('Buscando vuestra ubicación…');
+ navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);mx.pos=[meLL[0],meLL[1]];mx.where='cerca de vosotros';const s=$('#mplace');if(s)s.value='';findStations()},
+  e=>{mStatus(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador o elegid un sitio o una estación.':'No llega la ubicación. Probad otra vez o elegid un sitio o una estación.',1);if(!mx.pos){mx.pos=[HOTEL.ll[0],HOTEL.ll[1]];mx.where='junto al hotel';drawMetroMap()}},
+  {enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+}
+function meCenter(){
+ if(!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);drawMetroMap();if(mmap)mmap.setView(meLL,Math.max(mmap.getZoom(),15))},
+  e=>mStatus(e.code===1?'Sin permiso de ubicación: activadlo en los ajustes del navegador.':'No llega la ubicación. Probad otra vez.',1),{enableHighAccuracy:true,maximumAge:20000,timeout:20000});
+}
 function drawMetroMap(){
  const fig=$('#mfig');if(!fig||!window.L||!mx.pos)return;
- fig.hidden=false;
+ fig.hidden=false;const k=$('#mkey');if(k)k.hidden=false;
  if(!mmap||!document.getElementById('mmap')){
   if(mmap){mmap.remove();mmap=null}
-  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="mbnear">📍 Cerca de mí</button><button class="btn sm" id="mbleg">🚇 Trayecto</button></div>';
+  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="mbme">📍 Yo</button><button class="btn sm" id="mbnear">🎯 Zona</button><button class="btn sm" id="mbleg">🚇 Trayecto</button><button class="btn sm" id="mblin" aria-expanded="false">🎨 Líneas<span id="mlinn"></span></button></div><div class="xfp" id="mlp" hidden></div>';
   mmap=L.map('mmap',{zoomSnap:.5,tap:true});fig._map=mmap;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(mmap);
-  ['lines','leg','st','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
+  ['lines','st','leg','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
   mly.trnM={};
-  mmap.fitBounds(L.latLng(mx.pos).toBounds(2200));
-  $('#mbnear').onclick=()=>mmap.fitBounds(L.latLng(mx.pos).toBounds(2200));
-  $('#mbleg').onclick=()=>{const lp=legPath();if(lp.length)mmap.fitBounds(L.latLngBounds(lp.flatMap(s=>s.pts)),{padding:[30,30]})};
+  mmap.fitBounds(L.latLng(mx.pos).toBounds(mrad()*2.2));
+  $('#mbme').onclick=()=>meCenter();
+  $('#mblin').onclick=e=>{const p=$('#mlp');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',!p.hidden);if(!p.hidden)mlpDraw()};
+  L.DomEvent.disableClickPropagation($('#mlp'));L.DomEvent.disableScrollPropagation($('#mlp'));
+  $('#mbnear').onclick=()=>mmap.fitBounds(L.latLng(mx.pos).toBounds(mrad()*2.2));
+  $('#mbleg').onclick=()=>{const lp=legPath();if(lp.length)mmap.fitBounds(L.latLngBounds(lp.flatMap(s=>s.pts)),{padding:[30,30]});else mStatus('Elegid antes un trayecto de la agenda (paso 2).')};
  }
- ['lines','leg','st','me'].forEach(k=>mly[k].clearLayers());
+ ['lines','st','leg','me'].forEach(k=>mly[k].clearLayers());
  const legL=mx.leg?mx.leg.parts.map(p=>p.l):[];
- const shown=new Set();
- mapLines().forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;
-  sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:legL.includes(l)?5:4,opacity:legL.length&&!legL.includes(l)?.45:.85,interactive:false}).addTo(mly.lines));
-  Object.entries(sq.st).forEach(([id,c])=>{if(shown.has(id))return;shown.add(id);L.circleMarker(c,{radius:4,color:'#17131f',weight:1.5,fillColor:'#fff',fillOpacity:1}).bindTooltip(c[2]).addTo(mly.st)});
- });
+ if(!Object.keys(NET.idx).length)netIndex();
+ if(Object.keys(NET.idx).length)drawNet(mmap,mly.lines,mly.st,legL,[],mVis());
+ else{const shown=new Set();
+  mapLines().forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;
+   sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:legL.includes(l)?5:4,opacity:legL.length&&!legL.includes(l)?.45:.85,interactive:false}).addTo(mly.lines));
+   Object.entries(sq.st).forEach(([id,c])=>{if(shown.has(id))return;shown.add(id);L.circleMarker(c,{radius:4,color:'#17131f',weight:1.5,fillColor:'#fff',fillOpacity:1}).bindTooltip(c[2]).addTo(mly.st)})});
+ }
  legPath().forEach(s=>{const col=TL[s.l]||'#7c868d';
   L.polyline(s.pts,{color:'#fff',weight:13,opacity:.95,interactive:false}).addTo(mly.leg);
   L.polyline(s.pts,{color:col,weight:8,interactive:false}).addTo(mly.leg);
@@ -1510,11 +1580,37 @@ function drawMetroMap(){
   const sq=mx.seq[s.l];
   [[s.board,'Subid'],[s.alight,'Bajad']].forEach(([id,t])=>{const c=sq.st[id];if(c)L.marker(c,{icon:L.divIcon({className:'',html:`<div class="mlab" style="--lc:${col}">${t} · ${esc(c[2])}</div>`,iconSize:null,iconAnchor:[-10,12]}),interactive:false,zIndexOffset:500}).addTo(mly.leg)});
  });
- L.circle(mx.pos,{radius:1000,color:'#5b3f9e',weight:2,dashArray:'6 6',fillOpacity:.04,interactive:false}).addTo(mly.me);
- L.marker(mx.pos,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:900}).bindPopup(mx.where==='cerca de vosotros'?'Estáis aquí':'Buscando '+esc(mx.where)).addTo(mly.me);
+ L.circle(mx.pos,{radius:mrad(),color:'#5b3f9e',weight:2,dashArray:'6 6',fillOpacity:.04,interactive:false}).addTo(mly.me);
+ const atMe=meLL&&hav(meLL,mx.pos)<30;
+ if(!atMe)L.marker(mx.pos,{icon:L.divIcon({className:'',html:'<div class="mpin"></div>',iconSize:[26,26],iconAnchor:[13,26]}),zIndexOffset:900}).bindPopup('Buscando '+esc(mx.where)).addTo(mly.me);
+ if(meLL){L.circle(meLL,{radius:meAcc,className:'meacc',weight:1,interactive:false}).addTo(mly.me);
+  L.marker(meLL,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).bindPopup('Estáis aquí').addTo(mly.me)}
  mx.stations.forEach((s,i)=>{if(!s.ll)return;
-  L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="nst ${relStation(s)?'rel':''}"></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:600}).bindTooltip(esc(s.n),{permanent:i<4,direction:'top',offset:[0,-10],className:'ntip'}).on('click',()=>{const c=document.getElementById('stn-'+i);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}).addTo(mly.me)});
- moveTrains();
+  const mk=L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="nst ${relStation(s)?'rel':''}"></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:600}).bindTooltip(esc(s.n),{permanent:i<4,direction:'top',offset:[0,-10],className:'ntip'})
+   .on('click',()=>{const c=document.getElementById('stn-'+i);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}).addTo(mly.me)});
+ mlinCount();moveTrains();
+}
+/* Radio de búsqueda configurable (1 km por defecto) */
+const RADS=[250,500,1000,2500,5000];
+function mrad(){const r=ls.get('lon-mrad');return RADS.includes(r)?r:1000}
+function kmTxt(r){return r<1000?r+' m':(r/1000).toString().replace('.',',')+' km'}
+/* Filtro de líneas del mapa: todas, las elegidas y/o las del radio */
+let mlin=Object.assign({all:true,near:false,sel:[]},ls.get('lon-mlin')||{});
+const LNM={victoria:'Victoria',central:'Central',northern:'Northern',piccadilly:'Piccadilly',jubilee:'Jubilee',district:'District',circle:'Circle',bakerloo:'Bakerloo',metropolitan:'Metropolitan','hammersmith-city':'Hammersmith & City','waterloo-city':'Waterloo & City',elizabeth:'Elizabeth',dlr:'DLR',liberty:'Liberty',lioness:'Lioness',mildmay:'Mildmay',suffragette:'Suffragette',weaver:'Weaver',windrush:'Windrush'};
+function nearLines(){const r=[];mx.stations.forEach(s=>s.lines.forEach(l=>{if(ALLX.includes(l)&&!r.includes(l))r.push(l)}));return r}
+function mVis(){if(mlin.all)return ALLX;const v=[...mlin.sel];if(mlin.near)nearLines().forEach(l=>{if(!v.includes(l))v.push(l)});if(mx.leg)mx.leg.parts.forEach(p=>{if(!v.includes(p.l))v.push(p.l)});return v}
+function mlinCount(){const n=$('#mlinn');if(n)n.textContent=mlin.all?'':' · '+mVis().length}
+function mlpDraw(){const p=$('#mlp');if(!p)return;const nl=nearLines();
+ const ck=(id,on,lab,st)=>`<label class="lck"${st?` style="--lc:${st}"`:''}><input type="checkbox" data-ml="${id}" ${on?'checked':''}>${lab}</label>`;
+ p.innerHTML=`<div class="xfph"><b>Líneas visibles</b><button class="btn sm" id="mlpx" aria-label="Cerrar">✕</button></div>
+ <div class="lcks">${ck('all',mlin.all,'<b>Todas</b>')}${ck('near',mlin.near,'<span><b>Las del radio ('+kmTxt(mrad())+')</b>'+(nl.length?' <small>· '+nl.map(l=>LNM[l]||l).join(', ')+'</small>':' <small>· elegid antes dónde estáis</small>')+'</span>')}</div>
+ <div class="lcks two">${ALLX.map(l=>ck(l,mlin.sel.includes(l),`<i class="lsw"></i>${LNM[l]||l}`,TL[l])).join('')}</div>`;
+ $('#mlpx').onclick=()=>{p.hidden=true;$('#mblin').setAttribute('aria-expanded','false')};
+ p.querySelectorAll('[data-ml]').forEach(i=>i.onchange=()=>{const k=i.dataset.ml;
+  if(k==='all')mlin.all=i.checked;else if(k==='near'){mlin.near=i.checked;if(i.checked)mlin.all=false}
+  else{mlin.sel=mlin.sel.filter(x=>x!==k);if(i.checked){mlin.sel.push(k);mlin.all=false}}
+  if(!mlin.all&&!mlin.near&&!mlin.sel.length){if(k==='all')mlin.near=true;else mlin.all=true}
+  ls.set('lon-mlin',mlin);mlpDraw();drawMetroMap()});
 }
 /* Cada tren que va a llegar a una estación cercana se coloca hacia atrás en su recorrido según los segundos que le faltan (unos 9 m/s de media, con paradas) */
 function trainPos(a,sec){
@@ -1601,7 +1697,7 @@ SITES.forEach(s=>{if(!s.ll)s.ll=[P[s.k][0],P[s.k][1]];if(!s.n)s.n=P[s.k][2]});
 const SITE=Object.fromEntries(SITES.map(s=>[s.k,s]));
 const XDAYS=[['28','Lun 28'],['29','Mar 29'],['30','Mié 30'],['31','Jue 31']];
 const SRC={of:'Web oficial, comprobado el 7 dic 2026',gu:'Guía (no la web oficial), mirado el 7 dic 2026: confirmadlo',pl:'Del plan del viaje',rv:'Sin comprobar: miradlo antes de ir'};
-let ex=Object.assign({cats:[],free:false,day:'',ord:'r'},ls.get('lon-explora')||{});ex.sel=null;ex.all=false;
+let ex=Object.assign({cats:[],free:false,day:'',ord:'r'},ls.get('lon-explora')||{});ex.sel=null;ex.all=true;
 if(ex.day==='1')ex.day='';
 let xmap=null,xly={},xme=null;
 const norm=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
@@ -1660,7 +1756,7 @@ function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
 function xdrawMap(){
  const fig=$('#xfig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">⚙️ Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">🔭 Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">📍</button><button class="btn sm" id="xbhot" title="Hotel">🏨</button><button class="btn sm" id="xbmet" aria-pressed="false" title="Todas las líneas de metro">🚇</button></div><div class="xfp" id="xfp" hidden></div>';
+ fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">⚙️ Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">🔭 Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">📍</button><button class="btn sm" id="xbhot" title="Hotel">🏨</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">🚇</button></div><div class="xfp" id="xfp" hidden></div>';
  xmap=L.map('xmap',{zoomSnap:.5,tap:true});fig._map=xmap;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
  ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
@@ -1738,21 +1834,28 @@ function toggleFull(fig){if(!fig)return;if(fig.classList.contains('full')){if(hi
 function applyState(st){st=st||{};showSheet(st.sheet||null);const f=document.querySelector('.fig.full');if(f&&!st.full)setFull(f,false)}
 window.addEventListener('popstate',e=>applyState(e.state));
 /* Líneas de metro: las del sitio elegido y la Victoria line (hotel); con "Todo el metro", todas las de TfL */
-const ALLX=['victoria','central','northern','piccadilly','jubilee','district','circle','bakerloo','metropolitan','hammersmith-city','waterloo-city','elizabeth','dlr'];
+const ALLX=['victoria','central','northern','piccadilly','jubilee','district','circle','bakerloo','metropolitan','hammersmith-city','waterloo-city','elizabeth','dlr','liberty','lioness','mildmay','suffragette','weaver','windrush'];
 async function xmetro(){
  if(!xmap)return;
- const s=ex.sel?SITE[ex.sel]:null;
- const want=ex.all?ALLX:['victoria',...(s?xlines(s):[])].filter((l,i,a)=>a.indexOf(l)===i);
+ const s=ex.sel?SITE[ex.sel]:null;const hi=s?xlines(s):[];
+ if(ex.all){
+  const draw=()=>{if(!xmap)return;xly.lines.clearLayers();xly.st.clearLayers();if(!Object.keys(NET.idx).length)netIndex();
+   drawNet(xmap,xly.lines,xly.st,hi,s?s.st.map(t=>norm(t[0])):[])};
+  draw();if(NET.ok)return;
+  const ok=await loadNet();draw();xmsg(ok?'':'No se han podido cargar algunas líneas de metro (hace falta conexión).');return;
+ }
+ const want=['victoria',...hi].filter((l,i,a)=>a.indexOf(l)===i);
  const draw=()=>{if(!xmap)return;xly.lines.clearLayers();xly.st.clearLayers();
-  const hi=s?xlines(s):[];const names=s?s.st.map(t=>norm(t[0])):[norm('Tottenham Hale')];const done={};
-  want.forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;const strong=!s||hi.includes(l)||(!ex.all&&l==='victoria');
+  const names=s?s.st.map(t=>norm(t[0])):[norm('Tottenham Hale')];const done={};
+  want.forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;const strong=!s||hi.includes(l)||l==='victoria';
    sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:strong?5:3,opacity:strong?.85:.4,interactive:false}).addTo(xly.lines));
-   Object.values(sq.st).forEach(c=>{const n=norm(c[2]);if(done[n])return;const on=names.includes(n);if(!on&&!ex.all&&!hi.includes(l)&&l!=='victoria')return;done[n]=1;
-    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).addTo(xly.st)})});
+   Object.values(sq.st).forEach(c=>{const n=norm(c[2]);if(done[n])return;const on=names.includes(n);done[n]=1;
+    const ns=NET.idx[n]||{k:n,n:c[2],lines:[l]};
+    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).bindPopup(stPopup(ns),{maxWidth:240}).addTo(xly.st)})});
  };
  draw();
  let fail=0;
- for(const l of want){if(!mx.seq[l]){const r=await loadSeq(l);if(!r)fail++;else draw()}}
+ for(const l of want){if(!mx.seq[l]){const r=await loadSeq(l);if(!r)fail++;else{netIndex();draw()}}}
  xmsg(fail?'No se han podido cargar algunas líneas de metro (hace falta conexión).':'');
 }
 function xdrawMe(){
