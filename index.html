@@ -843,6 +843,7 @@ const P={
  bor:[51.5055,-0.0910,'Borough Market'],
  mil:[51.5095,-0.0985,'Millennium Bridge'],
  sky:[51.5113,-0.0835,'Sky Garden'],
+ lar:[51.5111,-0.0838,'Larch (restaurante)'],
  lea:[51.5129,-0.0834,'Leadenhall Market'],
  lst:[51.5178,-0.0823,'Liverpool Street']
 };
@@ -882,16 +883,16 @@ const DAYS=[
  {t:'20:30',p:'lsq',v:'walk',go:'5 min a pie hasta Leicester Square.',h:'Vuelta desde Leicester Square',x:'<b>Piccadilly line</b> hasta Green Park (2 paradas) y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min. Alternativa: volver antes y cenar en el hotel con el Meal Deal, que incluye el desayuno del 31.'},
  {t:'21:05',p:'th',v:'vi',h:'Llegada al hotel'}
 ]},
-{id:'31',d:'2026-12-31',tab:'Jue 31',name:'Jueves 31 · La City y Nochevieja',sub:'Castillo por fuera, puente, mercado y mirador; cena en el hotel',items:[
+{id:'31',d:'2026-12-31',tab:'Jue 31',name:'Jueves 31 · La City y Nochevieja',sub:'Castillo por fuera, puente, mercado, comida en Larch y mirador; cena en el hotel',items:[
  {t:'8:50',p:'th',h:'Salida del hotel',x:'Unos 35 minutos. Antes, desayuno en el hotel.',tags:['chk:Hora estimada']},
  {t:'9:30',p:'tow',v:'me',go:'<b>Victoria line</b> hasta King\'s Cross St Pancras y <b>Circle line</b> hacia Liverpool Street hasta Tower Hill.',h:'Torre de Londres por fuera',x:'Sin entrar (dentro son 114 £ los 4). Al salir del metro, el trozo de muralla romana junto a la estación. Luego bajad al muelle junto al río (Tower Wharf, gratis, de 7:00 a 19:00): cañones, la Puerta de los Traidores y las murallas de cerca.',tags:['free:Gratis'],a:'tow'},
  {t:'10:15',p:'skd',v:'walk',go:'5 min a pie desde el muelle, pasando por debajo de Tower Bridge.',h:'St Katharine Docks',x:'Puerto escondido con barcos, casas antiguas y adornos de Navidad. Opcional.',tags:['free:Gratis'],opt:1},
  {t:'10:45',p:'tb',v:'walk',go:'5 min a pie: subid por la escalera que hay junto al puente.',h:'Cruzar Tower Bridge a pie',x:'Opcional, de pago: entrar a las pasarelas altas con suelo de cristal y a la sala de máquinas (1 h). Entrada familiar 2+2 desde 43,74 £ reservando online.',tags:['free:Cruzarlo, gratis','pay:Dentro, desde 43,74 £'],a:'tb'},
- {t:'12:15',p:'hms',v:'walk',go:'Bajad por la escalera del lado sur y seguid el río hacia el oeste.',h:'Paseo por la orilla sur',x:'El barco de guerra HMS Belfast (por fuera) y Hay\'s Galleria, un antiguo muelle cubierto con un barco de metal gigante dentro.',tags:['free:Gratis']},
- {t:'13:00',p:'bor',v:'walk',go:'10 min a pie siguiendo el río y pasando por debajo de London Bridge.',h:'Comida en Borough Market',x:'En los puestos. Mejor pronto: es Nochevieja y algunos puestos cierran antes.',tags:['chk:Horario de Nochevieja'],a:'bor'},
- {t:'14:10',p:'mil',v:'walk',go:'15 min a pie hacia el oeste por Bankside, pasando por el teatro Globe.',h:'Millennium Bridge',x:'Opcional: cruzad hasta la catedral de San Pablo y caminad 20 min hasta el Sky Garden. Va justo de tiempo; si vais tarde, saltadlo.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'mil',opt:1},
- {t:'15:00',p:'sky',v:'walk',go:'Desde Borough Market, cruzad London Bridge a pie (15 min). Desde San Pablo, 20 min.',h:'Sky Garden',x:'Mirador gratis con reserva. Hay control de seguridad como en el aeropuerto.',tags:['free:Gratis','todo:Reservar'],a:'sky'},
- {t:'16:00',p:'lea',v:'walk',go:'3 min a pie por Lime Street.',h:'Leadenhall Market',x:'Opcional, cubierto y gratis. A esta hora ya es de noche y está iluminado.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'lea',opt:1},
+ {t:'11:15',p:'hms',v:'walk',go:'Bajad por la escalera del lado sur y seguid el río hacia el oeste.',h:'Paseo por la orilla sur',x:'El barco de guerra HMS Belfast (por fuera) y Hay\'s Galleria, un antiguo muelle cubierto con un barco de metal gigante dentro.',tags:['free:Gratis']},
+ {t:'11:45',p:'bor',v:'walk',go:'10 min a pie siguiendo el río y pasando por debajo de London Bridge.',h:'Borough Market',x:'El 31 abre de 10:00 a 15:00. Vuelta por los puestos y, como mucho, algo pequeño para picar: la comida es en Larch.',tags:['free:Pasear, gratis'],a:'bor'},
+ {t:'13:00',p:'lar',v:'walk',go:'Salid a las 12:40: cruzad London Bridge a pie (15 min). Está en la planta baja del edificio del Sky Garden, enfrente de su entrada.',h:'Comida en Larch',x:'Reservado de 13:00 a 14:30 para 4. Menú de 2 platos con postre a 34,50 £ por adulto; las niñas, menú infantil a 12,95 £. Unas 95 £ más servicio si lo añaden. Se paga allí, sin efectivo. Llegad puntuales: guardan la mesa 30 min.',tags:['ok:Reservado 13:00','pay:Unas 95 £']},
+ {t:'14:30',p:'sky',v:'walk',go:'Justo enfrente de Larch.',h:'Sky Garden',x:'La subida va incluida con la comida de Larch. Hay control de seguridad como en el aeropuerto. Llevad abrigo: el jardín tiene ventilación natural y hace frío. El 31 seguramente cierra pronto por la fiesta de Nochevieja.',tags:['ok:Incluido con Larch'],a:'sky'},
+ {t:'15:45',p:'lea',v:'walk',go:'3 min a pie por Lime Street.',h:'Leadenhall Market',x:'Opcional, cubierto y gratis. A esta hora ya es de noche y está iluminado.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'lea',opt:1},
  {t:'16:30',p:'lst',v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Tren de Greater Anglia directo a Tottenham Hale (unos 15 min; vale la tarjeta contactless). Si no os cuadra, Central line hasta Oxford Circus y Victoria line.'},
  {t:'20:00',p:'th',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
 ]},
