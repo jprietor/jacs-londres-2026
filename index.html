@@ -766,6 +766,8 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
 .player .txt{grid-column:1/-1;max-height:32vh;overflow:auto;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:17px;line-height:1.5}
 .player .txt span.on{background:#ffd84d;color:#17131f;border-radius:4px}
 .player .txt .reto{display:block;margin-top:8px;font-weight:700}
+.player .pv{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px}
+.player .pv select{flex:1;min-width:0;font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:0;background:rgba(255,255,255,.92);color:#17131f}
 .pc{display:flex;gap:6px}
 .pc button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:700;padding:0 10px;cursor:pointer}
 .pc button:focus-visible{outline:3px solid #ffd84d}
@@ -842,6 +844,7 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
       <button id="pstop" title="Cerrar">Cerrar</button>
     </div>
     <div class="txt" id="ptxt"></div>
+    <label class="pv">Voz <select id="pvoice" aria-label="Voz de lectura"></select></label>
   </div>
 </div>
 
@@ -1375,7 +1378,38 @@ function moveTrains(){
 
 /* ---------- Lectura en voz alta ---------- */
 const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
-function voice(){if(!syn)return null;const v=syn.getVoices();return v.find(x=>x.lang==='es-ES')||v.find(x=>/^es/i.test(x.lang))||null}
+/* Voces: getVoices() puede llegar vacío y rellenarse después (voiceschanged).
+   Se prefiere Premium > Mejorada > normal, y es-ES antes que otros españoles.
+   'auto' = la mejor que exponga el navegador; 'sys' = no fijar voz (decide el sistema). */
+let VOX=[],vsel=ls.get('lon-voz')||'auto';
+function vq(v){const t=(v.voiceURI+' '+v.name).toLowerCase();
+ if(/premium|neural|natural/.test(t))return 3;
+ if(/enhanced|mejorad|siri/.test(t))return 2;
+ if(/eloquence|compact/.test(t))return 0;
+ return 1}
+function vqName(n){return['básica','normal','mejorada','premium'][n]}
+function loadVoices(){
+ if(!syn)return;
+ const all=syn.getVoices().filter(v=>/^es/i.test(v.lang));
+ const sc=v=>vq(v)*10+(/^es[-_]ES$/i.test(v.lang)?2:0)+(v.localService?1:0)-(/eloquence/i.test(v.voiceURI)?5:0);
+ VOX=all.sort((a,b)=>sc(b)-sc(a));
+ const sel=$('#pvoice');if(!sel)return;
+ const seen={};
+ sel.innerHTML=`<option value="auto">Automática (la mejor disponible)</option><option value="sys">La del sistema (Ajustes del móvil)</option>`+
+  VOX.filter(v=>!seen[v.voiceURI]&&(seen[v.voiceURI]=1)).map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} · ${esc(v.lang)} · ${vqName(vq(v))}</option>`).join('');
+ if(vsel!=='auto'&&vsel!=='sys'&&!VOX.some(v=>v.voiceURI===vsel))vsel='auto';
+ sel.value=vsel;
+}
+function voice(){
+ if(!syn)return null;if(!VOX.length)loadVoices();
+ if(vsel==='sys')return null;
+ if(vsel!=='auto'){const v=VOX.find(x=>x.voiceURI===vsel);if(v)return v}
+ return VOX[0]||null}
+function vstat(){const v=voice();
+ if(vsel==='sys')return 'Leyendo con la voz del sistema';
+ return v?`Voz: ${v.name} (${vqName(vq(v))})`:'Sin voz en español instalada: puede sonar con acento'}
+if(syn){loadVoices();if(syn.addEventListener)syn.addEventListener('voiceschanged',loadVoices);else syn.onvoiceschanged=loadVoices;setTimeout(loadVoices,800)}
+$('#pvoice').onchange=e=>{vsel=e.target.value;ls.set('lon-voz',vsel);$('#pstat').textContent=vstat();if(syn&&q.length&&qi<q.length){cur=null;syn.cancel();speak()}};
 function play(k){
  const g=A[k];if(!g)return;
  $('#player').hidden=false;$('#ptitle').textContent=g.h;
@@ -1383,7 +1417,7 @@ function play(k){
  $('#ptxt').innerHTML=g.s.map((s,i)=>`<span data-i="${i}">${esc(s)}</span> `).join('')+`<span class="reto" data-i="${g.s.length}">Reto: ${esc(g.r)}</span>`;
  if(!syn){$('#pstat').textContent='Este móvil no puede leer en voz alta: leed el texto.';return}
  syn.cancel();q=parts;qi=0;paused=false;$('#ppause').textContent='Pausa';
- const v=voice();$('#pstat').textContent=v?'Leyendo en español':'Sin voz en español instalada: puede sonar con acento';
+ loadVoices();$('#pstat').textContent=vstat();
  speak();
 }
 function speak(){
@@ -1398,7 +1432,6 @@ function speak(){
 $('#ppause').onclick=()=>{if(!syn)return;if(paused){syn.resume();paused=false;$('#ppause').textContent='Pausa'}else{syn.pause();paused=true;$('#ppause').textContent='Seguir'}};
 $('#pstop').onclick=()=>{if(syn){cur=null;syn.cancel()}$('#player').hidden=true};
 $('#pslow').onclick=e=>{slow=!slow;e.target.setAttribute('aria-pressed',slow);e.target.style.background=slow?'rgba(255,255,255,.25)':'transparent';if(syn&&q.length&&qi<q.length){cur=null;syn.cancel();speak()}};
-if(syn&&syn.onvoiceschanged!==undefined)syn.onvoiceschanged=()=>{};
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-a]');if(a){play(a.dataset.a);return}
