@@ -798,6 +798,20 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
 .dep .why{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--ok)}
 .dep .why.m{color:var(--warn)}
 .stn .btn{margin-top:10px}
+.mfig{margin-top:14px;height:clamp(320px,55vh,540px)}
+.mfig>#mmap{position:absolute;inset:0;width:100%;height:100%;background:var(--soft)}
+.gtiles{filter:grayscale(1) contrast(.9) opacity(.6)}
+.nst{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid #17131f;box-shadow:0 0 0 4px rgba(91,63,158,.35)}
+.nst.rel{border-color:#0b7a3b;box-shadow:0 0 0 5px rgba(11,122,59,.35)}
+@media(prefers-reduced-motion:no-preference){.nst{animation:pulse 2s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,63,158,.55)}100%{box-shadow:0 0 0 14px rgba(91,63,158,0)}}.trnw{transition:transform 1s linear}.leaflet-zoom-anim .trnw{transition:none}}
+.ntip{font-weight:800;font-size:13px;padding:2px 6px}
+.larr{width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.mlab{display:inline-block;white-space:nowrap;background:var(--lc);color:#fff;font:800 13px/1.2 "Hanken Grotesk",sans-serif;padding:3px 8px;border-radius:8px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.trn{width:22px;height:22px;border-radius:50%;background:var(--lc);border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5);display:grid;place-items:center}
+.trn svg,.larr svg{width:14px;height:14px;display:block;overflow:visible}
+.larr svg{width:18px;height:18px;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))}
+.trn.ok{box-shadow:0 0 0 4px #0b7a3b,0 1px 5px rgba(0,0,0,.5)}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:8px 0 0}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1145,17 +1159,24 @@ const pill=(id,n)=>`<span class="lp ${LIGHT[id]?'light':''}" style="--lc:${TL[id
 const clean=n=>String(n||'').replace(/ (Underground|Rail|DLR) Station$/,'').replace(/ \(.*\)$/,'').replace(/ Station$/,'').trim();
 /* Tramos en metro de la agenda: it.ln = 'linea:EST linea:EST' (bajar en EST) */
 function legs(){const r=[];DAYS.forEach(d=>d.items.forEach(it=>{if(it.ln)r.push({d,it,id:d.id+'|'+it.t,parts:it.ln.split(' ').map(x=>{const[l,s]=x.split(':');return{l,s:'940GZZLU'+s,n:ST[s]||s}})})}));return r}
-let mx={leg:null,pos:null,where:'',stations:[],arr:{},seq:ls.get('lon-seq')||{},timer:null,tick:null,busy:false,open:{}};
+let mx={leg:null,pos:null,where:'',stations:[],arr:{},seq:ls.get('lon-seq2')||{},seqP:{},timer:null,tick:null,busy:false,open:{}};
 function defLeg(L){const now=Date.now();const tid=todayId();
  if(tid){const t=L.filter(x=>x.d.id===tid);const nx=t.find(x=>at(x.d.d,x.it.t).getTime()>now-20*60000);return nx||t[t.length-1]||L[0]}
  return L.find(x=>at(x.d.d,x.it.t).getTime()>now)||L[L.length-1]}
 async function getJ(path){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
  try{const r=await fetch(TFL+path,{signal:ctl.signal});if(r.status===429)throw new Error('429');if(!r.ok)throw new Error('http');return await r.json()}finally{clearTimeout(tm)}}
-async function loadSeq(line){
- if(mx.seq[line])return mx.seq[line];
- const o={};
- for(const dir of['inbound','outbound']){try{const j=await getJ(`/Line/${line}/Route/Sequence/${dir}`);o[dir]=(j.orderedLineRoutes||[]).map(r=>r.naptanIds)}catch(e){return null}}
- mx.seq[line]=o;ls.set('lon-seq',mx.seq);return o;
+function loadSeq(line){
+ if(mx.seq[line])return Promise.resolve(mx.seq[line]);
+ if(mx.seqP[line])return mx.seqP[line];
+ return mx.seqP[line]=(async()=>{
+  const o={st:{},ls:[]};const seen={};
+  for(const dir of['inbound','outbound']){let j;try{j=await getJ(`/Line/${line}/Route/Sequence/${dir}`)}catch(e){delete mx.seqP[line];return null}
+   o[dir]=(j.orderedLineRoutes||[]).map(r=>r.naptanIds);
+   (j.stopPointSequences||[]).forEach(q=>(q.stopPoint||[]).forEach(p=>{if(p.lat!=null)o.st[p.id]=[+(+p.lat).toFixed(5),+(+p.lon).toFixed(5),clean(p.name)]}));
+   (j.lineStrings||[]).forEach(x=>{try{JSON.parse(x).forEach(seg=>{const c=seg.map(p=>[+(+p[1]).toFixed(5),+(+p[0]).toFixed(5)]);if(c.length<2)return;const k=c.length+'|'+[JSON.stringify(c[0]),JSON.stringify(c[c.length-1])].sort().join();if(seen[k])return;seen[k]=1;o.ls.push(c)})}catch(e){}});
+  }
+  mx.seq[line]=o;ls.set('lon-seq2',mx.seq);return o;
+ })();
 }
 /* ¿Este tren sirve para el tramo elegido? 'yes' | 'no' | 'maybe' | null (línea que no es de la ruta) */
 function serves(a){
@@ -1178,9 +1199,10 @@ function serves(a){
  return{r:'no',p:parts[0]};
 }
 function mStatus(t,err){const m=$('#mst');if(m){m.textContent=t;m.classList.toggle('err',!!err)}}
-function stopMetro(){clearInterval(mx.timer);clearInterval(mx.tick);mx.timer=mx.tick=null}
+function stopMetro(){clearInterval(mx.timer);clearInterval(mx.tick);clearInterval(mx.mv);mx.timer=mx.tick=mx.mv=null}
+function showMap(){drawMetroMap();const k=$('#mkey');if(k)k.hidden=false}
 function renderMetro(){
- stopMetro();
+ stopMetro();if(mmap){mmap.remove();mmap=null}
  const L=legs();if(!mx.leg)mx.leg=defLeg(L);
  const places=Object.keys(P).filter(k=>k!=='stn');
  $('#view').innerHTML=`<section class="sec"><h2>Metro cerca</h2><p>Estaciones de metro, Elizabeth line, Overground y DLR a menos de 1 km, con los próximos trenes en directo. Los que os sirven para el trayecto elegido salen en verde con ✓.</p>
@@ -1190,13 +1212,15 @@ function renderMetro(){
  <div class="mbar"><button class="btn au" id="mgps">📍 Buscar cerca de mí</button>
   <select id="mplace" aria-label="O buscar junto a un sitio de la agenda"><option value="">…o junto a un sitio de la agenda</option>${places.map(k=>`<option value="${k}">${esc(P[k][2])}</option>`).join('')}</select></div>
  <p id="mst" aria-live="polite"></p>
+ <div class="fig mfig" id="mfig" hidden></div>
+ <div class="mkey" id="mkey" hidden><span>⚪ Estaciones a menos de 1 km (verde: vuestra línea)</span><span>Línea gruesa con flechas: vuestro trayecto</span><span>Círculos de color: trenes que llegan, posición estimada</span></div>
  <div id="mlist"></div>
  <p class="small" style="margin-top:18px">Datos: Powered by TfL Open Data. Los trenes de National Rail (Stansted Express, Greater Anglia) no salen aquí: mirad las pantallas de la estación.</p></section>`;
  drawLeg();
- $('#mlegsel').onchange=e=>{mx.leg=L.find(x=>x.id===e.target.value)||null;drawLeg();prepSeq().then(drawList);drawList()};
+ $('#mlegsel').onchange=e=>{mx.leg=L.find(x=>x.id===e.target.value)||null;drawLeg();prepSeq().then(()=>{drawList();drawMetroMap()});drawList();drawMetroMap()};
  $('#mgps').onclick=()=>locateMetro();
  $('#mplace').onchange=e=>{const k=e.target.value;if(!k)return;mx.pos=[P[k][0],P[k][1]];mx.where='junto a '+P[k][2];findStations()};
- if(mx.stations.length){drawList();startTimers();refreshArr()}else locateMetro();
+ if(mx.stations.length){drawList();showMap();startTimers();refreshArr()}else locateMetro();
 }
 function drawLeg(){const el=$('#mlegs');if(!el)return;
  if(!mx.leg){el.innerHTML='<span class="small">Sin trayecto elegido: se ven todos los trenes igual.</span>';return}
@@ -1218,13 +1242,14 @@ async function findStations(){
   (j.stopPoints||[]).forEach(s=>{
    const lines=(s.lineModeGroups||[]).filter(g=>g.modeName!=='national-rail'&&g.modeName!=='bus').flatMap(g=>g.lineIdentifier);
    if(!lines.length)return;
-   const n=clean(s.commonName);const o=by[n]||(by[n]={n,d:s.distance,ids:[],lines:[]});
+   const n=clean(s.commonName);const o=by[n]||(by[n]={n,d:s.distance,ids:[],lines:[],ll:[s.lat,s.lon]});
    o.d=Math.min(o.d,s.distance);o.ids.push(s.naptanId);lines.forEach(l=>{if(!o.lines.includes(l))o.lines.push(l)});
   });
   mx.stations=Object.values(by).sort((a,b)=>a.d-b.d).slice(0,12);mx.arr={};mx.open={};
   if(!mx.stations.length){mStatus('No hay estaciones a menos de 1 km '+mx.where+'.');$('#mlist').innerHTML='';return}
+  if(mmap){mmap.remove();mmap=null}
   await prepSeq();
-  drawList();startTimers();await refreshArr();
+  drawList();showMap();startTimers();await refreshArr();loadMapLines();
  }catch(e){mStatus(e.message==='429'?'TfL pide esperar un poco. Probad en un minuto.':'No se pudo hablar con TfL. ¿Hay datos o wifi?',1)}
 }
 function relStation(s){return mx.leg&&mx.leg.parts.some(p=>s.lines.includes(p.l))}
@@ -1235,10 +1260,11 @@ async function refreshArr(){
  for(const s of list){for(const id of s.ids){try{const a=await getJ(`/StopPoint/${id}/Arrivals`);mx.arr[id]={t:Date.now(),a:a.filter(x=>x.modeName!=='bus'&&x.modeName!=='national-rail')}}catch(e){fail++}}}
  mx.busy=false;
  const hh=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+ moveTrains();
  mStatus(fail?'Algunas estaciones no han respondido. Se reintenta en 30 s.':`${mx.stations.length} estaciones ${mx.where}. Actualizado a las ${hh}; se refresca solo.`,!!fail);
  drawList();
 }
-function startTimers(){stopMetro();mx.timer=setInterval(()=>{if(!document.hidden&&location.hash==='#metro')refreshArr()},30000);mx.tick=setInterval(()=>{if(location.hash==='#metro')drawList()},15000)}
+function startTimers(){stopMetro();mx.timer=setInterval(()=>{if(!document.hidden&&location.hash==='#metro')refreshArr()},30000);mx.tick=setInterval(()=>{if(location.hash==='#metro')drawList()},15000);mx.mv=setInterval(()=>{if(location.hash==='#metro'&&!document.hidden)moveTrains()},1000)}
 function mtxt(sec){const m=Math.floor(sec/60);return sec<45?'Llega':m<1?'1 <small>min</small>':m+' <small>min</small>'}
 function drawList(){
  const el=$('#mlist');if(!el)return;
@@ -1259,12 +1285,93 @@ function drawList(){
      const pl=r.pl&&!/unknown/i.test(r.pl)?r.pl.replace(/Platform/i,'Andén').replace(/Northbound/i,'Norte').replace(/Southbound/i,'Sur').replace(/Eastbound/i,'Este').replace(/Westbound/i,'Oeste'):'';
      return`<div class="dep ${cls}" style="--lc:${TL[l]||'#7c868d'}"><div class="to">→ ${esc(r.to)}${pl?`<small>${esc(pl)}</small>`:''}</div><div class="tm">${r.v.slice(0,3).map(o=>mtxt(o.sec)).join(' · ')}</div>${sv&&sv.r==='yes'?`<div class="why">✓ Os sirve: bajad en ${esc(sv.p.n)}</div>`:sv&&sv.r==='maybe'?`<div class="why m">Vuestra línea: mirad que vaya hacia ${esc(sv.p.n)}</div>`:''}</div>`}).join('')}</div>`}).join('')||'<p class="small">Ahora no hay trenes anunciados en esta estación.</p>';
   }
-  return`<div class="stn ${relStation(s)?'rel':''}"><h3>${esc(s.n)} <span class="dist">${Math.round(s.d)} m · ${walk} min a pie</span>${relStation(s)?'<span class="okb">✓ Vuestra línea</span>':''}</h3>${body}</div>`;
+  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${Math.round(s.d)} m · ${walk} min a pie</span>${relStation(s)?'<span class="okb">✓ Vuestra línea</span>':''}</h3>${body}</div>`;
  }).join('');
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mopen]');if(!b)return;const s=mx.stations.find(x=>x.n===b.dataset.mopen);if(!s)return;mx.open[s.n]=1;b.textContent='Cargando…';
  for(const id of s.ids){try{const a=await getJ(`/StopPoint/${id}/Arrivals`);mx.arr[id]={t:Date.now(),a:a.filter(x=>x.modeName!=='bus'&&x.modeName!=='national-rail')}}catch(err){mStatus('No se pudo cargar esa estación. Probad otra vez.',1)}}
  drawList()});
+
+/* ---------- Mapa de líneas y trenes (posición estimada) ---------- */
+let mmap=null,mly={};
+const arrow=d=>`<svg viewBox="-6 -6 12 12" style="transform:rotate(${d.toFixed(0)}deg)" aria-hidden="true"><path d="M5.5 0L-4 -5L-1.5 0L-4 5Z" fill="#fff"/></svg>`;
+const hav=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const h=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const brg=(a,b)=>Math.atan2(-(b[0]-a[0]),(b[1]-a[1])*Math.cos(a[0]*Math.PI/180))*180/Math.PI;
+function mapLines(){const s=new Set();if(mx.leg)mx.leg.parts.forEach(p=>s.add(p.l));mx.stations.slice(0,5).forEach(st=>st.lines.forEach(l=>{if(TL[l])s.add(l)}));return[...s]}
+async function loadMapLines(){for(const l of mapLines()){if(!mx.seq[l]){await loadSeq(l);drawMetroMap()}}}
+function legPath(){
+ if(!mx.leg)return[];
+ const its=mx.leg.d.items,i=its.indexOf(mx.leg.it);const from=P[(its[i-1]||mx.leg.it).p];
+ const out=[];let board=null;
+ for(const p of mx.leg.parts){const sq=mx.seq[p.l];if(!sq||!sq.st)continue;
+  if(!board){let best=1e12;new Set([...(sq.inbound||[]),...(sq.outbound||[])].flat()).forEach(id=>{const c=sq.st[id];if(!c)return;const d=hav(c,from);if(d<best){best=d;board=id}})}
+  let ids=null;for(const r of[...(sq.inbound||[]),...(sq.outbound||[])]){const b=r.indexOf(board),a=r.indexOf(p.s);if(b>=0&&a>b&&(!ids||a-b<ids.length)){ids=r.slice(b,a+1)}}
+  if(ids)out.push({l:p.l,pts:ids.map(x=>sq.st[x]).filter(Boolean),board,alight:p.s,n:p.n});
+  board=p.s;
+ }
+ return out;
+}
+function drawMetroMap(){
+ const fig=$('#mfig');if(!fig||!window.L||!mx.pos)return;
+ fig.hidden=false;
+ if(!mmap||!document.getElementById('mmap')){
+  if(mmap){mmap.remove();mmap=null}
+  fig.innerHTML='<div id="mmap"></div><div class="mapbtns"><button class="btn sm" id="mbnear">Cerca de mí</button><button class="btn sm" id="mbleg">Ver trayecto</button></div>';
+  mmap=L.map('mmap',{zoomSnap:.5,tap:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(mmap);
+  ['lines','leg','st','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
+  mly.trnM={};
+  mmap.fitBounds(L.latLng(mx.pos).toBounds(2200));
+  $('#mbnear').onclick=()=>mmap.fitBounds(L.latLng(mx.pos).toBounds(2200));
+  $('#mbleg').onclick=()=>{const lp=legPath();if(lp.length)mmap.fitBounds(L.latLngBounds(lp.flatMap(s=>s.pts)),{padding:[30,30]})};
+ }
+ ['lines','leg','st','me'].forEach(k=>mly[k].clearLayers());
+ const legL=mx.leg?mx.leg.parts.map(p=>p.l):[];
+ const shown=new Set();
+ mapLines().forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;
+  sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:legL.includes(l)?5:4,opacity:legL.length&&!legL.includes(l)?.45:.85,interactive:false}).addTo(mly.lines));
+  Object.entries(sq.st).forEach(([id,c])=>{if(shown.has(id))return;shown.add(id);L.circleMarker(c,{radius:4,color:'#17131f',weight:1.5,fillColor:'#fff',fillOpacity:1}).bindTooltip(c[2]).addTo(mly.st)});
+ });
+ legPath().forEach(s=>{const col=TL[s.l]||'#7c868d';
+  L.polyline(s.pts,{color:'#fff',weight:13,opacity:.95,interactive:false}).addTo(mly.leg);
+  L.polyline(s.pts,{color:col,weight:8,interactive:false}).addTo(mly.leg);
+  for(let i=1;i<s.pts.length;i++){const a=s.pts[i-1],b=s.pts[i];L.marker([(a[0]+b[0])/2,(a[1]+b[1])/2],{icon:L.divIcon({className:'',html:`<div class="larr">${arrow(brg(a,b))}</div>`,iconSize:[18,18],iconAnchor:[9,9]}),interactive:false}).addTo(mly.leg)}
+  const sq=mx.seq[s.l];
+  [[s.board,'Subid'],[s.alight,'Bajad']].forEach(([id,t])=>{const c=sq.st[id];if(c)L.marker(c,{icon:L.divIcon({className:'',html:`<div class="mlab" style="--lc:${col}">${t} · ${esc(c[2])}</div>`,iconSize:null,iconAnchor:[-10,12]}),interactive:false,zIndexOffset:500}).addTo(mly.leg)});
+ });
+ L.circle(mx.pos,{radius:1000,color:'#5b3f9e',weight:2,dashArray:'6 6',fillOpacity:.04,interactive:false}).addTo(mly.me);
+ L.marker(mx.pos,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:900}).bindPopup(mx.where==='cerca de vosotros'?'Estáis aquí':'Buscando '+esc(mx.where)).addTo(mly.me);
+ mx.stations.forEach((s,i)=>{if(!s.ll)return;
+  L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="nst ${relStation(s)?'rel':''}"></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:600}).bindTooltip(esc(s.n),{permanent:i<4,direction:'top',offset:[0,-10],className:'ntip'}).on('click',()=>{const c=document.getElementById('stn-'+i);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}).addTo(mly.me)});
+ moveTrains();
+}
+/* Cada tren que va a llegar a una estación cercana se coloca hacia atrás en su recorrido según los segundos que le faltan (unos 9 m/s de media, con paradas) */
+function trainPos(a,sec){
+ const sq=mx.seq[a.lineId];if(!sq||!sq.st)return null;
+ const dirs=a.direction&&sq[a.direction]?[a.direction]:['inbound','outbound'];
+ let r=null;for(const d of dirs)for(const x of(sq[d]||[])){const iS=x.indexOf(a.naptanId);if(iS<0)continue;const iD=a.destinationNaptanId?x.indexOf(a.destinationNaptanId):-1;if(iD>=iS){r=x;break}if(!r&&iD<0&&a.direction)r=x}
+ if(!r)return null;
+ const iS=r.indexOf(a.naptanId);let cur=sq.st[a.naptanId];if(!cur)return null;
+ let dist=Math.max(0,sec)*9;
+ for(let i=iS-1;i>=0;i--){const prev=sq.st[r[i]];if(!prev)return null;const seg=hav(prev,cur);
+  if(dist<=seg){const f=seg?dist/seg:0;return{ll:[cur[0]+(prev[0]-cur[0])*f,cur[1]+(prev[1]-cur[1])*f],h:brg(prev,cur)}}
+  dist-=seg;cur=prev}
+ return null;
+}
+function moveTrains(){
+ if(!mmap||!mly.trn)return;
+ const now=Date.now(),best={};
+ mx.stations.forEach(s=>s.ids.forEach(id=>{const x=mx.arr[id];if(!x)return;x.a.forEach(a=>{const sec=a.timeToStation-(now-x.t)/1000;if(sec<-15||sec>900)return;const k=a.lineId+'|'+(a.vehicleId||a.destinationName+'|'+Math.round((x.t/1000+a.timeToStation)/90));if(!best[k]||sec<best[k].sec)best[k]={a,sec}})}));
+ const seen={};
+ Object.entries(best).forEach(([k,o])=>{const p=trainPos(o.a,o.sec);if(!p)return;seen[k]=1;const sv=serves(o.a);const ok=sv&&sv.r==='yes';
+  const tip=`${lname(o.a.lineId,o.a.lineName)} → ${clean(o.a.destinationName)||clean(o.a.towards)||'?'}<br>${o.sec<45?'Llegando a':'A '+Math.max(1,Math.floor(o.sec/60))+' min de'} ${esc(clean(o.a.stationName))}${ok?'<br><b>✓ Os sirve</b>':''}`;
+  let m=mly.trnM[k];
+  const html=`<div class="trn ${ok?'ok':''}" style="--lc:${TL[o.a.lineId]||'#7c868d'}">${arrow(p.h)}</div>`;
+  if(!m){m=mly.trnM[k]=L.marker(p.ll,{icon:L.divIcon({className:'trnw',html,iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:ok?800:700}).bindTooltip(tip,{direction:'top',offset:[0,-10]}).addTo(mly.trn);m._h=html}
+  else{m.setLatLng(p.ll);if(m._h!==html){m.setIcon(L.divIcon({className:'trnw',html,iconSize:[22,22],iconAnchor:[11,11]}));m._h=html}m.setTooltipContent(tip)}
+ });
+ Object.keys(mly.trnM).forEach(k=>{if(!seen[k]){mly.trnM[k].remove();delete mly.trnM[k]}});
+}
 
 /* ---------- Lectura en voz alta ---------- */
 const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
