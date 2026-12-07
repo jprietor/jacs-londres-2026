@@ -932,6 +932,14 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .xsel b{flex:1;font-size:13px;color:var(--mut);white-space:nowrap}
 .xsel select{font:inherit;font-size:13px;min-height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 4px;max-width:42%}
 #xlist{margin-top:10px}
+.mapbtns{flex-wrap:nowrap;gap:6px;left:8px;right:8px;bottom:18px}
+.mapbtns .btn.sm{min-height:38px;padding:4px 9px;font-size:13.5px;white-space:nowrap;flex:0 0 auto}
+.xfp{position:absolute;left:8px;right:8px;bottom:64px;z-index:1001;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.25);max-height:calc(100% - 90px);overflow:auto}
+.xfph{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.xfi{display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:700;font-size:15px;border-top:1px solid var(--line)}
+.xfi input{width:20px;height:20px;accent-color:var(--pur)}
+.xfd select{font:inherit;font-size:14px;flex:1;min-height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fig.full .xfp{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1221,7 +1229,7 @@ function drawMap(d,nums){
  if(map){map.remove();map=null;meLayer=null}
  const fig=$('#fig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="map"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="bday">Ver el día</button><button class="btn sm" id="bme">'+(watchId!==null&&meLL?'Centrar en mí':'Mi ubicación')+'</button></div>';
+ fig.innerHTML='<div id="map"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="bday">🗓️ Ver el día</button><button class="btn sm" id="bme">'+(watchId!==null&&meLL?'📍 Centrar en mí':'📍 Mi ubicación')+'</button></div>';
  map=L.map('map',{zoomSnap:.5,tap:true});fig._map=map;
  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=false,errs=0,fb=false;const thisMap=map;
@@ -1463,7 +1471,7 @@ function drawMetroMap(){
  fig.hidden=false;
  if(!mmap||!document.getElementById('mmap')){
   if(mmap){mmap.remove();mmap=null}
-  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="mbnear">Cerca de mí</button><button class="btn sm" id="mbleg">Ver trayecto</button></div>';
+  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="mbnear">📍 Cerca de mí</button><button class="btn sm" id="mbleg">🚇 Trayecto</button></div>';
   mmap=L.map('mmap',{zoomSnap:.5,tap:true});fig._map=mmap;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(mmap);
   ['lines','leg','st','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
@@ -1636,7 +1644,7 @@ function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
 function xdrawMap(){
  const fig=$('#xfig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="xball">Ver todo</button><button class="btn sm" id="xbme">📍 Yo</button><button class="btn sm" id="xbhot">🏨 Hotel</button><button class="btn sm" id="xbmet" aria-pressed="false">🚇 Metro</button></div>';
+ fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">⚙️ Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">🔭 Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">📍</button><button class="btn sm" id="xbhot" title="Hotel">🏨</button><button class="btn sm" id="xbmet" aria-pressed="false" title="Todas las líneas de metro">🚇</button></div><div class="xfp" id="xfp" hidden></div>';
  xmap=L.map('xmap',{zoomSnap:.5,tap:true});fig._map=xmap;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
  ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
@@ -1646,8 +1654,18 @@ function xdrawMap(){
  $('#xbme').onclick=()=>xlocate(true);
  $('#xbhot').onclick=()=>xmap.setView(HOTEL.ll,15);
  $('#xbmet').onclick=e=>{ex.all=!ex.all;e.currentTarget.setAttribute('aria-pressed',ex.all);xmetro()};
+ $('#xbfil').onclick=e=>{const f=$('#xfp');f.hidden=!f.hidden;e.currentTarget.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)xfpDraw()};
  xmetro();
 }
+/* Filtros dentro del mapa (multiselección), sincronizados con la fila de iconos */
+function xfpDraw(){const f=$('#xfp');if(!f)return;
+ f.innerHTML=`<div class="xfph"><b>Qué ver en el mapa</b><button class="btn sm" id="xfpok">Listo</button></div>${Object.entries(CAT).map(([k,v])=>`<label class="xfi"><input type="checkbox" data-xfc="${k}" ${ex.cats.includes(k)?'checked':''}> ${v[0]} ${esc(v[1])}</label>`).join('')}<label class="xfi"><input type="checkbox" id="xfpfree" ${ex.free?'checked':''}> 💷 Solo gratis</label><label class="xfi xfd">📅 <select id="xfpday"><option value="">Todos los días</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select></label><p class="small">Sin ningún tipo marcado se ven todos.</p>`;
+ f.querySelectorAll('[data-xfc]').forEach(c=>c.onchange=()=>{const k=c.dataset.xfc;ex.cats=c.checked?[...ex.cats.filter(x=>x!==k),k]:ex.cats.filter(x=>x!==k);xsync()});
+ $('#xfpfree').onchange=e=>{ex.free=e.target.checked;xsync()};
+ $('#xfpday').onchange=e=>{ex.day=e.target.value;xsync()};
+ $('#xfpok').onclick=()=>{f.hidden=true;$('#xbfil').setAttribute('aria-expanded','false')};
+}
+function xsync(){xsave();document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',ex.cats.includes(x.dataset.xc)));const fr=$('#xfree');if(fr)fr.setAttribute('aria-pressed',ex.free);const d=$('#xday');if(d)d.value=ex.day;xrefresh(true)}
 function xfit(){const v=xvisible(true);if(!xmap||!v.length)return;const b=L.latLngBounds(v.filter(s=>s.k!=='wbs').map(s=>s.ll));if(v.length===1)b.extend(v[0].ll);xmap.fitBounds(b,{padding:[30,30],maxZoom:15})}
 function xrefresh(fit){
  if(!xmap)return;
@@ -1657,6 +1675,7 @@ function xrefresh(fit){
   L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="xm ${s.f?'f':'p'} ${ex.sel===s.k?'on':''}" style="--xc:${c[2]}">${c[0]}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:ex.sel===s.k?1000:500,title:s.n,keyboard:true})
    .bindTooltip(esc(s.n)+' '+'★'.repeat(s.r),{direction:'top',offset:[0,-14]}).on('click',()=>xselect(s.k)).addTo(xly.sites)});
  if(fit)xfit();
+ const n=ex.cats.length+(ex.free?1:0)+(ex.day?1:0);const fn=$('#xfn');if(fn)fn.textContent=n?' ('+n+')':'';
  xlist(v);
 }
 function xdays(s){return`<div class="xdays" aria-label="Qué días abre">${XDAYS.map((d,i)=>{const v=s.dd[i];return`<span class="xd x${v==='1'?'y':v==='0'?'n':v==='p'?'p':'q'}"><b>${d[1]}</b>${v==='1'?'Abierto':v==='0'?'Cerrado':v==='p'?'Especial':'¿?'}</span>`}).join('')}</div>`}
@@ -1698,7 +1717,7 @@ function xselect(k){
  openSite(k);
 }
 /* Mapas a pantalla completa */
-function setFull(fig,on){if(!fig)return;fig.classList.toggle('full',on);document.body.classList.toggle('lockf',on);const b=fig.querySelector('[data-full]');if(b){b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa')}setTimeout(()=>{if(fig._map)fig._map.invalidateSize()},60)}
+function setFull(fig,on){if(!fig)return;fig.classList.toggle('full',on);document.body.classList.toggle('lockf',on);const b=fig.querySelector('[data-full]');if(b){b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa')}setTimeout(()=>{try{if(fig.isConnected&&fig._map)fig._map.invalidateSize()}catch(e){}},60)}
 function toggleFull(fig){if(!fig)return;if(fig.classList.contains('full')){if(history.state&&history.state.full)history.back();else setFull(fig,false)}else{history.pushState(Object.assign({},history.state,{full:1}),'');setFull(fig,true)}}
 function applyState(st){st=st||{};showSheet(st.sheet||null);const f=document.querySelector('.fig.full');if(f&&!st.full)setFull(f,false)}
 window.addEventListener('popstate',e=>applyState(e.state));
