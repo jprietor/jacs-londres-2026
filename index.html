@@ -866,6 +866,53 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
 .stars{color:#e0a100;letter-spacing:1px;font-size:14px;white-space:nowrap}.stars i{font-style:normal;color:var(--line)}
 .xrate{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:10px 0 0!important}.xrate .stars{font-size:20px}.xrate span:last-child{color:var(--mut);font-size:15px}
 .xn .stars{margin-top:1px}
+/* ---- Rediseño de usabilidad ---- */
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px}
+.top .wrap{display:flex;align-items:center;gap:10px;grid-template-columns:none}
+.top h1{font-size:19px}
+.logo{width:28px;height:28px}
+.tabs .wrap{padding-block:8px;gap:6px;justify-content:space-between}
+.tabs a{padding:6px 10px;font-size:14px;flex:1 1 0;text-align:center}
+.tabs a.today::after{content:" ·";font-weight:800}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:4px max(4px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:700;padding:4px 2px;border-radius:10px;max-width:120px}
+.bnav a span{font-size:21px;line-height:1.1}
+.bnav a[aria-current=page]{color:var(--pur);background:var(--soft)}
+.player{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:12px;z-index:1700}
+.fsb{position:absolute;top:10px;right:10px;z-index:1000;min-width:42px;justify-content:center;font-size:18px;padding:4px 10px}
+.fig.full{position:fixed;inset:0;margin:0!important;z-index:1500;height:100dvh;border-radius:0;border:0}
+.fig.full .mapbtns{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.fig.full .fsb{top:calc(10px + env(safe-area-inset-top,0px))}
+body.lock,body.lockf{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:1600;background:var(--bg);display:flex;flex-direction:column}
+.sheet[hidden]{display:none}
+.shbar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.shbar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-top:16px;padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+.btn.wide{width:100%;justify-content:center;margin-top:12px}
+.xrow{padding:0;gap:0;overflow:hidden}
+.xmain{flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;background:none;border:0;cursor:pointer;min-height:58px;color:inherit;font:inherit}
+.xau{flex:0 0 52px;align-self:stretch;border:0;border-left:1.5px solid var(--line);background:var(--soft);color:var(--pur);font-size:18px;cursor:pointer}
+.xau:hover{background:var(--pur);color:var(--bg)}
+.trn2{font-size:14px;line-height:1.75}
+.trn2 .lp{white-space:nowrap}
+.trn2 .sep{margin:0 5px}
+.trn2 .lp{font-size:12px;padding:1px 7px;border-radius:6px}
+.trn2 small{color:var(--mut);font-size:12.5px}
+.trn2 .sep{color:var(--mut);font-weight:800}
+.trn2 .tn{color:var(--mut);font-size:12.5px;font-style:italic}
+.go.tr{grid-column:1/-1;margin:0 0 10px;padding:4px 10px}
+.acts.one{flex-wrap:nowrap;gap:6px}
+.acts.one .btn{flex:1 1 0;min-height:40px;padding:6px 4px;font-size:13.5px;justify-content:center;gap:4px;white-space:nowrap}
+.now2{margin-top:14px;background:var(--field);color:#fff;border:0}
+.now2 b{display:block;font-size:13px;opacity:.85;font-weight:500}.now2 span{display:block;font-weight:800;font-size:18px}
+.now2 small{display:block;opacity:.85;margin-top:4px}
+body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+.xchips{gap:6px;margin-top:10px}
+.xchips .chip,.mbar .chip{min-height:36px;padding:4px 10px;font-size:13.5px}
+.sec .mbar{flex-wrap:nowrap;gap:6px;margin-top:8px}
+.sec .mbar select{min-height:36px;font-size:14px;padding:4px 6px;flex:1 1 0;min-width:0}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -875,17 +922,20 @@ ol.tl{list-style:none;margin:18px 0 0;padding:0}
 <header class="top">
   <div class="wrap">
     <svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="21" fill="none" stroke="#e1251b" stroke-width="9"/><rect x="2" y="22" width="52" height="12" fill="#fff"/><rect x="4" y="24" width="48" height="8" fill="#3a2a72"/></svg>
-    <div>
-      <h1>Londres en familia</h1>
-      <p>28 de diciembre – 1 de enero · base en Tottenham Hale</p>
-    </div>
-    <div class="now" id="now"><b>Ahora</b><span>Cargando…</span></div>
+    <h1>Londres en familia</h1>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Días"><div class="wrap" id="tabs"></div></nav>
 
 <main class="wrap" id="view"></main>
+
+<nav class="bnav" id="bnav" aria-label="Secciones"></nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shtitle">
+  <div class="shbar"><button class="btn sm" id="shback">← Volver</button><b id="shtitle"></b></div>
+  <div class="shbody wrap" id="shbody"></div>
+</div>
 
 <div class="player" id="player" hidden>
   <div class="wrap">
@@ -950,51 +1000,51 @@ const DAYS=[
 {id:'28',d:'2026-12-28',tab:'Lun 28',name:'Lunes 28 · Llegada',sub:'Vuelo, Stansted Express y primera noche en el hotel',items:[
  {t:'16:05',p:'stn',v:'fly',h:'Vuelo Zaragoza → Stansted',x:'Llegada a las 17:15, hora de Londres. En Reino Unido es una hora menos que en España: el móvil cambia solo, el reloj de pulsera no.',tags:['ok:Comprado']},
  {t:'17:58',p:'stn',h:'Stansted Express → Tottenham Hale',x:'El tren sale de la estación que hay debajo de la terminal. El 28 solo circula entre Stansted y Tottenham Hale, justo lo que necesitamos. Billete solo hasta Tottenham Hale. Si os da tiempo, coged uno anterior.',tags:['todo:Billete por comprar','chk:Revisar horario']},
- {t:'18:35',p:'th',v:'sx',h:'Tottenham Hale',x:'Antes de salir de la estación, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal del metro el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'vic'},
- {t:'18:45',p:'th',v:'walk',go:'4 min a pie desde la estación.',h:'Check-in en el hotel',x:'Opción cómoda: cenar en el restaurante del hotel con el Meal Deal, que incluye el desayuno del 29 (las niñas desayunan gratis). Preguntad en recepción si el restaurante abre en Nochevieja y reservad mesa.',tags:['ok:Reservado','todo:Preguntar por la cena del 31']}
+ {t:'18:35',p:'th',tr:[['sx','Tottenham Hale',0,'unos 37 min']],v:'sx',h:'Tottenham Hale',x:'Antes de salir de la estación, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal del metro el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'vic'},
+ {t:'18:45',p:'th',tr:[['walk',4,'desde la estación']],v:'walk',go:'4 min a pie desde la estación.',h:'Check-in en el hotel',x:'Opción cómoda: cenar en el restaurante del hotel con el Meal Deal, que incluye el desayuno del 29 (las niñas desayunan gratis). Preguntad en recepción si el restaurante abre en Nochevieja y reservad mesa.',tags:['ok:Reservado','todo:Preguntar por la cena del 31']}
 ]},
 {id:'29',d:'2026-12-29',tab:'Mar 29',name:'Martes 29 · Museos y Winter Wonderland',sub:'Dinosaurios por la mañana, patines y luces por la tarde',items:[
  {t:'9:15',p:'th',h:'Salida del hotel',x:'Unos 35–40 minutos hasta los museos. Antes, desayuno en el hotel.',tags:['chk:Hora estimada']},
- {t:'10:00',p:'sci',ln:'victoria:GPK piccadilly:SKS',v:'pi',go:'<b>Victoria line</b> hasta Green Park (8 paradas) y <b>Piccadilly</b> hasta South Kensington (3 paradas). Seguid el túnel peatonal "Museums".',h:'Science Museum',x:'Entrada reservada entre 10:00 y 10:30. Gratis; el Wonderlab es de pago. Salid a las 11:35 como tarde para llegar al Natural History. Si hace muy bueno, alternativa: Oxford Circus, 3 Savile Row (Beatles) y Piccadilly Circus (Harry Potter), y cancelar esta reserva.',tags:['free:Gratis','pay:Wonderlab de pago','ok:Reservado 10:00–10:30'],a:'sci'},
- {t:'11:45',p:'nhm',v:'walk',go:'Al lado, 2 minutos a pie por Exhibition Road.',h:'Natural History Museum',x:'Entrada reservada a las 11:45 (por la mañana no quedaba antes). Ballena azul, dinosaurios y el volcán. Comida después por South Kensington, hacia las 13:30.',tags:['free:Gratis','ok:Reservado 11:45'],a:'nhm'},
- {t:'14:00',p:'ww',ln:'piccadilly:HPC',v:'pi',go:'<b>Piccadilly line</b> de South Kensington a Hyde Park Corner (2 paradas), o 25 min andando por Exhibition Road y el parque.',h:'Hyde Park Winter Wonderland',x:'Entrada en la franja 14:00–15:00. Paseo y mercadillos.',tags:['ok:Comprado','pay:88,50 £ en total'],a:'ww'},
+ {t:'10:00',p:'sci',tr:[['victoria','Green Park',8],['piccadilly','South Kensington',3],['walk',5,'túnel "Museums"']],ln:'victoria:GPK piccadilly:SKS',v:'pi',go:'<b>Victoria line</b> hasta Green Park (8 paradas) y <b>Piccadilly</b> hasta South Kensington (3 paradas). Seguid el túnel peatonal "Museums".',h:'Science Museum',x:'Entrada reservada entre 10:00 y 10:30. Gratis; el Wonderlab es de pago. Salid a las 11:35 como tarde para llegar al Natural History. Si hace muy bueno, alternativa: Oxford Circus, 3 Savile Row (Beatles) y Piccadilly Circus (Harry Potter), y cancelar esta reserva.',tags:['free:Gratis','pay:Wonderlab de pago','ok:Reservado 10:00–10:30'],a:'sci'},
+ {t:'11:45',p:'nhm',tr:[['walk',2,'Exhibition Road']],v:'walk',go:'Al lado, 2 minutos a pie por Exhibition Road.',h:'Natural History Museum',x:'Entrada reservada a las 11:45 (por la mañana no quedaba antes). Ballena azul, dinosaurios y el volcán. Comida después por South Kensington, hacia las 13:30.',tags:['free:Gratis','ok:Reservado 11:45'],a:'nhm'},
+ {t:'14:00',p:'ww',tr:[['piccadilly','Hyde Park Corner',2],['note','o 25 min a pie por el parque']],ln:'piccadilly:HPC',v:'pi',go:'<b>Piccadilly line</b> de South Kensington a Hyde Park Corner (2 paradas), o 25 min andando por Exhibition Road y el parque.',h:'Hyde Park Winter Wonderland',x:'Entrada en la franja 14:00–15:00. Paseo y mercadillos.',tags:['ok:Comprado','pay:88,50 £ en total'],a:'ww'},
  {t:'16:00',p:'ww',h:'Pista de hielo',x:'Sesión 16:00–16:45. Estad en la cola a las 15:45. Patines incluidos; las menores de 12 patinan con un adulto.',tags:['pay:Familiar 55 £']},
  {t:'16:45',p:'ww',h:'Atracciones y picoteo',x:'Saldo de 30 £ (cuesta 28 £). Noria 4,50 £, tobogán de hielo 5,50 £, Wave Swinger 5,50 £, Snow Jet 6,50 £ por persona.'},
- {t:'19:00',p:'ham',v:'walk',w:[[51.5133,-0.1590],[51.5146,-0.1500],[51.5152,-0.1419]],go:'Salid por Marble Arch y caminad por Oxford Street hacia el este (unos 20 min): ese paseo ya son las luces.',h:'Luces de Oxford St y Regent St, y Hamleys',x:'Hamleys está en Regent Street, a 3 min de Oxford Circus.',tags:['free:Gratis'],a:'ham'},
- {t:'20:30',p:'oc',v:'walk',go:'3 min a pie desde Hamleys hasta Oxford Circus.',h:'Vuelta al hotel',x:'Victoria line dirección Walthamstow Central, 7 paradas hasta Tottenham Hale. Unos 15 min.',tags:['chk:Hora estimada']},
- {t:'20:55',p:'th',ln:'victoria:TMH',v:'vi',h:'Llegada al hotel'}
+ {t:'19:00',p:'ham',tr:[['walk',20,'Oxford Street, con las luces']],v:'walk',w:[[51.5133,-0.1590],[51.5146,-0.1500],[51.5152,-0.1419]],go:'Salid por Marble Arch y caminad por Oxford Street hacia el este (unos 20 min): ese paseo ya son las luces.',h:'Luces de Oxford St y Regent St, y Hamleys',x:'Hamleys está en Regent Street, a 3 min de Oxford Circus.',tags:['free:Gratis'],a:'ham'},
+ {t:'20:30',p:'oc',tr:[['walk',3,'Regent Street']],v:'walk',go:'3 min a pie desde Hamleys hasta Oxford Circus.',h:'Vuelta al hotel',x:'Victoria line dirección Walthamstow Central, 7 paradas hasta Tottenham Hale. Unos 15 min.',tags:['chk:Hora estimada']},
+ {t:'20:55',p:'th',tr:[['victoria','Tottenham Hale',7]],ln:'victoria:TMH',v:'vi',h:'Llegada al hotel'}
 ],extra:'<h3>Si llueve mucho</h3><p>Cambiad este día por el miércoles 30. La entrada de Winter Wonderland se puede cambiar de fecha hasta 72 horas antes (como tarde el sábado 26 a las 14:00) pagando un cargo, así que hay que decidirlo con la previsión del tiempo. El Science Museum sirve de plan a cubierto.</p>'},
 {id:'30',d:'2026-12-30',tab:'Mié 30',name:'Miércoles 30 · Westminster y luces del centro',sub:'Abbey Road, Big Ben, guardia a caballo y luces de Navidad',items:[
  {t:'8:30',p:'th',h:'Salida del hotel',x:'Unos 30 minutos hasta St John\'s Wood. Antes, desayuno en el hotel.'},
- {t:'9:05',p:'abb',ln:'victoria:GPK jubilee:SJW',v:'ju',go:'<b>Victoria line</b> hasta Green Park y <b>Jubilee line</b> hasta St John\'s Wood (3 paradas). Luego 5 min a pie por Grove End Road.',h:'Paso de cebra de Abbey Road',x:'Gratis. Hay tráfico de verdad: la foto, rápido y con cuidado. Un adulto vigila los coches.',tags:['free:Gratis'],a:'abb'},
- {t:'10:00',p:'wes',ln:'jubilee:WSM',v:'ju',go:'<b>Jubilee line</b> directa de St John\'s Wood a Westminster, unos 12 min.',h:'Big Ben, Parlamento y Abadía (por fuera)',tags:['free:Gratis por fuera'],a:'wes'},
- {t:'10:45',p:'hg',v:'walk',go:'5 min a pie por Whitehall.',h:'Cambio de guardia a caballo',x:'Horse Guards Parade. Empieza a las 11:00 y dura una media hora: llegad a las 10:45 para coger sitio en primera fila.',tags:['free:Gratis','chk:Confirmar en householddivision.org.uk'],a:'hg'},
- {t:'11:40',p:'buc',v:'walk',go:'Cruzad St James\'s Park hasta el palacio, unos 15 min.',h:'St James\'s Park y Buckingham (opcional)',x:'Por fuera. En el lago del parque viven pelícanos.',tags:['free:Gratis'],a:'buc',opt:1},
- {t:'12:15',p:'sb',v:'walk',go:'A pie por el puente de Westminster, unos 20 min desde Buckingham.',h:'South Bank y mercadillo de invierno',x:'London Eye opcional (unas 110–140 £ los 4). Mejor no: el Sky Garden de mañana es gratis.',tags:['free:Paseo gratis','pay:London Eye de pago'],a:'sb'},
- {t:'13:30',p:'th',ln:'jubilee:GPK victoria:TMH',v:'vi',go:'Desde Waterloo, <b>Jubilee</b> hasta Green Park y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min.',h:'Comida por South Bank y descanso en el hotel'},
- {t:'16:40',p:'kx',ln:'victoria:KSX',v:'me',go:'<b>Victoria line</b> directa de Tottenham Hale a King\'s Cross St Pancras (4 paradas). Unos 10 min.',h:'Andén 9¾ en King\'s Cross',x:'Solo si os apetece: hay que salir del hotel a las 16:40 en vez de a las 17:10. La foto con el carrito es gratis (suele haber cola); la foto profesional y la tienda son de pago. Llegada hacia las 17:00.',tags:['hp:Harry Potter · opcional','free:Foto gratis','chk:Sin confirmar en el plan'],a:'kx',opt:1},
- {t:'17:40',p:'cg',ln:'piccadilly:LSQ victoria:GPK',v:'pi',go:'<b>Piccadilly line</b> de King\'s Cross a Leicester Square (4 paradas) y 5 min a pie. Si no vais al andén: salida del hotel a las 17:10, <b>Victoria</b> hasta Green Park y <b>Piccadilly</b> hasta Leicester Square.',h:'Luces de Covent Garden',x:'Chocolate caliente y cena por la zona.',tags:['free:Gratis'],a:'cg'},
- {t:'19:00',p:'tra',v:'walk',go:'5 min a pie bajando por St Martin\'s Lane.',h:'Trafalgar Square y su árbol',tags:['free:Gratis'],a:'tra'},
- {t:'20:30',p:'lsq',v:'walk',go:'5 min a pie hasta Leicester Square.',h:'Vuelta desde Leicester Square',x:'<b>Piccadilly line</b> hasta Green Park (2 paradas) y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min. Alternativa: volver antes y cenar en el hotel con el Meal Deal, que incluye el desayuno del 31.'},
- {t:'21:05',p:'th',ln:'piccadilly:GPK victoria:TMH',v:'vi',h:'Llegada al hotel'}
+ {t:'9:05',p:'abb',tr:[['victoria','Green Park',8],['jubilee',"St John's Wood",3],['walk',5,'Grove End Road']],ln:'victoria:GPK jubilee:SJW',v:'ju',go:'<b>Victoria line</b> hasta Green Park y <b>Jubilee line</b> hasta St John\'s Wood (3 paradas). Luego 5 min a pie por Grove End Road.',h:'Paso de cebra de Abbey Road',x:'Gratis. Hay tráfico de verdad: la foto, rápido y con cuidado. Un adulto vigila los coches.',tags:['free:Gratis'],a:'abb'},
+ {t:'10:00',p:'wes',tr:[['jubilee','Westminster',4]],ln:'jubilee:WSM',v:'ju',go:'<b>Jubilee line</b> directa de St John\'s Wood a Westminster, unos 12 min.',h:'Big Ben, Parlamento y Abadía (por fuera)',tags:['free:Gratis por fuera'],a:'wes'},
+ {t:'10:45',p:'hg',tr:[['walk',5,'Whitehall']],v:'walk',go:'5 min a pie por Whitehall.',h:'Cambio de guardia a caballo',x:'Horse Guards Parade. Empieza a las 11:00 y dura una media hora: llegad a las 10:45 para coger sitio en primera fila.',tags:['free:Gratis','chk:Confirmar en householddivision.org.uk'],a:'hg'},
+ {t:'11:40',p:'buc',tr:[['walk',15,"St James's Park"]],v:'walk',go:'Cruzad St James\'s Park hasta el palacio, unos 15 min.',h:'St James\'s Park y Buckingham (opcional)',x:'Por fuera. En el lago del parque viven pelícanos.',tags:['free:Gratis'],a:'buc',opt:1},
+ {t:'12:15',p:'sb',tr:[['walk',20,'puente de Westminster']],v:'walk',go:'A pie por el puente de Westminster, unos 20 min desde Buckingham.',h:'South Bank y mercadillo de invierno',x:'London Eye opcional (unas 110–140 £ los 4). Mejor no: el Sky Garden de mañana es gratis.',tags:['free:Paseo gratis','pay:London Eye de pago'],a:'sb'},
+ {t:'13:30',p:'th',tr:[['jubilee','Green Park',2,'desde Waterloo'],['victoria','Tottenham Hale',8]],ln:'jubilee:GPK victoria:TMH',v:'vi',go:'Desde Waterloo, <b>Jubilee</b> hasta Green Park y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min.',h:'Comida por South Bank y descanso en el hotel'},
+ {t:'16:40',p:'kx',tr:[['victoria',"King's Cross",4]],ln:'victoria:KSX',v:'me',go:'<b>Victoria line</b> directa de Tottenham Hale a King\'s Cross St Pancras (4 paradas). Unos 10 min.',h:'Andén 9¾ en King\'s Cross',x:'Solo si os apetece: hay que salir del hotel a las 16:40 en vez de a las 17:10. La foto con el carrito es gratis (suele haber cola); la foto profesional y la tienda son de pago. Llegada hacia las 17:00.',tags:['hp:Harry Potter · opcional','free:Foto gratis','chk:Sin confirmar en el plan'],a:'kx',opt:1},
+ {t:'17:40',p:'cg',tr:[['piccadilly','Leicester Square',4],['walk',5],['note','Sin andén: Victoria a Green Park y Piccadilly']],ln:'piccadilly:LSQ victoria:GPK',v:'pi',go:'<b>Piccadilly line</b> de King\'s Cross a Leicester Square (4 paradas) y 5 min a pie. Si no vais al andén: salida del hotel a las 17:10, <b>Victoria</b> hasta Green Park y <b>Piccadilly</b> hasta Leicester Square.',h:'Luces de Covent Garden',x:'Chocolate caliente y cena por la zona.',tags:['free:Gratis'],a:'cg'},
+ {t:'19:00',p:'tra',tr:[['walk',5,"St Martin's Lane"]],v:'walk',go:'5 min a pie bajando por St Martin\'s Lane.',h:'Trafalgar Square y su árbol',tags:['free:Gratis'],a:'tra'},
+ {t:'20:30',p:'lsq',tr:[['walk',5]],v:'walk',go:'5 min a pie hasta Leicester Square.',h:'Vuelta desde Leicester Square',x:'<b>Piccadilly line</b> hasta Green Park (2 paradas) y <b>Victoria line</b> hasta Tottenham Hale. Unos 30 min. Alternativa: volver antes y cenar en el hotel con el Meal Deal, que incluye el desayuno del 31.'},
+ {t:'21:05',p:'th',tr:[['piccadilly','Green Park',2],['victoria','Tottenham Hale',8]],ln:'piccadilly:GPK victoria:TMH',v:'vi',h:'Llegada al hotel'}
 ]},
 {id:'31',d:'2026-12-31',tab:'Jue 31',name:'Jueves 31 · La City y Nochevieja',sub:'Castillo por fuera, puente, mercado, comida en Larch y mirador; cena en el hotel',items:[
  {t:'8:50',p:'th',h:'Salida del hotel',x:'Unos 35 minutos. Antes, desayuno en el hotel.',tags:['chk:Hora estimada']},
- {t:'9:30',p:'tow',ln:'victoria:KSX circle:TWH',v:'me',go:'<b>Victoria line</b> hasta King\'s Cross St Pancras y <b>Circle line</b> hacia Liverpool Street hasta Tower Hill.',h:'Torre de Londres por fuera',x:'Sin entrar (dentro son 114 £ los 4). Al salir del metro, el trozo de muralla romana junto a la estación. Luego bajad al muelle junto al río (Tower Wharf, gratis, de 7:00 a 19:00): cañones, la Puerta de los Traidores y las murallas de cerca.',tags:['free:Gratis'],a:'tow'},
- {t:'10:15',p:'skd',v:'walk',go:'5 min a pie desde el muelle, pasando por debajo de Tower Bridge.',h:'St Katharine Docks',x:'Puerto escondido con barcos, casas antiguas y adornos de Navidad. Opcional.',tags:['free:Gratis'],opt:1},
- {t:'10:45',p:'tb',v:'walk',go:'5 min a pie: subid por la escalera que hay junto al puente.',h:'Cruzar Tower Bridge a pie',x:'Opcional, de pago: entrar a las pasarelas altas con suelo de cristal y a la sala de máquinas (1 h). Entrada familiar 2+2 desde 43,74 £ reservando online.',tags:['free:Cruzarlo, gratis','pay:Dentro, desde 43,74 £'],a:'tb'},
- {t:'11:15',p:'hms',v:'walk',go:'Bajad por la escalera del lado sur y seguid el río hacia el oeste.',h:'Paseo por la orilla sur',x:'El barco de guerra HMS Belfast (por fuera) y Hay\'s Galleria, un antiguo muelle cubierto con un barco de metal gigante dentro.',tags:['free:Gratis']},
- {t:'11:45',p:'bor',v:'walk',go:'10 min a pie siguiendo el río y pasando por debajo de London Bridge.',h:'Borough Market',x:'El 31 abre de 10:00 a 15:00. Vuelta por los puestos y, como mucho, algo pequeño para picar: la comida es en Larch.',tags:['free:Pasear, gratis'],a:'bor'},
- {t:'13:00',p:'lar',v:'walk',go:'Salid a las 12:40: cruzad London Bridge a pie (15 min). Está en la planta baja del edificio del Sky Garden, enfrente de su entrada.',h:'Comida en Larch',x:'Reservado de 13:00 a 14:30 para 4. Menú de 2 platos con postre a 34,50 £ por adulto; las niñas, menú infantil a 12,95 £. Unas 95 £ más servicio si lo añaden. Se paga allí, sin efectivo. Llegad puntuales: guardan la mesa 30 min.',tags:['ok:Reservado 13:00','pay:Unas 95 £']},
- {t:'14:30',p:'sky',v:'walk',go:'Justo enfrente de Larch.',h:'Sky Garden',x:'La subida va incluida con la comida de Larch. Hay control de seguridad como en el aeropuerto. Llevad abrigo: el jardín tiene ventilación natural y hace frío. El 31 seguramente cierra pronto por la fiesta de Nochevieja.',tags:['ok:Incluido con Larch'],a:'sky'},
- {t:'15:45',p:'lea',v:'walk',go:'3 min a pie por Lime Street.',h:'Leadenhall Market',x:'Opcional, cubierto y gratis. A esta hora ya es de noche y está iluminado.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'lea',opt:1},
- {t:'16:30',p:'lst',v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Tren de Greater Anglia directo a Tottenham Hale (unos 15 min; vale la tarjeta contactless). Si no os cuadra, Central line hasta Oxford Circus y Victoria line.'},
- {t:'20:00',p:'th',ln:'central:OXC victoria:TMH',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
+ {t:'9:30',p:'tow',tr:[['victoria',"King's Cross",4],['circle','Tower Hill',6,'hacia Liverpool St']],ln:'victoria:KSX circle:TWH',v:'me',go:'<b>Victoria line</b> hasta King\'s Cross St Pancras y <b>Circle line</b> hacia Liverpool Street hasta Tower Hill.',h:'Torre de Londres por fuera',x:'Sin entrar (dentro son 114 £ los 4). Al salir del metro, el trozo de muralla romana junto a la estación. Luego bajad al muelle junto al río (Tower Wharf, gratis, de 7:00 a 19:00): cañones, la Puerta de los Traidores y las murallas de cerca.',tags:['free:Gratis'],a:'tow'},
+ {t:'10:15',p:'skd',tr:[['walk',5,'bajo Tower Bridge']],v:'walk',go:'5 min a pie desde el muelle, pasando por debajo de Tower Bridge.',h:'St Katharine Docks',x:'Puerto escondido con barcos, casas antiguas y adornos de Navidad. Opcional.',tags:['free:Gratis'],opt:1},
+ {t:'10:45',p:'tb',tr:[['walk',5,'escalera junto al puente']],v:'walk',go:'5 min a pie: subid por la escalera que hay junto al puente.',h:'Cruzar Tower Bridge a pie',x:'Opcional, de pago: entrar a las pasarelas altas con suelo de cristal y a la sala de máquinas (1 h). Entrada familiar 2+2 desde 43,74 £ reservando online.',tags:['free:Cruzarlo, gratis','pay:Dentro, desde 43,74 £'],a:'tb'},
+ {t:'11:15',p:'hms',tr:[['walk',5,'orilla sur, hacia el oeste']],v:'walk',go:'Bajad por la escalera del lado sur y seguid el río hacia el oeste.',h:'Paseo por la orilla sur',x:'El barco de guerra HMS Belfast (por fuera) y Hay\'s Galleria, un antiguo muelle cubierto con un barco de metal gigante dentro.',tags:['free:Gratis']},
+ {t:'11:45',p:'bor',tr:[['walk',10,'junto al río, bajo London Bridge']],v:'walk',go:'10 min a pie siguiendo el río y pasando por debajo de London Bridge.',h:'Borough Market',x:'El 31 abre de 10:00 a 15:00. Vuelta por los puestos y, como mucho, algo pequeño para picar: la comida es en Larch.',tags:['free:Pasear, gratis'],a:'bor'},
+ {t:'13:00',p:'lar',tr:[['walk',15,'cruzando London Bridge; salid 12:40']],v:'walk',go:'Salid a las 12:40: cruzad London Bridge a pie (15 min). Está en la planta baja del edificio del Sky Garden, enfrente de su entrada.',h:'Comida en Larch',x:'Reservado de 13:00 a 14:30 para 4. Menú de 2 platos con postre a 34,50 £ por adulto; las niñas, menú infantil a 12,95 £. Unas 95 £ más servicio si lo añaden. Se paga allí, sin efectivo. Llegad puntuales: guardan la mesa 30 min.',tags:['ok:Reservado 13:00','pay:Unas 95 £']},
+ {t:'14:30',p:'sky',tr:[['walk',1,'justo enfrente']],v:'walk',go:'Justo enfrente de Larch.',h:'Sky Garden',x:'La subida va incluida con la comida de Larch. Hay control de seguridad como en el aeropuerto. Llevad abrigo: el jardín tiene ventilación natural y hace frío. El 31 seguramente cierra pronto por la fiesta de Nochevieja.',tags:['ok:Incluido con Larch'],a:'sky'},
+ {t:'15:45',p:'lea',tr:[['walk',3,'Lime Street']],v:'walk',go:'3 min a pie por Lime Street.',h:'Leadenhall Market',x:'Opcional, cubierto y gratis. A esta hora ya es de noche y está iluminado.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'lea',opt:1},
+ {t:'16:30',p:'lst',tr:[['walk',7]],v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Tren de Greater Anglia directo a Tottenham Hale (unos 15 min; vale la tarjeta contactless). Si no os cuadra, Central line hasta Oxford Circus y Victoria line.'},
+ {t:'20:00',p:'th',tr:[['ga','Tottenham Hale',0,'desde Liverpool St, 15 min']],ln:'central:OXC victoria:TMH',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
 ]},
 {id:'1',d:'2027-01-01',tab:'Vie 1',name:'Viernes 1 · Vuelta a casa',sub:'Es festivo: el transporte va con horario especial',items:[
  {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno: preguntad en el check-in a qué hora abre el del hotel el día 1. Si abre a las 6:00–6:30, desayunad y coged el tren de las 06:33 (llega hacia las 07:08); si no, en el aeropuerto o algo comprado la víspera.',tags:['chk:Comprobar horario festivo','todo:Billete Stansted Express']},
- {t:'6:18',p:'th',v:'walk',h:'Stansted Express',x:'Llega a Stansted a las 06:55. Si vais con tiempo, hay otro a las 05:48.'},
- {t:'6:55',p:'stn',v:'sx',h:'Aeropuerto de Stansted',x:'Solo maleta de cabina: directos al control de seguridad.',tags:['chk:Hora estimada']},
+ {t:'6:18',p:'th',tr:[['walk',4,'a la estación']],v:'walk',h:'Stansted Express',x:'Llega a Stansted a las 06:55. Si vais con tiempo, hay otro a las 05:48.'},
+ {t:'6:55',p:'stn',tr:[['sx','Stansted',0,'unos 37 min']],v:'sx',h:'Aeropuerto de Stansted',x:'Solo maleta de cabina: directos al control de seguridad.',tags:['chk:Hora estimada']},
  {t:'9:05',p:'stn',h:'Vuelo Stansted → Zaragoza',x:'Llegada a las 12:20, hora española.',tags:['ok:Comprado']}
 ]}
 ];
@@ -1061,21 +1111,25 @@ function nowInfo(){
 function todayId(){const n=new Date();const iso=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');const d=DAYS.find(x=>x.d===iso);return d?d.id:null}
 
 /* ---------- Pestañas y rutas ---------- */
+let lastDay=null;
 function tabs(cur){
- const tid=todayId();
- $('#tabs').innerHTML=DAYS.map(d=>`<a href="#dia-${d.id}" class="${d.id===tid?'today':''}" ${cur==='dia-'+d.id?'aria-current="page"':''}>${d.tab}</a>`).join('')+
-  `<a href="#explorar" ${cur==='explorar'?'aria-current="page"':''}>🗺️ Explorar</a><a href="#metro" ${cur==='metro'?'aria-current="page"':''}>🚇 Metro cerca</a><a href="#audioguias" ${cur==='audioguias'?'aria-current="page"':''}>Audioguías</a><a href="#info" ${cur==='info'?'aria-current="page"':''}>Info útil</a>`;
- const c=$('#tabs [aria-current]');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
+ const tid=todayId();const isDay=cur.startsWith('dia-');if(isDay)lastDay=cur.slice(4);
+ $('.tabs').hidden=!isDay;
+ $('#tabs').innerHTML=DAYS.map(d=>`<a href="#dia-${d.id}" class="${d.id===tid?'today':''}" ${cur==='dia-'+d.id?'aria-current="page"':''}>${d.tab}</a>`).join('');
+ const sec=isDay?'agenda':cur==='audioguias'?'sitios':cur;
+ $('#bnav').innerHTML=[['agenda','📅','Agenda'],['explorar','🗺️','Explorar'],['sitios','🎧','Sitios'],['metro','🚇','Metro'],['info','ℹ️','Info']].map(([k,i,t])=>`<a href="#${k==='agenda'?'dia-'+(lastDay||tid||'28'):k}" ${sec===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${t}</a>`).join('');
 }
 function route(){
  let h=location.hash.slice(1);
  if(!h){const t=todayId();h=t?'dia-'+t:'dia-28'}
  tabs(h);
  if(h!=='metro')stopMetro();
- if(h!=='explorar'&&xmap){xmap.remove();xmap=null}
+ if(!(history.state&&history.state.sheet))showSheet(null);
+ if(h!=='explorar'&&h!=='sitios'&&xmap){xmap.remove();xmap=null}
  if(h==='explorar')return renderExplore();
+ if(h==='sitios')return renderSites();
  if(h==='metro')return renderMetro();
- if(h==='audioguias')return renderAudio();
+ if(h==='audioguias')return renderSites();
  if(h==='info')return renderInfo();
  const d=DAYS.find(x=>'dia-'+x.id===h)||DAYS[0];renderDay(d);
 }
@@ -1091,16 +1145,16 @@ function renderDay(d){
  <p id="mapmsg" hidden></p>
  <ol class="tl">${d.items.map((it,i)=>{const key=d.id+'-'+i;const isNext=ni.nx&&ni.nx.it===it;const c=it.v&&LINES[it.v][1]?LINES[it.v][1]:'var(--ink)';const pl=P[it.p];
   return`<li class="it ${it.opt?'opt':''} ${done[key]?'done':''} ${isNext?'next':''}">
-  <div class="t">${it.t}</div>
+  ${it.tr?`<div class="go tr" style="--c:${c}">${trHtml(it.tr)}</div>`:''}<div class="t">${it.t}</div>
   <div class="b">
-   ${it.go?`<div class="go" style="--c:${c}">${it.go}</div>`:''}
-   <div class="hd" style="margin-top:${it.go?'10px':'0'}"><span class="n">${nums[i]}</span><h3>${esc(it.h)}</h3></div>
+   ${!it.tr&&it.go?`<div class="go" style="--c:${c}">${it.go}</div>`:''}
+   <div class="hd" style="margin-top:${it.go&&!it.tr?'10px':'0'}"><span class="n">${nums[i]}</span><h3>${esc(it.h)}</h3></div>
    ${it.x?`<p>${esc(it.x)}</p>`:''}
    ${it.tags?`<div class="tags">${it.tags.map(tagHtml).join('')}</div>`:''}
-   <div class="acts">
-    ${it.a?`<button class="btn au" data-a="${it.a}">▶ Audioguía</button>`:''}
-    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>
-    <button class="btn" data-k="${key}" aria-pressed="${done[key]?'true':'false'}">${done[key]?'Hecho':'Marcar hecho'}</button>
+   <div class="acts one">
+    ${it.a?`<button class="btn au" data-a="${it.a}">▶ Audio</button>`:''}${SITE[it.p]?`<button class="btn" data-xs="${it.p}">ℹ️ Ficha</button>`:''}
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">🧭 Ruta</a>
+    <button class="btn" data-k="${key}" aria-pressed="${done[key]?'true':'false'}">✓ Hecho</button>
    </div>
   </div></li>`}).join('')}</ol>
  ${d.extra?`<div class="note">${d.extra}</div>`:''}`;
@@ -1148,8 +1202,8 @@ function drawMap(d,nums){
  if(map){map.remove();map=null;meLayer=null}
  const fig=$('#fig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="map"></div><div class="mapbtns"><button class="btn sm" id="bday">Ver el día</button><button class="btn sm" id="bme">'+(watchId!==null&&meLL?'Centrar en mí':'Mi ubicación')+'</button></div>';
- map=L.map('map',{zoomSnap:.5,tap:true});
+ fig.innerHTML='<div id="map"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="bday">Ver el día</button><button class="btn sm" id="bme">'+(watchId!==null&&meLL?'Centrar en mí':'Mi ubicación')+'</button></div>';
+ map=L.map('map',{zoomSnap:.5,tap:true});fig._map=map;
  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=false,errs=0,fb=false;const thisMap=map;
  tl.on('tileload',()=>{ok=true});
@@ -1189,7 +1243,7 @@ function renderAudio(){
  <div class="note"><h3>Si no se oye o suena en inglés</h3><ul><li>Subid el volumen y quitad el modo silencio.</li><li>Android: Ajustes › Sistema › Idiomas › Salida de texto a voz, y descargad la voz en español para que funcione sin internet.</li><li>iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España).</li></ul></div></section>`;
 }
 function renderInfo(){
- $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
+ $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><div class="note now2" id="now"></div><p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
  <div class="info">
  <div class="note"><h3>Metro y Stansted Express</h3><ul>
   <li>Tottenham Hale está en la zona 3: se paga como zonas 1–3.</li>
@@ -1219,6 +1273,7 @@ function renderInfo(){
   <li>"Cómo llegar" abre Google Maps con la ruta en transporte público.</li>
   <li>Lo que marcáis como hecho se guarda solo en vuestro móvil.</li></ul></div>
  </div></section>`;
+ tickNow();
 }
 
 /* ---------- Metro cerca (datos en directo de TfL) ---------- */
@@ -1389,8 +1444,8 @@ function drawMetroMap(){
  fig.hidden=false;
  if(!mmap||!document.getElementById('mmap')){
   if(mmap){mmap.remove();mmap=null}
-  fig.innerHTML='<div id="mmap"></div><div class="mapbtns"><button class="btn sm" id="mbnear">Cerca de mí</button><button class="btn sm" id="mbleg">Ver trayecto</button></div>';
-  mmap=L.map('mmap',{zoomSnap:.5,tap:true});
+  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="mbnear">Cerca de mí</button><button class="btn sm" id="mbleg">Ver trayecto</button></div>';
+  mmap=L.map('mmap',{zoomSnap:.5,tap:true});fig._map=mmap;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(mmap);
   ['lines','leg','st','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
   mly.trnM={};
@@ -1494,131 +1549,158 @@ const SITES=[
 {k:'dia',r:3,rz:'Barco pirata genial para la de 8; a la de 12 puede quedarle pequeño.',n:'Parque infantil Diana (Peter Pan)',ll:[51.5067,-0.1883],c:['nin'],f:1,pr:'Gratis',dur:'45 min',hr:'Noviembre a enero: 10:00–15:45 (última entrada 15:30). Solo entran adultos con niños de hasta 12 años.',dd:'?????',i:'Gran barco pirata de madera en Kensington Gardens, inspirado en Peter Pan.',kid:'Al barco pirata. Cerca está la estatua de Peter Pan.',st:[['Queensway','central',7],['Bayswater','district circle',9]],th:'Victoria line hasta Oxford Circus y Central line hasta Queensway: unos 30 min.',a:'dia',url:'https://www.royalparks.org.uk/visit/parks/kensington-gardens/diana-memorial-playground',src:'of'},
 {k:'sh',r:2,rz:'Ya patináis en Winter Wonderland.',n:'Pista de hielo de Somerset House',ll:[51.5110,-0.1172],c:['nin'],pr:'Adulto desde 13 £ · niña (hasta 12) desde 11 £, más 1,50 £ de gestión por entrada',pp:'≈ 13,50 £ por persona',dur:'1 h',hr:'Hasta el 10 ene. 28–30 dic 9:00–22:00 (última sesión); 31 dic hasta las 17:00; 1 ene desde las 12:00.',dd:'111pp',i:'Pista de hielo en el patio de un palacio. Ya patináis en Winter Wonderland: esta es la alternativa.',st:[['Temple','district circle',3],['Covent Garden','piccadilly',8]],th:'Victoria line hasta Green Park, Piccadilly hasta Covent Garden y 8 min a pie: unos 35 min.',url:'https://www.somersethouse.org.uk/skate-times-tickets-faqs',src:'of'},
 {k:'hms',r:2,rz:'Interesante por fuera; dentro, precio sin confirmar y poco para niñas.',c:['imp','nin'],pr:'Por fuera, gratis. Por dentro, de pago (precio sin comprobar)',dur:'Por fuera 15 min · dentro 2 h',hr:'Revisad el horario de Navidad en la web del IWM.',dd:'?????',i:'Barco de guerra de la Segunda Guerra Mundial atracado en el Támesis.',kid:'Sus cañones podían disparar a unos 20 km.',st:[['London Bridge','jubilee northern',7],['Tower Hill','district circle',12]],th:'Victoria line hasta Green Park y Jubilee hasta London Bridge: unos 35 min.',a:'hms',url:'https://www.iwm.org.uk/visits/hms-belfast',src:'rv'},
+{k:'skd',r:3,rz:'Puerto escondido con barcos, gratis y a 5 min de Tower Bridge.',n:'St Katharine Docks',c:['imp'],f:1,pr:'Gratis',dur:'20 min',hr:'Siempre abierto.',dd:'11111',i:'Puerto deportivo escondido con barcos, casas antiguas y adornos de Navidad.',kid:'Buscad el barco más grande y el que tenga el nombre más raro.',st:[['Tower Hill','district circle',8],['Tower Gateway','dlr',7]],th:'Tren a Liverpool Street y Circle line hasta Tower Hill: unos 30 min.',src:'pl'},
 {k:'abb',r:3,rz:'Foto divertida y gratis, aunque hay que desviarse.',c:['imp'],f:1,pr:'Gratis',dur:'20 min',hr:'Siempre. Hay tráfico real.',dd:'11111',i:'El paso de cebra de la portada de los Beatles.',kid:'Foto cruzando en fila, rápido y con cuidado.',st:[["St John's Wood",'jubilee',6]],th:'Victoria line hasta Green Park y Jubilee hasta St John\'s Wood: unos 30 min.',a:'abb',src:'pl'}
 ];
-/* ---------- Explorar: mapa de sitios ---------- */
+/* ---------- Explorar y Sitios: mapa, lista y ficha en primer plano ---------- */
 const HOTEL={k:'hotel',n:'Hotel (Tottenham Hale)',ll:[P.th[0],P.th[1]]};
 SITES.forEach(s=>{if(!s.ll)s.ll=[P[s.k][0],P[s.k][1]];if(!s.n)s.n=P[s.k][2]});
-const XDAYS=[['28','Lun 28'],['29','Mar 29'],['30','Mié 30'],['31','Jue 31'],['1','Vie 1']];
+const SITE=Object.fromEntries(SITES.map(s=>[s.k,s]));
+const XDAYS=[['28','Lun 28'],['29','Mar 29'],['30','Mié 30'],['31','Jue 31']];
 const SRC={of:'Web oficial, comprobado el 7 dic 2026',gu:'Guía (no la web oficial), mirado el 7 dic 2026: confirmadlo',pl:'Del plan del viaje',rv:'Sin comprobar: miradlo antes de ir'};
 let ex=Object.assign({cats:[],free:false,day:'',ord:'r'},ls.get('lon-explora')||{});ex.sel=null;ex.all=false;
-let xmap=null,xly={},xme=null,xwatch=null;
+if(ex.day==='1')ex.day='';
+let xmap=null,xly={},xme=null;
 const norm=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
 function xsave(){ls.set('lon-explora',{cats:ex.cats,free:ex.free,day:ex.day,ord:ex.ord})}
 const stars=n=>`<span class="stars" aria-label="${n} de 5 estrellas">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
 function xdayIdx(){return XDAYS.findIndex(d=>d[0]===ex.day)}
-function xvisible(){const di=xdayIdx();return SITES.filter(s=>(!ex.cats.length||s.c.some(c=>ex.cats.includes(c)))&&(!ex.free||s.f)&&(di<0||s.dd[di]!=='0'))}
+function xvisible(useDay){const di=useDay?xdayIdx():-1;return SITES.filter(s=>(!ex.cats.length||s.c.some(c=>ex.cats.includes(c)))&&(!ex.free||s.f)&&(di<0||s.dd[di]!=='0'))}
 function xdist(s){return meLL?hav(meLL,s.ll):null}
 const km=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
 function xlines(s){const r=[];(s.st||[]).forEach(t=>t[1].split(' ').forEach(l=>{if(l&&TL[l]&&!r.includes(l))r.push(l)}));return r}
+function chipsHtml(withDay){return`<div class="xchips" role="group" aria-label="Filtrar por tipo"><button class="chip" data-xc="" aria-pressed="${!ex.cats.length}">Todo</button>${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}">${v[0]} ${esc(v[1])}</button>`).join('')}</div>
+ <div class="mbar"><button class="chip" id="xfree" aria-pressed="${ex.free}">💷 Solo gratis</button>
+ ${withDay?`<select id="xday" aria-label="Abierto el día"><option value="">📅 Todos</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select>`:''}
+ <select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>★ Interés</option><option value="d" ${ex.ord==='d'?'selected':''}>📍 Cerca</option></select></div>`}
+function bindChips(after){
+ document.querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{const c=b.dataset.xc;if(!c)ex.cats=[];else ex.cats=ex.cats.includes(c)?ex.cats.filter(x=>x!==c):[...ex.cats,c];
+  document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.xc?ex.cats.includes(x.dataset.xc):!ex.cats.length));xsave();after(true)});
+ $('#xfree').onclick=e=>{ex.free=!ex.free;e.currentTarget.setAttribute('aria-pressed',ex.free);xsave();after(true)};
+ const d=$('#xday');if(d)d.onchange=e=>{ex.day=e.target.value;xsave();after(true)};
+ $('#xord').onchange=e=>{ex.ord=e.target.value;xsave();if(ex.ord==='d'&&!meLL)xlocate(false);after(false)};
+}
+/* Lista de sitios: la misma tarjeta en Explorar y en Sitios */
+function xlist(v){
+ const el=$('#xlist');if(!el)return;
+ const near=ex.ord==='d'&&meLL;const d=[...v].sort((a,b)=>near?xdist(a)-xdist(b):(b.r-a.r)||((meLL?xdist(a)-xdist(b):0)));
+ const h=$('#xlh');if(h)h.textContent=v.length+' sitios · '+(near?'los más cercanos primero':'los más interesantes para vosotros primero')+(ex.ord==='d'&&!meLL?' (buscando ubicación…)':'');
+ el.innerHTML=d.map(s=>{const c=CAT[s.c[0]];const m=xdist(s);
+  return`<div class="xrow ${ex.sel===s.k?'on':''}"><button class="xmain" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b>${stars(s.r)}<small>${esc(s.pp||s.pr)} · ${esc(s.dur)}${m!=null?' · a '+km(m):''}</small></span>${xprice(s)}</button>${s.a&&A[s.a]?`<button class="xau" data-a="${s.a}" aria-label="Audioguía de ${esc(s.n)}">▶</button>`:''}</div>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
+}
+function xprice(s){return`<span class="xpr ${s.f?'f':'p'}">${s.f?'Gratis':'£'}</span>`}
 function renderExplore(){
  if(xmap){xmap.remove();xmap=null}
- $('#view').innerHTML=`<section class="sec"><h2>Explorar Londres</h2><p>Sitios de interés en el mapa, con el metro. Tocad uno para ver si es gratis, cuánto cuesta, cuánto tiempo lleva, cómo llegar y su audioguía.</p>
- <div class="xchips" role="group" aria-label="Filtrar por tipo"><button class="chip" data-xc="" aria-pressed="${!ex.cats.length}">Todo</button>${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}">${v[0]} ${esc(v[1])}</button>`).join('')}</div>
- <div class="mbar"><button class="chip" id="xfree" aria-pressed="${ex.free}">💷 Solo gratis</button>
-  <select id="xday" aria-label="Abierto el día"><option value="">Cualquier día</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abierto el ${d[1]}</option>`).join('')}</select>
-  <select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>Más interesantes primero</option><option value="d" ${ex.ord==='d'?'selected':''}>Más cerca primero</option></select></div>
+ $('#view').innerHTML=`<section class="sec"><h2>Explorar Londres</h2>
+ ${chipsHtml(true)}
  <div class="fig xfig" id="xfig"></div>
- <div class="mkey"><span><b class="kd f"></b> Gratis</span><span><b class="kd p">£</b> De pago</span><span><b class="kd h">H</b> Hotel</span><span><span class="me" style="display:inline-block;width:14px;height:14px;vertical-align:middle;border-width:2px"></span> Vosotros</span><span>Líneas: metro de TfL</span></div>
+ <div class="mkey"><span><b class="kd f"></b> Gratis</span><span><b class="kd p">£</b> De pago</span><span><b class="kd h">H</b> Hotel</span><span><span class="me" style="display:inline-block;width:14px;height:14px;vertical-align:middle;border-width:2px"></span> Vosotros</span></div>
  <p id="xmsg" class="small" hidden></p>
- <div id="xcard"></div>
  <h3 class="xlh" id="xlh"></h3><div id="xlist" class="xlist"></div>
- <p class="small" style="margin-top:18px">Precios y horarios: cada ficha dice de dónde salen y cuándo se miraron. Cambian: confirmadlos en la web oficial antes de ir. Datos del metro: Powered by TfL Open Data.</p></section>`;
- document.querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{const c=b.dataset.xc;if(!c)ex.cats=[];else ex.cats=ex.cats.includes(c)?ex.cats.filter(x=>x!==c):[...ex.cats,c];
-  document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.xc?ex.cats.includes(x.dataset.xc):!ex.cats.length));xsave();xrefresh(true)});
- $('#xfree').onclick=e=>{ex.free=!ex.free;e.currentTarget.setAttribute('aria-pressed',ex.free);xsave();xrefresh(true)};
- $('#xday').onchange=e=>{ex.day=e.target.value;xsave();xrefresh(true)};
- $('#xord').onchange=e=>{ex.ord=e.target.value;xsave();if(ex.ord==='d'&&!meLL)xlocate(false);xlist(xvisible())};
- xdrawMap();xrefresh(true);xcard();
+ <p class="small" style="margin-top:18px">Las estrellas son el interés para vuestra familia. Precios y horarios: cada ficha dice de dónde salen y cuándo se miraron; confirmadlos antes de ir. Datos del metro: Powered by TfL Open Data.</p></section>`;
+ bindChips(fit=>xrefresh(fit));
+ xdrawMap();xrefresh(true);
  if(meLL)xdrawMe();
  try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')xlocate(false)}).catch(()=>{})}catch(e){}
+}
+function renderSites(){
+ if(xmap){xmap.remove();xmap=null}
+ const extra=Object.keys(A).filter(k=>!SITES.some(s=>s.a===k));
+ $('#view').innerHTML=`<section class="sec"><h2>Sitios y audioguías</h2><p>Los sitios de interés, con su interés para vosotros, precio y tiempo. Tocad uno para ver su ficha, o ▶ para escuchar su audioguía (en español, con un reto para las niñas al final).</p>
+ ${chipsHtml(false)}
+ <h3 class="xlh" id="xlh"></h3><div id="xlist" class="xlist"></div>
+ ${extra.length?`<h3 class="xlh">Otras audioguías</h3><div class="xlist">${extra.map(k=>`<div class="xrow"><span class="xmain"><span class="xe" style="--xc:#0098d4">🎧</span><span class="xn"><b>${esc(A[k].h)}</b></span></span><button class="xau" data-a="${k}" aria-label="Audioguía">▶</button></div>`).join('')}</div>`:''}
+ <p class="small" style="margin-top:18px">Las audioguías usan la voz en español del móvil: con el selector "Voz" del reproductor podéis elegir otra.</p></section>`;
+ bindChips(()=>xlist(xvisible(false)));
+ xlist(xvisible(false));
 }
 function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
 function xdrawMap(){
  const fig=$('#xfig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="xmap"></div><div class="mapbtns"><button class="btn sm" id="xball">Ver todo</button><button class="btn sm" id="xbme">📍 Mi ubicación</button><button class="btn sm" id="xbhot">🏨 Hotel</button><button class="btn sm" id="xbmet" aria-pressed="false">🚇 Todo el metro</button></div>';
- xmap=L.map('xmap',{zoomSnap:.5,tap:true});
+ fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="xball">Ver todo</button><button class="btn sm" id="xbme">📍 Yo</button><button class="btn sm" id="xbhot">🏨 Hotel</button><button class="btn sm" id="xbmet" aria-pressed="false">🚇 Metro</button></div>';
+ xmap=L.map('xmap',{zoomSnap:.5,tap:true});fig._map=xmap;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
  ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
  xmap.setView([51.508,-0.115],12.5);
  L.marker(HOTEL.ll,{icon:L.divIcon({className:'',html:'<div class="xm h">H</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:900,title:HOTEL.n}).on('click',()=>xselect('hotel')).addTo(xmap);
  $('#xball').onclick=()=>xfit();
  $('#xbme').onclick=()=>xlocate(true);
- $('#xbhot').onclick=()=>xselect('hotel');
+ $('#xbhot').onclick=()=>xmap.setView(HOTEL.ll,15);
  $('#xbmet').onclick=e=>{ex.all=!ex.all;e.currentTarget.setAttribute('aria-pressed',ex.all);xmetro()};
  xmetro();
 }
-function xfit(){const v=xvisible();if(!xmap||!v.length)return;const b=L.latLngBounds(v.filter(s=>s.k!=='wbs').map(s=>s.ll));if(v.length===1)b.extend(v[0].ll);xmap.fitBounds(b,{padding:[30,30],maxZoom:15})}
+function xfit(){const v=xvisible(true);if(!xmap||!v.length)return;const b=L.latLngBounds(v.filter(s=>s.k!=='wbs').map(s=>s.ll));if(v.length===1)b.extend(v[0].ll);xmap.fitBounds(b,{padding:[30,30],maxZoom:15})}
 function xrefresh(fit){
  if(!xmap)return;
  xly.sites.clearLayers();
- const v=xvisible();
+ const v=xvisible(true);
  v.forEach(s=>{const c=CAT[s.c[0]];
   L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="xm ${s.f?'f':'p'} ${ex.sel===s.k?'on':''}" style="--xc:${c[2]}">${c[0]}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:ex.sel===s.k?1000:500,title:s.n,keyboard:true})
    .bindTooltip(esc(s.n)+' '+'★'.repeat(s.r),{direction:'top',offset:[0,-14]}).on('click',()=>xselect(s.k)).addTo(xly.sites)});
  if(fit)xfit();
  xlist(v);
 }
-function xprice(s){return`<span class="xpr ${s.f?'f':'p'}">${s.f?'Gratis':'£ De pago'}</span>`}
-function xlist(v){
- const el=$('#xlist');if(!el)return;
- const near=ex.ord==='d'&&meLL;const d=[...v].sort((a,b)=>near?xdist(a)-xdist(b):(b.r-a.r)||((meLL?xdist(a)-xdist(b):0)));
- $('#xlh').textContent=v.length+' sitios · '+(near?'los más cercanos primero':'los más interesantes para vosotros primero')+(ex.ord==='d'&&!meLL?' (sin ubicación todavía)':'');
- el.innerHTML=d.map(s=>{const c=CAT[s.c[0]];const m=xdist(s);
-  return`<button class="xrow ${ex.sel===s.k?'on':''}" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b>${stars(s.r)}<small>${esc(s.pp||s.pr)} · ${esc(s.dur)}${m!=null?' · a '+km(m):''}</small></span>${xprice(s)}</button>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
-}
 function xdays(s){return`<div class="xdays" aria-label="Qué días abre">${XDAYS.map((d,i)=>{const v=s.dd[i];return`<span class="xd x${v==='1'?'y':v==='0'?'n':v==='p'?'p':'q'}"><b>${d[1]}</b>${v==='1'?'Abierto':v==='0'?'Cerrado':v==='p'?'Especial':'¿?'}</span>`}).join('')}</div>`}
-function xstations(st){return st.map(t=>`<div class="xst"><b>${esc(t[0])}</b>${t[2]?` <span class="small">${t[2]} min a pie</span>`:''}<div class="legs">${t[1].split(' ').filter(Boolean).map(l=>pill(l)).join('')}</div></div>`).join('')}
-function xcard(){
- const el=$('#xcard');if(!el)return;
- if(!ex.sel){el.innerHTML='';return}
- if(ex.sel==='hotel'){
-  el.innerHTML=`<div class="xcard"><div class="xh"><span class="xe big" style="--xc:#17131f">🏨</span><div><h3>${esc(HOTEL.n)}</h3><p class="small">Junto a la estación de Tottenham Hale (zona 3)</p></div><button class="btn sm xx" data-xclose aria-label="Cerrar">✕</button></div>
+function xstations(st){return st.map(t=>`<div class="xst"><b>${esc(t[0])}</b>${t[2]?` <span class="small">🚶 ${t[2]} min</span>`:''}<div class="legs">${t[1].split(' ').filter(Boolean).map(l=>pill(l)).join('')}</div></div>`).join('')}
+/* En la agenda: qué parada lleva a esta ficha */
+function agendaRefs(k){const r=[];DAYS.forEach(d=>d.items.forEach(it=>{if(it.p===k&&!r.some(x=>x.d===d))r.push({d,it})}));return r}
+function siteHtml(k){
+ if(k==='hotel')return`<div class="xh"><span class="xe big" style="--xc:#17131f">🏨</span><div><h3>${esc(HOTEL.n)}</h3><p class="small">Junto a la estación de Tottenham Hale (zona 3)</p></div></div>
   <h4>Cómo se mueve uno desde aquí</h4>
-  <div class="xst"><b>Tottenham Hale</b> <span class="small">4 min a pie</span><div class="legs">${pill('victoria')}</div></div>
+  <div class="xst"><b>Tottenham Hale</b> <span class="small">🚶 4 min</span><div class="legs">${pill('victoria')}</div></div>
   <ul class="xul"><li><b>Victoria line</b> directa al centro: King's Cross en unos 10 min, Oxford Circus en unos 17, Green Park en unos 19 y Victoria en unos 21. Hacia el hotel, trenes dirección <b>Walthamstow Central</b>.</li>
   <li><b>Tren</b> (Greater Anglia) a Liverpool Street en unos 15 min y a Stratford: se paga igual con la tarjeta.</li>
   <li><b>Stansted Express</b> al aeropuerto: el de las 06:18 del 1 ene.</li></ul>
-  <div class="acts"><button class="btn au" data-xlive="hotel">🚆 Trenes en directo</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">Cómo volver</a></div></div>`;
-  return;
- }
- const s=SITES.find(x=>x.k===ex.sel);if(!s){el.innerHTML='';return}
- const m=xdist(s);
- el.innerHTML=`<div class="xcard"><div class="xh"><span class="xe big" style="--xc:${CAT[s.c[0]][2]}">${CAT[s.c[0]][0]}</span><div><h3>${esc(s.n)}</h3><div class="xcats">${s.c.map(c=>`<span class="tag" style="color:${CAT[c][2]}">${CAT[c][0]} ${esc(CAT[c][1])}</span>`).join('')}</div></div><button class="btn sm xx" data-xclose aria-label="Cerrar">✕</button></div>
+  <div class="acts"><button class="btn au" data-xlive="hotel">🚆 Trenes en directo</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">🧭 Cómo volver</a></div>`;
+ const s=SITE[k];if(!s)return'';
+ const m=xdist(s);const refs=agendaRefs(k);
+ return`<div class="xh"><span class="xe big" style="--xc:${CAT[s.c[0]][2]}">${CAT[s.c[0]][0]}</span><div><h3>${esc(s.n)}</h3><div class="xcats">${s.c.map(c=>`<span class="tag" style="color:${CAT[c][2]}">${CAT[c][0]} ${esc(CAT[c][1])}</span>`).join('')}</div></div></div>
  <p class="xrate">${stars(s.r)} <span>${esc(s.rz)}</span></p>
- <div class="xprice ${s.f?'f':'p'}"><b>${s.f?'Gratis':'De pago'}</b><span>${esc(s.pr)}</span>${s.pp?`<small>${esc(s.pp)}</small>`:''}</div>
- <dl class="xfacts"><dt>⏱️ Visita</dt><dd>${esc(s.dur)}</dd><dt>🕒 Horario</dt><dd>${esc(s.hr)}</dd>${m!=null?`<dt>📍 Distancia</dt><dd>A ${km(m)} de vosotros</dd>`:''}</dl>
+ ${s.a&&A[s.a]?`<button class="btn au wide" data-a="${s.a}">▶ Escuchar la audioguía</button>`:''}
+ <div class="xprice ${s.f?'f':'p'}"><b>${s.f?'Gratis':'De pago'}</b>${s.pr!=='Gratis'?`<span>${esc(s.pr)}</span>`:''}${s.pp?`<small>${esc(s.pp)}</small>`:''}</div>
+ <dl class="xfacts"><dt>⏱️ Visita</dt><dd>${esc(s.dur)}</dd><dt>🕒 Horario</dt><dd>${esc(s.hr)}</dd>${m!=null?`<dt>📍 Distancia</dt><dd>A ${km(m)} de vosotros</dd>`:''}${refs.length?`<dt>📅 En el plan</dt><dd>${refs.map(r=>`<a href="#dia-${r.d.id}" data-goday>${esc(r.d.tab)}, ${r.it.t}</a>`).join(' · ')}</dd>`:''}</dl>
  ${xdays(s)}
  <p>${esc(s.i)}</p>${s.kid?`<p class="xkid">👧 ${esc(s.kid)}</p>`:''}${s.nut?`<p class="xnut">⚠️ ${esc(s.nut)}</p>`:''}
  <h4>Metro para llegar</h4>${xstations(s.st)}
  <div class="go" style="--c:#0098d4"><b>Desde el hotel:</b> ${esc(s.th)}</div>
- <div class="acts">${s.a&&A[s.a]?`<button class="btn au" data-a="${s.a}">▶ Audioguía</button>`:''}<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">🚆 Trenes en directo</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Web</a>`:''}</div>
- <p class="small xsrc">${esc(SRC[s.src])}.</p></div>`;
+ <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">🧭 Cómo llegar</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">🚆 Trenes en directo</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">🌐 Web</a>`:''}</div>
+ <p class="small xsrc">${esc(SRC[s.src])}.</p>`;
 }
+/* Ficha en primer plano. Se abre encima de lo que estabais viendo y "Volver" (o el botón atrás del móvil) os deja donde estabais */
+function showSheet(k){
+ const sh=$('#sheet');if(!k){if(!sh.hidden){sh.hidden=true;document.body.classList.remove('lock')}return}
+ const t=k==='hotel'?HOTEL.n:SITE[k]&&SITE[k].n;if(!t)return;
+ $('#shtitle').textContent=t;$('#shbody').innerHTML=siteHtml(k);sh.hidden=false;$('#shbody').scrollTop=0;document.body.classList.add('lock');
+}
+function openSite(k){if(!(k==='hotel'||SITE[k]))return;history.pushState(Object.assign({},history.state,{sheet:k}),'');showSheet(k)}
+function closeSheet(){if(history.state&&history.state.sheet)history.back();else showSheet(null)}
 function xselect(k){
- ex.sel=k;xcard();xrefresh(false);xmetro();
- const s=k==='hotel'?HOTEL:SITES.find(x=>x.k===k);
- if(s&&xmap)xmap.setView(s.ll,Math.max(xmap.getZoom(),k==='wbs'?11:14.5));
- const c=$('#xcard');if(c&&c.firstElementChild)setTimeout(()=>{const r=$('#xfig').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*.5)c.scrollIntoView({behavior:'smooth',block:'start'})},50);
+ if(xmap&&k!=='hotel'){ex.sel=k;xrefresh(false);xmetro()}
+ openSite(k);
 }
+/* Mapas a pantalla completa */
+function setFull(fig,on){if(!fig)return;fig.classList.toggle('full',on);document.body.classList.toggle('lockf',on);const b=fig.querySelector('[data-full]');if(b){b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa')}setTimeout(()=>{if(fig._map)fig._map.invalidateSize()},60)}
+function toggleFull(fig){if(!fig)return;if(fig.classList.contains('full')){if(history.state&&history.state.full)history.back();else setFull(fig,false)}else{history.pushState(Object.assign({},history.state,{full:1}),'');setFull(fig,true)}}
+function applyState(st){st=st||{};showSheet(st.sheet||null);const f=document.querySelector('.fig.full');if(f&&!st.full)setFull(f,false)}
+window.addEventListener('popstate',e=>applyState(e.state));
 /* Líneas de metro: las del sitio elegido y la Victoria line (hotel); con "Todo el metro", todas las de TfL */
 const ALLX=['victoria','central','northern','piccadilly','jubilee','district','circle','bakerloo','metropolitan','hammersmith-city','waterloo-city','elizabeth','dlr'];
 async function xmetro(){
  if(!xmap)return;
- const s=ex.sel&&ex.sel!=='hotel'?SITES.find(x=>x.k===ex.sel):null;
+ const s=ex.sel?SITE[ex.sel]:null;
  const want=ex.all?ALLX:['victoria',...(s?xlines(s):[])].filter((l,i,a)=>a.indexOf(l)===i);
  const draw=()=>{if(!xmap)return;xly.lines.clearLayers();xly.st.clearLayers();
   const hi=s?xlines(s):[];const names=s?s.st.map(t=>norm(t[0])):[norm('Tottenham Hale')];const done={};
   want.forEach(l=>{const sq=mx.seq[l];if(!sq||!sq.ls)return;const strong=!s||hi.includes(l)||(!ex.all&&l==='victoria');
    sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:strong?5:3,opacity:strong?.85:.4,interactive:false}).addTo(xly.lines));
-   Object.values(sq.st).forEach(c=>{const n=norm(c[2]);const key=n;if(done[key])return;const on=names.includes(n);if(!on&&!ex.all&&!hi.includes(l)&&l!=='victoria')return;done[key]=1;
+   Object.values(sq.st).forEach(c=>{const n=norm(c[2]);if(done[n])return;const on=names.includes(n);if(!on&&!ex.all&&!hi.includes(l)&&l!=='victoria')return;done[n]=1;
     L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).addTo(xly.st)})});
  };
  draw();
  let fail=0;
  for(const l of want){if(!mx.seq[l]){const r=await loadSeq(l);if(!r)fail++;else draw()}}
- if(fail)xmsg('No se han podido cargar algunas líneas de metro (hace falta conexión).');else xmsg('');
+ xmsg(fail?'No se han podido cargar algunas líneas de metro (hace falta conexión).':'');
 }
 function xdrawMe(){
  if(!xmap||!meLL)return;
@@ -1628,16 +1710,25 @@ function xdrawMe(){
 function xlocate(center){
  if(!navigator.geolocation){xmsg('Este navegador no puede dar vuestra ubicación.');return}
  const b=$('#xbme');if(b&&!meLL)b.textContent='Buscando…';
- navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#xbme');if(b)b.textContent='📍 Centrar en mí';xmsg('');xdrawMe();xlist(xvisible());xcard();if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
-  e=>{const b=$('#xbme');if(b)b.textContent='📍 Mi ubicación';xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
+ navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#xbme');if(b)b.textContent='📍 Yo';xmsg('');xdrawMe();xlist(xvisible(!!xmap));if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
+  e=>{const b=$('#xbme');if(b)b.textContent='📍 Yo';xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
   {enableHighAccuracy:true,maximumAge:20000,timeout:20000});
 }
 document.addEventListener('click',e=>{
- const r=e.target.closest('[data-xs]');if(r){xselect(r.dataset.xs);return}
- if(e.target.closest('[data-xclose]')){ex.sel=null;xcard();xrefresh(false);xmetro();return}
- const lv=e.target.closest('[data-xlive]');if(lv){const k=lv.dataset.xlive;const s=k==='hotel'?HOTEL:SITES.find(x=>x.k===k);if(!s)return;
-  mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a '+s.n;mx.stations=[];mx.goto=1;location.hash='#metro'}
+ const r=e.target.closest('[data-xs]');if(r){e.preventDefault();xselect(r.dataset.xs);return}
+ if(e.target.closest('#shback')){closeSheet();return}
+ const fb=e.target.closest('[data-full]');if(fb){toggleFull(fb.closest('.fig'));return}
+ const gd=e.target.closest('[data-goday]');if(gd){e.preventDefault();history.replaceState(null,'',gd.getAttribute('href'));showSheet(null);route();scrollTo(0,0);return}
+ const lv=e.target.closest('[data-xlive]');if(lv){const k=lv.dataset.xlive;const s=k==='hotel'?HOTEL:SITE[k];if(!s)return;
+  mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a '+s.n;mx.stations=[];mx.goto=1;history.replaceState(null,'','#metro');showSheet(null);route();scrollTo(0,0)}
 });
+/* Transporte de la agenda en una o dos líneas: [línea, hasta, paradas, nota] · ['walk', min, calle] · ['note', texto] */
+const TRL={sx:['Stansted Express','#5c6670'],ga:['Tren','#d70428']};
+function trHtml(tr){return`<div class="trn2">${tr.map(s=>{
+ if(s[0]==='walk')return`<span class="tw">🚶 <b>${s[1]} min</b>${s[2]?` <small>${esc(s[2])}</small>`:''}</span>`;
+ if(s[0]==='note')return`<span class="tn">${esc(s[1])}</span>`;
+ const c=TRL[s[0]];const p=c?`<span class="lp" style="--lc:${c[1]}">${c[0]}</span>`:pill(s[0]);
+ return`<span class="tl">${p} <b>${esc(s[1])}</b>${s[2]?` <small>${s[2]} parada${s[2]>1?'s':''}</small>`:''}${s[3]?` <small>${esc(s[3])}</small>`:''}</span>`}).join('<span class="sep" aria-hidden="true">›</span>')}</div>`}
 
 /* ---------- Lectura en voz alta ---------- */
 const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
@@ -1698,10 +1789,10 @@ $('#pslow').onclick=e=>{slow=!slow;e.target.setAttribute('aria-pressed',slow);e.
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-a]');if(a){play(a.dataset.a);return}
- const k=e.target.closest('[data-k]');if(k){const id=k.dataset.k;done[id]=!done[id];if(!done[id])delete done[id];ls.set('lon-done',done);const li=k.closest('.it');li.classList.toggle('done',!!done[id]);k.setAttribute('aria-pressed',done[id]?'true':'false');k.textContent=done[id]?'Hecho':'Marcar hecho'}
+ const k=e.target.closest('[data-k]');if(k){const id=k.dataset.k;done[id]=!done[id];if(!done[id])delete done[id];ls.set('lon-done',done);const li=k.closest('.it');li.classList.toggle('done',!!done[id]);k.setAttribute('aria-pressed',done[id]?'true':'false');k.title=done[id]?'Hecho':'Marcar como hecho'}
 });
 
-function tickNow(){const n=nowInfo();$('#now').innerHTML=`<b>${esc(n.title)}</b><span>${esc(n.txt)}</span>`}
+function tickNow(){const el=$('#now');if(!el)return;const n=nowInfo();el.innerHTML=`<b>${esc(n.title)}</b><span>${esc(n.txt)}</span><small>28 de diciembre – 1 de enero · base en Tottenham Hale</small>`}
 tickNow();setInterval(tickNow,60000);
 window.addEventListener('hashchange',route);
 route();
