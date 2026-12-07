@@ -924,6 +924,14 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .xau{flex-basis:46px}
 .xpr{font-size:11px;padding:1px 6px}
 .xlist{gap:6px}
+.xbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.ib{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--mut);font:700 10.5px/1.1 "Hanken Grotesk",sans-serif;cursor:pointer;min-height:44px}
+.ib span{font-size:17px;line-height:1.1}
+.ib[aria-pressed=true]{background:var(--xc);border-color:var(--xc);color:#fff}
+.xsel{display:flex;align-items:center;gap:6px;margin-top:8px}
+.xsel b{flex:1;font-size:13px;color:var(--mut);white-space:nowrap}
+.xsel select{font:inherit;font-size:13px;min-height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 4px;max-width:42%}
+#xlist{margin-top:10px}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1580,13 +1588,12 @@ function xvisible(useDay){const di=useDay?xdayIdx():-1;return SITES.filter(s=>(!
 function xdist(s){return meLL?hav(meLL,s.ll):null}
 const km=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
 function xlines(s){const r=[];(s.st||[]).forEach(t=>t[1].split(' ').forEach(l=>{if(l&&TL[l]&&!r.includes(l))r.push(l)}));return r}
-function chipsHtml(withDay){return`<div class="xchips" role="group" aria-label="Filtrar por tipo"><button class="chip" data-xc="" aria-pressed="${!ex.cats.length}">Todo</button>${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}">${v[0]} ${esc(v[1])}</button>`).join('')}</div>
- <div class="mbar"><button class="chip" id="xfree" aria-pressed="${ex.free}">💷 Solo gratis</button>
- ${withDay?`<select id="xday" aria-label="Abierto el día"><option value="">📅 Todos</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select>`:''}
- <select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>★ Interés</option><option value="d" ${ex.ord==='d'?'selected':''}>📍 Cerca</option></select></div>`}
+const CSHORT={imp:'Top',mus:'Museos',mer:'Mercados',luz:'Luces',hp:'Potter',nin:'Niñas'};
+function chipsHtml(withDay){return`<div class="xbar" role="group" aria-label="Filtrar">${Object.entries(CAT).map(([k,v])=>`<button class="ib" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}" title="${esc(v[1])}"><span>${v[0]}</span>${CSHORT[k]}</button>`).join('')}<button class="ib" id="xfree" aria-pressed="${ex.free}" style="--xc:#0b7a3b" title="Solo gratis"><span>💷</span>Gratis</button></div>
+ <div class="xsel"><b id="xlh"></b>${withDay?`<select id="xday" aria-label="Abierto el día"><option value="">Todos los días</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select>`:''}<select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>★ Interés</option><option value="d" ${ex.ord==='d'?'selected':''}>📍 Cerca</option></select></div>`}
 function bindChips(after){
  document.querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{const c=b.dataset.xc;if(!c)ex.cats=[];else ex.cats=ex.cats.includes(c)?ex.cats.filter(x=>x!==c):[...ex.cats,c];
-  document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.xc?ex.cats.includes(x.dataset.xc):!ex.cats.length));xsave();after(true)});
+  document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',ex.cats.includes(x.dataset.xc)));xsave();after(true)});
  $('#xfree').onclick=e=>{ex.free=!ex.free;e.currentTarget.setAttribute('aria-pressed',ex.free);xsave();after(true)};
  const d=$('#xday');if(d)d.onchange=e=>{ex.day=e.target.value;xsave();after(true)};
  $('#xord').onchange=e=>{ex.ord=e.target.value;xsave();if(ex.ord==='d'&&!meLL)xlocate(false);after(false)};
@@ -1595,7 +1602,7 @@ function bindChips(after){
 function xlist(v){
  const el=$('#xlist');if(!el)return;
  const near=ex.ord==='d'&&meLL;const d=[...v].sort((a,b)=>near?xdist(a)-xdist(b):(b.r-a.r)||((meLL?xdist(a)-xdist(b):0)));
- const h=$('#xlh');if(h)h.textContent=v.length+' sitios · '+(near?'por cercanía':'por interés')+(ex.ord==='d'&&!meLL?' (buscando ubicación…)':'');
+ const h=$('#xlh');if(h)h.textContent=v.length+' sitios'+(ex.ord==='d'&&!meLL?' · buscando…':'');
  el.innerHTML=d.map(s=>{const c=CAT[s.c[0]];const m=xdist(s);
   return`<div class="xrow ${ex.sel===s.k?'on':''}"><button class="xmain" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b><small>${stars(s.r)} ${esc(s.dur.split(/[ (]·|\(| ·/)[0].trim())}${m!=null?' · '+km(m):''}</small></span>${xprice(s)}</button>${s.a&&A[s.a]?`<button class="xau" data-a="${s.a}" aria-label="Audioguía de ${esc(s.n)}">▶</button>`:''}</div>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
 }
@@ -1607,7 +1614,7 @@ function renderExplore(){
  <div class="fig xfig" id="xfig"></div>
  <div class="mkey"><span><b class="kd f"></b> Gratis</span><span><b class="kd p">£</b> De pago</span><span><b class="kd h">H</b> Hotel</span><span><span class="me" style="display:inline-block;width:14px;height:14px;vertical-align:middle;border-width:2px"></span> Vosotros</span></div>
  <p id="xmsg" class="small" hidden></p>
- <h3 class="xlh" id="xlh"></h3><div id="xlist" class="xlist"></div>
+ <div id="xlist" class="xlist"></div>
  <p class="small" style="margin-top:18px">Las estrellas son el interés para vuestra familia. Precios y horarios: cada ficha dice de dónde salen y cuándo se miraron; confirmadlos antes de ir. Datos del metro: Powered by TfL Open Data.</p></section>`;
  bindChips(fit=>xrefresh(fit));
  xdrawMap();xrefresh(true);
@@ -1619,7 +1626,7 @@ function renderSites(){
  const extra=Object.keys(A).filter(k=>!SITES.some(s=>s.a===k));
  $('#view').innerHTML=`<section class="sec"><h2>Sitios y audioguías</h2><p class="lead">Tocad un sitio para ver su ficha, o ▶ para oír su audioguía.</p>
  ${chipsHtml(false)}
- <h3 class="xlh" id="xlh"></h3><div id="xlist" class="xlist"></div>
+ <div id="xlist" class="xlist"></div>
  ${extra.length?`<h3 class="xlh">Otras audioguías</h3><div class="xlist">${extra.map(k=>`<div class="xrow"><span class="xmain"><span class="xe" style="--xc:#0098d4">🎧</span><span class="xn"><b>${esc(A[k].h)}</b></span></span><button class="xau" data-a="${k}" aria-label="Audioguía">▶</button></div>`).join('')}</div>`:''}
  <p class="small" style="margin-top:18px">Las audioguías usan la voz en español del móvil: con el selector "Voz" del reproductor podéis elegir otra.</p></section>`;
  bindChips(()=>xlist(xvisible(false)));
