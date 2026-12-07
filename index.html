@@ -913,6 +913,17 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .xchips .chip,.mbar .chip{min-height:36px;padding:4px 10px;font-size:13.5px}
 .sec .mbar{flex-wrap:nowrap;gap:6px;margin-top:8px}
 .sec .mbar select{min-height:36px;font-size:14px;padding:4px 6px;flex:1 1 0;min-width:0}
+.sec>p.lead{font-size:14px;margin-top:4px}
+.xlh{font-size:14px;margin-top:16px}
+.sec h2{font-size:24px}
+.xmain{min-height:50px;padding:7px 10px;gap:8px}
+.xn b{font-size:15px;line-height:1.2}
+.xn small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xn small .stars{font-size:12px;letter-spacing:0}
+.xe{width:30px;height:30px;font-size:15px}
+.xau{flex-basis:46px}
+.xpr{font-size:11px;padding:1px 6px}
+.xlist{gap:6px}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1584,9 +1595,9 @@ function bindChips(after){
 function xlist(v){
  const el=$('#xlist');if(!el)return;
  const near=ex.ord==='d'&&meLL;const d=[...v].sort((a,b)=>near?xdist(a)-xdist(b):(b.r-a.r)||((meLL?xdist(a)-xdist(b):0)));
- const h=$('#xlh');if(h)h.textContent=v.length+' sitios · '+(near?'los más cercanos primero':'los más interesantes para vosotros primero')+(ex.ord==='d'&&!meLL?' (buscando ubicación…)':'');
+ const h=$('#xlh');if(h)h.textContent=v.length+' sitios · '+(near?'por cercanía':'por interés')+(ex.ord==='d'&&!meLL?' (buscando ubicación…)':'');
  el.innerHTML=d.map(s=>{const c=CAT[s.c[0]];const m=xdist(s);
-  return`<div class="xrow ${ex.sel===s.k?'on':''}"><button class="xmain" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b>${stars(s.r)}<small>${esc(s.pp||s.pr)} · ${esc(s.dur)}${m!=null?' · a '+km(m):''}</small></span>${xprice(s)}</button>${s.a&&A[s.a]?`<button class="xau" data-a="${s.a}" aria-label="Audioguía de ${esc(s.n)}">▶</button>`:''}</div>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
+  return`<div class="xrow ${ex.sel===s.k?'on':''}"><button class="xmain" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b><small>${stars(s.r)} ${esc(s.dur.split(/[ (]·|\(| ·/)[0].trim())}${m!=null?' · '+km(m):''}</small></span>${xprice(s)}</button>${s.a&&A[s.a]?`<button class="xau" data-a="${s.a}" aria-label="Audioguía de ${esc(s.n)}">▶</button>`:''}</div>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
 }
 function xprice(s){return`<span class="xpr ${s.f?'f':'p'}">${s.f?'Gratis':'£'}</span>`}
 function renderExplore(){
@@ -1606,7 +1617,7 @@ function renderExplore(){
 function renderSites(){
  if(xmap){xmap.remove();xmap=null}
  const extra=Object.keys(A).filter(k=>!SITES.some(s=>s.a===k));
- $('#view').innerHTML=`<section class="sec"><h2>Sitios y audioguías</h2><p>Los sitios de interés, con su interés para vosotros, precio y tiempo. Tocad uno para ver su ficha, o ▶ para escuchar su audioguía (en español, con un reto para las niñas al final).</p>
+ $('#view').innerHTML=`<section class="sec"><h2>Sitios y audioguías</h2><p class="lead">Tocad un sitio para ver su ficha, o ▶ para oír su audioguía.</p>
  ${chipsHtml(false)}
  <h3 class="xlh" id="xlh"></h3><div id="xlist" class="xlist"></div>
  ${extra.length?`<h3 class="xlh">Otras audioguías</h3><div class="xlist">${extra.map(k=>`<div class="xrow"><span class="xmain"><span class="xe" style="--xc:#0098d4">🎧</span><span class="xn"><b>${esc(A[k].h)}</b></span></span><button class="xau" data-a="${k}" aria-label="Audioguía">▶</button></div>`).join('')}</div>`:''}
