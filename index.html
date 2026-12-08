@@ -992,6 +992,10 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .rb b{display:block;font-size:14px;line-height:1.3}.rb small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
 .rs{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1.5px solid}
 .rs.ok{color:#0b7a3b;border-color:#0b7a3b}.rs.todo{color:#b3261e;border-color:#b3261e}.rs.chk{color:#9a5b00;border-color:#9a5b00}.rs.opt{color:var(--mut);border-color:var(--line)}
+.mcb{position:absolute;top:58px;right:10px;z-index:1000;font-size:13px;padding:3px 9px;min-height:32px}
+.fig.full .mcb{top:calc(58px + env(safe-area-inset-top,0px))}
+body.mc1 .gtiles{filter:grayscale(.35) saturate(.9) opacity(.9)}
+body.mc2 .gtiles{filter:none}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1570,7 +1574,7 @@ function drawMetroMap(){
  fig.hidden=false;const k=$('#mkey');if(k)k.hidden=false;
  if(!mmap||!document.getElementById('mmap')){
   if(mmap){mmap.remove();mmap=null}
-  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="mbme">📍 Yo</button><button class="btn sm" id="mbnear">🎯 Zona</button><button class="btn sm" id="mbleg">🚇 Trayecto</button><button class="btn sm" id="mblin" aria-expanded="false">🎨 Líneas<span id="mlinn"></span></button></div><div class="xfp" id="mlp" hidden></div>';
+  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button>'+mcBtn()+'<div class="mapbtns"><button class="btn sm" id="mbme">📍 Yo</button><button class="btn sm" id="mbnear">🎯 Zona</button><button class="btn sm" id="mbleg">🚇 Trayecto</button><button class="btn sm" id="mblin" aria-expanded="false">🎨 Líneas<span id="mlinn"></span></button></div><div class="xfp" id="mlp" hidden></div>';
   mmap=L.map('mmap',{zoomSnap:.5,tap:true});fig._map=mmap;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(mmap);
   ['lines','st','leg','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
@@ -1782,7 +1786,7 @@ function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
 function xdrawMap(){
  const fig=$('#xfig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">⚙️ Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">🔭 Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">📍</button><button class="btn sm" id="xbhot" title="Hotel">🏨</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">🚇</button></div><div class="xfp" id="xfp" hidden></div>';
+ fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button>'+mcBtn()+'<div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">⚙️ Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">🔭 Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">📍</button><button class="btn sm" id="xbhot" title="Hotel">🏨</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">🚇</button></div><div class="xfp" id="xfp" hidden></div>';
  xmap=L.map('xmap',{zoomSnap:.5,tap:true});fig._map=xmap;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
  ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
@@ -1911,6 +1915,13 @@ function trHtml(tr){return`<div class="trn2">${tr.map(s=>{
  if(s[0]==='note')return`<span class="tn">${esc(s[1])}</span>`;
  const c=TRL[s[0]];const p=c?`<span class="lp" style="--lc:${c[1]}">${c[0]}</span>`:pill(s[0]);
  return`<span class="tl">${p} <b>${esc(s[1])}</b>${s[2]?` <small>${s[2]} parada${s[2]>1?'s':''}</small>`:''}${s[3]?` <small>${esc(s[3])}</small>`:''}</span>`}).join('<span class="sep" aria-hidden="true">›</span>')}</div>`}
+/* Color del mapa de fondo: gris, suave o en color (se guarda en el móvil) */
+const MCN=['Gris','Suave','Color'];
+function mcGet(){const v=ls.get('lon-mapcol');return v===0||v===1||v===2?v:1}
+function mcApply(){const v=mcGet();document.body.classList.remove('mc0','mc1','mc2');document.body.classList.add('mc'+v);document.querySelectorAll('[data-mapcol]').forEach(b=>{b.innerHTML='◐ '+MCN[v];b.setAttribute('aria-label','Color del mapa: '+MCN[v]+'. Pulsad para cambiar')})}
+function mcBtn(){const v=mcGet();return`<button class="btn sm mcb" data-mapcol aria-label="Color del mapa: ${MCN[v]}. Pulsad para cambiar">◐ ${MCN[v]}</button>`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-mapcol]'))return;ls.set('lon-mapcol',(mcGet()+1)%3);mcApply()});
+mcApply();
 
 /* ---------- Reservas (Info útil): fecha, hora, qué es y estado. Sin datos personales ni números de reserva ---------- */
 const RES=[
