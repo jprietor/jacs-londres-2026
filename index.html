@@ -1292,7 +1292,7 @@ function renderDay(d){
    ${it.tags?`<div class="tags">${it.tags.map(tagHtml).join('')}</div>`:''}
    <div class="acts one">
     ${it.a?`<button class="btn au" data-a="${it.a}">${ic('head')}Audio</button>`:''}${SITE[it.p]?`<button class="btn" data-xs="${it.p}">${ic('info')}Info</button>`:''}
-    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Cómo llegar</a>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a>
     <button class="btn" data-k="${key}" aria-pressed="${done[key]?'true':'false'}">${ic('check')}Hecho</button>
    </div>
   </div></li>`}).join('')}</ol>
@@ -1341,7 +1341,7 @@ function drawMap(d,nums){
  if(map){map.remove();map=null;meLayer=null}
  const fig=$('#fig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="map"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button></div><div class="mapbtns"><button class="btn sm" id="bday">'+ic('all')+'Ver el día</button><button class="btn sm" id="bme">'+ic('loc')+'Yo</button></div>';
+ fig.innerHTML='<div id="map"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button></div><div class="mapbtns"><button class="btn sm" id="bday">'+ic('all')+'Día</button><button class="btn sm" id="bme">'+ic('loc')+'Yo</button></div>';
  map=L.map('map',{zoomSnap:.5,tap:true});fig._map=map;
  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=false,errs=0,fb=false;const thisMap=map;
@@ -1556,7 +1556,7 @@ function loadNet(){
   netIndex();NET.ok=ALLX.every(l=>mx.seq[l]);NET.p=null;return NET.ok})();
 }
 function netStations(){if(!Object.keys(NET.idx).length)netIndex();return Object.values(NET.idx).sort((a,b)=>a.n.localeCompare(b.n,'es'))}
-function gmLink(ll,cls){return`<a class="btn sm ${cls||''}" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">${ic('nav')}Cómo llegar</a>`}
+function gmLink(ll,cls){return`<a class="btn sm ${cls||''}" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">${ic('nav')}Ruta</a>`}
 function stPopup(s,where){return`<div class="stpop"><b>${esc(s.n)}</b><div class="legs">${s.lines.map(l=>pill(l)).join('')}</div><div class="stbtn"><button class="btn sm au" data-stgo="${esc(s.k)}">${ic('train')}Trenes</button>${gmLink(s.ll)}</div></div>`}
 /* Dibuja la red: líneas (las de hi resaltadas) y todas las estaciones, que se pueden pulsar */
 function drawNet(m,lyL,lyS,hi,mark,vis){
@@ -1587,7 +1587,7 @@ function renderMetro(){
  const LG=legs();
  $('#view').innerHTML=`<section class="sec"><h2>Metro cerca</h2><p class="lead">Trenes en directo en las estaciones cercanas.</p>
  <div class="mstep"><div class="mlab1 mrow">1 · ¿Dónde estáis?<label class="mrad">Radio <select id="mrad" aria-label="Radio de búsqueda">${RADS.map(r=>`<option value="${r}" ${r===mrad()?'selected':''}>${kmTxt(r)}</option>`).join('')}</select></label></div>
-  <div class="mbar"><button class="btn au" id="mgps">${ic('loc')}Cerca de mí</button>
+  <div class="mbar"><button class="btn au" id="mgps">${ic('loc')}Yo</button>
   <select id="mplace" aria-label="O buscar junto a un sitio o una estación">${placeOpts()}</select></div></div>
  <div class="mstep"><div class="mlab1">2 · Trayecto de la agenda <small>(opcional)</small></div>
   <select id="mlegsel" aria-label="Trayecto de la agenda"><option value="">Ninguno</option>${DAYS.filter(d=>LG.some(x=>x.d===d)).map(d=>`<optgroup label="${esc(d.tab)}">${LG.filter(x=>x.d===d).map(x=>`<option value="${esc(x.id)}" ${mx.leg&&mx.leg.id===x.id?'selected':''}>${esc(x.it.t+' · '+x.it.h)}</option>`).join('')}</optgroup>`).join('')}</select>
@@ -1919,7 +1919,7 @@ function siteHtml(k){
   <ul class="xul"><li><b>Victoria line</b> directa al centro: King's Cross en unos 10 min, Oxford Circus en unos 17, Green Park en unos 19 y Victoria en unos 21. Hacia el hotel, trenes dirección <b>Walthamstow Central</b>.</li>
   <li><b>Tren</b> (Greater Anglia) a Liverpool Street en unos 15 min y a Stratford: se paga igual con la tarjeta.</li>
   <li><b>Stansted Express</b> al aeropuerto: el de las 06:18 del 1 ene.</li></ul>
-  <div class="acts"><button class="btn au" data-xlive="hotel">${ic('train')}Trenes</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Cómo llegar</a></div>`;
+  <div class="acts"><button class="btn au" data-xlive="hotel">${ic('train')}Trenes</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a></div>`;
  const s=SITE[k];if(!s)return'';
  const m=xdist(s);const refs=agendaRefs(k);
  return`<div class="xh"><span class="xe big" style="--xc:${CAT[s.c[0]][2]}">${CAT[s.c[0]][0]}</span><div><h3>${esc(s.n)}</h3><div class="xcats">${s.c.map(c=>`<span class="tag" style="color:${CAT[c][2]}">${CAT[c][0]} ${esc(CAT[c][1])}</span>`).join('')}</div></div></div>
@@ -1931,7 +1931,7 @@ function siteHtml(k){
  <p>${esc(s.i)}</p>${s.kid?`<p class="xkid">${ic('kid','sm')}${esc(s.kid)}</p>`:''}${s.nut?`<p class="xnut">${ic('alert','sm')}${esc(s.nut)}</p>`:''}
  <h4>Metro para llegar</h4>${xstations(s.st)}
  <div class="go" style="--c:#0098d4"><b>Desde el hotel:</b> ${esc(s.th)}</div>
- <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Cómo llegar</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">${ic('train')}Trenes</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${ic('web')}Web</a>`:''}</div>
+ <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">${ic('train')}Trenes</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${ic('web')}Web</a>`:''}</div>
  <p class="small xsrc">${esc(SRC[s.src])}.</p>`;
 }
 /* Ficha en primer plano. Se abre encima de lo que estabais viendo y "Volver" (o el botón atrás del móvil) os deja donde estabais */
