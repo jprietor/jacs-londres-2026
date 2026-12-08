@@ -984,6 +984,14 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .mstep #mlegs .trn2{margin:0}
 .trn2.one{font-size:13px;letter-spacing:-.1px}.trn2.one .lp{font-size:11px;padding:1px 5px}.trn2.one .sep{margin:0 3px}
 .trn2.one .tl{white-space:nowrap}
+.note.res h3 small{font-weight:400;font-size:12.5px;color:var(--mut);margin-left:6px}
+.rday{font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:10px 0 2px}
+.rrow{display:grid;grid-template-columns:3.1em minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
+.rday+.rrow{border-top:0}
+.rt{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.rb b{display:block;font-size:14px;line-height:1.3}.rb small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.rs{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1.5px solid}
+.rs.ok{color:#0b7a3b;border-color:#0b7a3b}.rs.todo{color:#b3261e;border-color:#b3261e}.rs.chk{color:#9a5b00;border-color:#9a5b00}.rs.opt{color:var(--mut);border-color:var(--line)}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1319,7 +1327,7 @@ function renderAudio(){
  <div class="note"><h3>Si no se oye o suena en inglés</h3><ul><li>Subid el volumen y quitad el modo silencio.</li><li>Android: Ajustes › Sistema › Idiomas › Salida de texto a voz, y descargad la voz en español para que funcione sin internet.</li><li>iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España).</li></ul></div></section>`;
 }
 function renderInfo(){
- $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><div class="note now2" id="now"></div><p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
+ $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><div class="note now2" id="now"></div>${resHtml()}<p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
  <div class="info">
  <div class="note"><h3>Metro y Stansted Express</h3><ul>
   <li>Tottenham Hale está en la zona 3: se paga como zonas 1–3.</li>
@@ -1903,6 +1911,30 @@ function trHtml(tr){return`<div class="trn2">${tr.map(s=>{
  if(s[0]==='note')return`<span class="tn">${esc(s[1])}</span>`;
  const c=TRL[s[0]];const p=c?`<span class="lp" style="--lc:${c[1]}">${c[0]}</span>`:pill(s[0]);
  return`<span class="tl">${p} <b>${esc(s[1])}</b>${s[2]?` <small>${s[2]} parada${s[2]>1?'s':''}</small>`:''}${s[3]?` <small>${esc(s[3])}</small>`:''}</span>`}).join('<span class="sep" aria-hidden="true">›</span>')}</div>`}
+
+/* ---------- Reservas (Info útil): fecha, hora, qué es y estado. Sin datos personales ni números de reserva ---------- */
+const RES=[
+ {d:'Antes',t:'',h:'ETA de los 4',i:'Pagadas y aprobadas.',s:'ok'},
+ {d:'Antes',t:'26 dic',h:'Winter Wonderland: ¿cambiar de día?',i:'Solo si la previsión es mala. Hasta el sáb 26 a las 14:00 de Londres, con cargo.',s:'opt'},
+ {d:'Lun 28',t:'16:05',h:'Vuelo Zaragoza → Stansted',i:'Llega 17:15. Maleta de cabina de 10 kg.',s:'ok'},
+ {d:'Lun 28',t:'17:58',h:'Stansted Express → Tottenham Hale',i:'Unos 37 min. Billete solo hasta Tottenham Hale.',s:'todo'},
+ {d:'Lun 28',t:'18:45',h:'Hotel en Tottenham Hale, 4 noches',i:'Habitación familiar, pagada (654 £). Cancelable gratis hasta el 25 dic.',s:'ok'},
+ {d:'Lun 28',t:'',h:'Oyster de la mayor + Young Visitor',i:'No se reserva: se compra al llegar en la máquina de la estación (7 £ + saldo) y el personal pone el descuento, con ella delante.',s:'todo'},
+ {d:'Mar 29',t:'10:00',h:'Science Museum',i:'Entrada 10:00–10:30, 4 personas. Gratis.',s:'ok'},
+ {d:'Mar 29',t:'11:45',h:'Natural History Museum',i:'4 personas. Gratis.',s:'ok'},
+ {d:'Mar 29',t:'14:00',h:'Winter Wonderland',i:'Entrada 14:00–15:00, pista familiar 16:00–16:45 y 30 £ de atracciones. Pagado (88,50 £).',s:'ok'},
+ {d:'Jue 31',t:'13:00',h:'Larch + subida al Sky Garden',i:'4 personas, hasta 14:30. Se paga allí, sin efectivo (unas 95 £ + servicio). Cancelación gratis hasta 24 h antes.',s:'ok'},
+ {d:'Jue 31',t:'',h:'Avisar a Larch de la alergia',i:'Correo a restaurants@skygarden.london al menos 48 h antes.',s:'todo'},
+ {d:'Vie 1',t:'6:18',h:'Stansted Express → Stansted',i:'Llega 6:55. Ida de los 4: 47,45 £. Revisar horarios a mediados de diciembre.',s:'todo'},
+ {d:'Vie 1',t:'9:05',h:'Vuelo Stansted → Zaragoza',i:'Llega 12:20.',s:'ok'}
+];
+const RST={ok:['✓ Reservado','ok'],todo:['Pendiente','todo'],chk:['Comprobar','chk'],opt:['Opcional','opt']};
+function resHtml(){
+ const n=RES.filter(r=>r.s==='todo'||r.s==='chk').length;
+ let last='';
+ return`<div class="note res"><h3>Reservas <small>${RES.filter(r=>r.s==='ok').length} hechas · ${n} pendientes</small></h3>${RES.map(r=>{const hd=r.d!==last?`<div class="rday">${r.d==='Antes'?'Antes de ir':r.d}</div>`:'';last=r.d;
+  return hd+`<div class="rrow"><span class="rt">${r.t||'—'}</span><div class="rb"><b>${esc(r.h)}</b><small>${esc(r.i)}</small></div><span class="rs ${RST[r.s][1]}">${RST[r.s][0]}</span></div>`}).join('')}</div>`;
+}
 
 /* ---------- Lectura en voz alta ---------- */
 const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
