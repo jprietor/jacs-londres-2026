@@ -1047,6 +1047,10 @@ svg.ic.sm{width:15px;height:15px;vertical-align:-2.5px;margin-right:3px}
 .kd.h svg.ic{width:11px;height:11px;color:#fff;stroke-width:2.2}
 .xm.h svg.ic{width:16px;height:16px;color:#fff}
 .stpop .stbtn .btn{padding:0 8px;font-size:13px;gap:5px}.stpop .stbtn .btn svg.ic{width:16px;height:16px}
+.stn h3 .h3b{margin-left:auto;min-height:34px;padding:2px 10px;font-size:13px;gap:4px;text-decoration:none}.stn h3 .h3b svg.ic{width:16px;height:16px}
+.stn h3{font-size:16.5px;flex-wrap:nowrap;gap:8px}
+.stn h3 .dist{font-size:13px;white-space:nowrap;flex:none}
+.stn h3 .okb{flex:none}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1520,7 +1524,7 @@ function drawList(){
      const pl=r.pl&&!/unknown/i.test(r.pl)?r.pl.replace(/Platform/i,'Andén').replace(/Northbound/i,'Norte').replace(/Southbound/i,'Sur').replace(/Eastbound/i,'Este').replace(/Westbound/i,'Oeste'):'';
      return`<div class="dep ${cls}" style="--lc:${TL[l]||'#7c868d'}"><div class="to">→ ${esc(r.to)}${pl?`<small>${esc(pl)}</small>`:''}</div><div class="tm">${r.v.slice(0,3).map(o=>mtxt(o.sec)).join(' · ')}</div>${sv&&sv.r==='yes'?`<div class="why">${ic('check')}Os sirve: bajad en ${esc(sv.p.n)}</div>`:sv&&sv.r==='maybe'?`<div class="why m">Vuestra línea: mirad que vaya hacia ${esc(sv.p.n)}</div>`:''}</div>`}).join('')}</div>`}).join('')||'<p class="small">Ahora no hay trenes anunciados en esta estación.</p>';
   }
-  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${Math.round(s.d)} m · ${walk} min a pie</span>${relStation(s)?`<span class="okb">${ic('check')}Vuestra línea</span>`:''}</h3>${s.ll?`<div class="stgm">${gmLink(s.ll)}</div>`:''}${body}</div>`;
+  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${ic('walk','sm')}${walk} min · ${Math.round(s.d)} m</span>${relStation(s)?`<span class="okb">${ic('check')}Vuestra línea</span>`:''}${s.ll?gmLink(s.ll,'h3b'):''}</h3>${body}</div>`;
  }).join('');
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mopen]');if(!b)return;const s=mx.stations.find(x=>x.n===b.dataset.mopen);if(!s)return;mx.open[s.n]=1;b.textContent='Cargando…';
