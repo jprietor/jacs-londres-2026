@@ -970,6 +970,20 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mrad{font-weight:400;font-size:13px;display:flex;align-items:center;gap:4px}
 .mrad select{font:inherit;font-size:13px;min-height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 4px}
+/* 8 dic: cabecera algo mayor; agenda con la misma escala que el resto de secciones */
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:12px}
+.top h1{font-size:20px}
+.top .logo{width:26px!important;height:26px!important}
+.dayhd{padding-top:14px;padding-bottom:8px}
+.dayhd h2{font-size:24px;line-height:1.2}
+.dayhd p{font-size:14px;margin-top:4px}
+.it h3{font-size:16.5px}
+.it p,.it .x{font-size:14px;line-height:1.5}
+.it .t{font-size:18px}
+@media(max-width:480px){.it .t{font-size:17px}}
+.mstep #mlegs .trn2{margin:0}
+.trn2.one{font-size:13px;letter-spacing:-.1px}.trn2.one .lp{font-size:11px;padding:1px 5px}.trn2.one .sep{margin:0 3px}
+.trn2.one .tl{white-space:nowrap}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1391,10 +1405,6 @@ function serves(a){
 function mStatus(t,err){const m=$('#mst');if(m){m.textContent=t;m.classList.toggle('err',!!err)}}
 function stopMetro(){clearInterval(mx.timer);clearInterval(mx.tick);clearInterval(mx.mv);mx.timer=mx.tick=mx.mv=null}
 function showMap(){drawMetroMap();const k=$('#mkey');if(k)k.hidden=false}
-function drawLeg(){const el=$('#mlegs');if(!el)return;
- if(!mx.leg){el.innerHTML='<span class="small">Sin trayecto elegido: se ven todos los trenes igual.</span>';return}
- el.innerHTML=mx.leg.parts.map((p,i)=>`${i?'<span aria-hidden="true">→</span>':''}${pill(p.l)}<span>hasta <b>${esc(p.n)}</b></span>`).join(' ');
-}
 async function prepSeq(){if(!mx.leg)return;for(const p of mx.leg.parts)await loadSeq(p.l)}
 async function findStations(){
  if(!mx.pos)return;mStatus('Buscando estaciones '+mx.where+'…');
@@ -1611,6 +1621,14 @@ function mlpDraw(){const p=$('#mlp');if(!p)return;const nl=nearLines();
   else{mlin.sel=mlin.sel.filter(x=>x!==k);if(i.checked){mlin.sel.push(k);mlin.all=false}}
   if(!mlin.all&&!mlin.near&&!mlin.sel.length){if(k==='all')mlin.near=true;else mlin.all=true}
   ls.set('lon-mlin',mlin);mlpDraw();drawMetroMap()});
+}
+const LAB={victoria:'Vic',piccadilly:'Picc',jubilee:'Jub',central:'Cent',circle:'Circ',northern:'North',district:'Dist',bakerloo:'Bak',metropolitan:'Met','hammersmith-city':'H&C','waterloo-city':'W&C',elizabeth:'Eliz',dlr:'DLR'};
+/* Trayecto elegido: como el transporte de la agenda, pero solo los tramos en metro para que quepa en una línea */
+function drawLeg(){const el=$('#mlegs');if(!el)return;
+ if(!mx.leg){el.innerHTML='';return}
+ const tr=(mx.leg.it.tr||[]).filter(x=>TL[x[0]]);const parts=tr.length?tr:mx.leg.parts.map(p=>[p.l,p.n]);
+ const ab=parts.length>1;
+ el.innerHTML=`<div class="trn2 one">${parts.map(x=>`<span class="tl">${ab?pill(x[0],LAB[x[0]]||lname(x[0])).replace('<span ',`<span title="${esc(lname(x[0]))}" `):pill(x[0])} <b>${esc(x[1])}</b>${x[2]?` <small title="${x[2]} paradas">${x[2]} par.</small>`:''}</span>`).join('<span class="sep" aria-hidden="true">›</span>')}</div>`;
 }
 /* Cada tren que va a llegar a una estación cercana se coloca hacia atrás en su recorrido según los segundos que le faltan (unos 9 m/s de media, con paradas) */
 function trainPos(a,sec){
