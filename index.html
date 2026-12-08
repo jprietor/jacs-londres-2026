@@ -996,6 +996,10 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .fig.full .mcb{top:calc(58px + env(safe-area-inset-top,0px))}
 body.mc1 .gtiles{filter:grayscale(.35) saturate(.9) opacity(.9)}
 body.mc2 .gtiles{filter:none}
+.stbtn{display:flex;gap:6px}.stbtn .btn{flex:1;justify-content:center;white-space:nowrap;padding:4px 8px;text-decoration:none}
+.stpop .stbtn .btn{width:auto}
+.stgm{margin:-2px 0 8px}.stgm .btn{text-decoration:none}
+.stgm .btn{min-height:30px;font-size:13px;padding:2px 10px}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1469,7 +1473,7 @@ function drawList(){
      const pl=r.pl&&!/unknown/i.test(r.pl)?r.pl.replace(/Platform/i,'Andén').replace(/Northbound/i,'Norte').replace(/Southbound/i,'Sur').replace(/Eastbound/i,'Este').replace(/Westbound/i,'Oeste'):'';
      return`<div class="dep ${cls}" style="--lc:${TL[l]||'#7c868d'}"><div class="to">→ ${esc(r.to)}${pl?`<small>${esc(pl)}</small>`:''}</div><div class="tm">${r.v.slice(0,3).map(o=>mtxt(o.sec)).join(' · ')}</div>${sv&&sv.r==='yes'?`<div class="why">✓ Os sirve: bajad en ${esc(sv.p.n)}</div>`:sv&&sv.r==='maybe'?`<div class="why m">Vuestra línea: mirad que vaya hacia ${esc(sv.p.n)}</div>`:''}</div>`}).join('')}</div>`}).join('')||'<p class="small">Ahora no hay trenes anunciados en esta estación.</p>';
   }
-  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${Math.round(s.d)} m · ${walk} min a pie</span>${relStation(s)?'<span class="okb">✓ Vuestra línea</span>':''}</h3>${body}</div>`;
+  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${Math.round(s.d)} m · ${walk} min a pie</span>${relStation(s)?'<span class="okb">✓ Vuestra línea</span>':''}</h3>${s.ll?`<div class="stgm">${gmLink(s.ll)}</div>`:''}${body}</div>`;
  }).join('');
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mopen]');if(!b)return;const s=mx.stations.find(x=>x.n===b.dataset.mopen);if(!s)return;mx.open[s.n]=1;b.textContent='Cargando…';
@@ -1505,7 +1509,8 @@ function loadNet(){
   netIndex();NET.ok=ALLX.every(l=>mx.seq[l]);NET.p=null;return NET.ok})();
 }
 function netStations(){if(!Object.keys(NET.idx).length)netIndex();return Object.values(NET.idx).sort((a,b)=>a.n.localeCompare(b.n,'es'))}
-function stPopup(s,where){return`<div class="stpop"><b>🚇 ${esc(s.n)}</b><div class="legs">${s.lines.map(l=>pill(l)).join('')}</div><button class="btn sm au" data-stgo="${esc(s.k)}">🚆 Trenes aquí</button></div>`}
+function gmLink(ll,cls){return`<a class="btn sm ${cls||''}" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">🧭 Cómo llegar</a>`}
+function stPopup(s,where){return`<div class="stpop"><b>🚇 ${esc(s.n)}</b><div class="legs">${s.lines.map(l=>pill(l)).join('')}</div><div class="stbtn"><button class="btn sm au" data-stgo="${esc(s.k)}">🚆 Trenes</button>${gmLink(s.ll)}</div></div>`}
 /* Dibuja la red: líneas (las de hi resaltadas) y todas las estaciones, que se pueden pulsar */
 function drawNet(m,lyL,lyS,hi,mark,vis){
  hi=hi||[];mark=mark||[];const V=vis||ALLX;
@@ -1515,7 +1520,7 @@ function drawNet(m,lyL,lyS,hi,mark,vis){
  Object.values(NET.idx).forEach(s=>{const on=mark.includes(s.k);if(!on&&!s.lines.some(l=>V.includes(l)))return;const ic=s.lines.length>1;
   L.circleMarker(s.ll,{renderer:m._cv,radius:on?7:ic?4.5:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:ic?1.6:1.2,fillColor:'#fff',fillOpacity:1})
    .bindTooltip(esc(s.n),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''})
-   .bindPopup(stPopup(s),{maxWidth:240}).addTo(lyS)});
+   .bindPopup(stPopup(s),{maxWidth:250,autoPanPaddingTopLeft:[10,110],autoPanPaddingBottomRight:[10,70]}).addTo(lyS)});
 }
 function goStation(k){const s=NET.idx[k];if(!s)return false;mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a la estación '+s.n;mx.stations=[];return true}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stgo]');if(!b)return;e.preventDefault();if(!goStation(b.dataset.stgo))return;
@@ -1881,7 +1886,7 @@ async function xmetro(){
    sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:strong?5:3,opacity:strong?.85:.4,interactive:false}).addTo(xly.lines));
    Object.values(sq.st).forEach(c=>{const n=norm(c[2]);if(done[n])return;const on=names.includes(n);done[n]=1;
     const ns=NET.idx[n]||{k:n,n:c[2],lines:[l]};
-    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).bindPopup(stPopup(ns),{maxWidth:240}).addTo(xly.st)})});
+    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).bindPopup(stPopup(ns),{maxWidth:250,autoPanPaddingTopLeft:[10,110],autoPanPaddingBottomRight:[10,70]}).addTo(xly.st)})});
  };
  draw();
  let fail=0;
