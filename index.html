@@ -1000,6 +1000,57 @@ body.mc2 .gtiles{filter:none}
 .stpop .stbtn .btn{width:auto}
 .stgm{margin:-2px 0 8px}.stgm .btn{text-decoration:none}
 .stgm .btn{min-height:30px;font-size:13px;padding:2px 10px}
+/* ===== 8 dic · iconos de línea «A · Trazo fino» y botones unificados ===== */
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.sm{width:15px;height:15px;vertical-align:-2.5px;margin-right:3px}
+.btn{gap:6px}
+.btn:not(.au){color:var(--pur);border-color:color-mix(in srgb,var(--pur) 30%,var(--line))}
+.btn.au svg.ic{color:var(--bg)}
+.acts{gap:6px}
+.acts .btn,.stbtn .btn,.stgm .btn{min-height:40px;padding:4px 10px;font-size:13.5px;justify-content:center;white-space:nowrap}
+.acts.one .btn{flex:1 1 auto;padding:4px 6px;gap:5px}
+.acts.one .btn svg.ic{width:17px;height:17px}
+.stgm .btn{min-height:36px}
+/* etiquetas de línea: planas, no parecen botones */
+.lp{font-size:12px;font-weight:700;border-radius:3px;padding:1px 6px;line-height:18px;gap:4px}
+.trn2 .lp,.trn2.one .lp{font-size:11.5px;padding:0 5px;border-radius:3px;line-height:18px}
+.stpop .legs .lp{font-size:11.5px}
+/* mapas: arriba a la derecha solo icono; abajo barra de icono + palabra */
+.mctl{position:absolute;top:10px;right:10px;z-index:1000;display:flex;flex-direction:column;gap:6px}
+.fig.full .mctl{top:calc(10px + env(safe-area-inset-top,0px))}
+.mctl .btn,.mctl .fsb,.mctl .mcb{position:static;width:40px;height:40px;min-height:40px;min-width:0;padding:0;justify-content:center;border-radius:10px;color:var(--ink);border:0;box-shadow:0 1px 5px rgba(0,0,0,.25);background:var(--bg)}
+.mctl svg.ic{width:20px;height:20px}
+.mapbtns{display:flex;flex-wrap:nowrap;gap:6px;left:8px;right:8px}
+.mapbtns .btn.sm{flex:1 1 0;min-width:0;min-height:40px;padding:0 4px;gap:4px;justify-content:center;font-size:12.5px;color:var(--ink);border:0;box-shadow:0 1px 5px rgba(0,0,0,.25);background:var(--bg)}
+.mapbtns .btn.sm svg.ic{width:16px;height:16px}
+.mapbtns .btn.sm[aria-pressed=true],.mapbtns .btn.sm[aria-expanded=true]{background:var(--pur);color:var(--bg)}
+.mfig .mapbtns .btn{padding:0 4px}
+/* marcadores y círculos de categoría: icono blanco */
+.xm svg.ic{width:16px;height:16px;color:#fff;stroke-width:2}
+.xe svg.ic{width:58%;height:58%;color:#fff;stroke-width:2}
+.ib span svg.ic{width:19px;height:19px}
+.xcats .tag svg.ic{width:13px;height:13px;vertical-align:-2px}
+.xau{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:700 11px/1.1 "Hanken Grotesk",sans-serif;color:var(--pur)}
+.xau svg.ic{width:19px;height:19px}
+.xau:hover svg.ic{color:var(--bg)}
+.okb{display:inline-flex;align-items:center;gap:3px}.okb svg.ic{width:13px;height:13px;stroke-width:2.4}
+.why{display:flex;align-items:center;gap:4px}.why svg.ic{width:15px;height:15px;stroke-width:2.4}
+.xfacts dt{display:flex;align-items:center}
+.xfi.xfd{display:inline-flex;align-items:center;gap:6px}
+.rs svg.ic.sm{width:12px;height:12px;margin-right:2px;vertical-align:-1.5px;stroke-width:2.4}
+#mgps svg.ic{width:17px;height:17px}
+#mgps{display:inline-flex;gap:6px}
+.acts.one{gap:5px}
+.acts.one .btn{font-size:12.5px;padding:2px 4px;gap:4px;min-width:0}
+.acts.one .btn svg.ic{width:15px;height:15px}
+.acts.one .btn.au{flex:0 1 auto;padding:2px 8px}
+.kd.h svg.ic{width:11px;height:11px;color:#fff;stroke-width:2.2}
+.xm.h svg.ic{width:16px;height:16px;color:#fff}
+.stpop .stbtn .btn{padding:0 8px;font-size:13px;gap:5px}.stpop .stbtn .btn svg.ic{width:16px;height:16px}
+.stn h3 .h3b{margin-left:auto;min-height:34px;padding:2px 10px;font-size:13px;gap:4px;text-decoration:none}.stn h3 .h3b svg.ic{width:16px;height:16px}
+.stn h3{font-size:16.5px;flex-wrap:nowrap;gap:8px}
+.stn h3 .dist{font-size:13px;white-space:nowrap;flex:none}
+.stn h3 .okb{flex:none}
 @media(max-width:700px){.top .wrap{grid-template-columns:auto minmax(0,1fr)}.now{grid-column:1/-1}}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
@@ -1020,7 +1071,7 @@ body.mc2 .gtiles{filter:none}
 <nav class="bnav" id="bnav" aria-label="Secciones"></nav>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shtitle">
-  <div class="shbar"><button class="btn sm" id="shback">← Volver</button><b id="shtitle"></b></div>
+  <div class="shbar"><button class="btn sm" id="shback"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver</button><b id="shtitle"></b></div>
   <div class="shbody wrap" id="shbody"></div>
 </div>
 
@@ -1244,9 +1295,9 @@ function renderDay(d){
    ${it.x?`<p>${esc(it.x)}</p>`:''}
    ${it.tags?`<div class="tags">${it.tags.map(tagHtml).join('')}</div>`:''}
    <div class="acts one">
-    ${it.a?`<button class="btn au" data-a="${it.a}">▶ Audio</button>`:''}${SITE[it.p]?`<button class="btn" data-xs="${it.p}">ℹ️ Ficha</button>`:''}
-    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">🧭 Ruta</a>
-    <button class="btn" data-k="${key}" aria-pressed="${done[key]?'true':'false'}">✓ Hecho</button>
+    ${it.a?`<button class="btn au" data-a="${it.a}">${ic('head')}Audio</button>`:''}${SITE[it.p]?`<button class="btn" data-xs="${it.p}">${ic('info')}Info</button>`:''}
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a>
+    <button class="btn" data-k="${key}" aria-pressed="${done[key]?'true':'false'}">${ic('check')}Hecho</button>
    </div>
   </div></li>`}).join('')}</ol>
  ${d.extra?`<div class="note">${d.extra}</div>`:''}`;
@@ -1283,10 +1334,10 @@ function startLocate(center){
  if(meLL){drawMe(center)}
  if(watchId!==null)return;
  let got=false;const btn=$('#bme');if(btn)btn.textContent='Buscando…';
- const tm=setTimeout(()=>{if(!got){mapMsg('No llega la ubicación. En el enlace de claude.ai no está permitida: usad la versión completa de la app.');const b=$('#bme');if(b)b.textContent='Mi ubicación';navigator.geolocation.clearWatch(watchId);watchId=null}},15000);
+ const tm=setTimeout(()=>{if(!got){mapMsg('No llega la ubicación. En el enlace de claude.ai no está permitida: usad la versión completa de la app.');const b=$('#bme');if(b)b.innerHTML=ic('loc')+'Yo';navigator.geolocation.clearWatch(watchId);watchId=null}},15000);
  try{
- watchId=navigator.geolocation.watchPosition(p=>{const first=!got;got=true;clearTimeout(tm);meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#bme');if(b)b.textContent='Centrar en mí';mapMsg('');drawMe(first&&center)},
-  e=>{clearTimeout(tm);watchId=null;const b=$('#bme');if(b)b.textContent='Mi ubicación';mapMsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No se pudo obtener la ubicación.')},
+ watchId=navigator.geolocation.watchPosition(p=>{const first=!got;got=true;clearTimeout(tm);meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#bme');if(b)b.innerHTML=ic('loc')+'Yo';mapMsg('');drawMe(first&&center)},
+  e=>{clearTimeout(tm);watchId=null;const b=$('#bme');if(b)b.innerHTML=ic('loc')+'Yo';mapMsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No se pudo obtener la ubicación.')},
   {enableHighAccuracy:true,maximumAge:15000,timeout:30000});
  }catch(e){clearTimeout(tm);mapMsg('No se pudo pedir la ubicación aquí.')}
 }
@@ -1294,7 +1345,7 @@ function drawMap(d,nums){
  if(map){map.remove();map=null;meLayer=null}
  const fig=$('#fig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="map"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button><div class="mapbtns"><button class="btn sm" id="bday">🗓️ Ver el día</button><button class="btn sm" id="bme">'+(watchId!==null&&meLL?'📍 Centrar en mí':'📍 Mi ubicación')+'</button></div>';
+ fig.innerHTML='<div id="map"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button></div><div class="mapbtns"><button class="btn sm" id="bday">'+ic('all')+'Día</button><button class="btn sm" id="bme">'+ic('loc')+'Yo</button></div>';
  map=L.map('map',{zoomSnap:.5,tap:true});fig._map=map;
  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=false,errs=0,fb=false;const thisMap=map;
@@ -1331,7 +1382,7 @@ function drawMap(d,nums){
 function renderAudio(){
  const where={};DAYS.forEach(d=>d.items.forEach(it=>{if(it.a&&!where[it.a])where[it.a]=d.tab+' · '+it.t}));
  $('#view').innerHTML=`<section class="sec"><h2>Audioguías en español</h2><p>Pulsad el botón al llegar a cada sitio: el móvil lee la explicación en voz alta y el texto se va marcando en pantalla. Cada una acaba con un reto para las niñas. Duran entre uno y dos minutos.</p>
- <div class="grid">${Object.keys(A).map(k=>`<div class="card"><h3>${esc(A[k].h)}</h3><p>${esc(where[k]||'')}${['kx','mil','lea'].includes(k)?' · Harry Potter, opcional':''}</p><p>${esc(A[k].s[0])}</p><button class="btn au" data-a="${k}">▶ Escuchar</button></div>`).join('')}</div>
+ <div class="grid">${Object.keys(A).map(k=>`<div class="card"><h3>${esc(A[k].h)}</h3><p>${esc(where[k]||'')}${['kx','mil','lea'].includes(k)?' · Harry Potter, opcional':''}</p><p>${esc(A[k].s[0])}</p><button class="btn au" data-a="${k}">${ic('head')}Audio</button></div>`).join('')}</div>
  <div class="note"><h3>Si no se oye o suena en inglés</h3><ul><li>Subid el volumen y quitad el modo silencio.</li><li>Android: Ajustes › Sistema › Idiomas › Salida de texto a voz, y descargad la voz en español para que funcione sin internet.</li><li>iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España).</li></ul></div></section>`;
 }
 function renderInfo(){
@@ -1471,9 +1522,9 @@ function drawList(){
     const rows=Object.values(g).sort((a,b)=>a.v[0].sec-b.v[0].sec).slice(0,5);
     return`<div class="lgrp">${pill(l,lines[l][0].a.lineName)}${rows.map(r=>{const sv=r.sv;const cls=sv?(sv.r==='yes'?'yes':sv.r==='no'?'no':''):'';
      const pl=r.pl&&!/unknown/i.test(r.pl)?r.pl.replace(/Platform/i,'Andén').replace(/Northbound/i,'Norte').replace(/Southbound/i,'Sur').replace(/Eastbound/i,'Este').replace(/Westbound/i,'Oeste'):'';
-     return`<div class="dep ${cls}" style="--lc:${TL[l]||'#7c868d'}"><div class="to">→ ${esc(r.to)}${pl?`<small>${esc(pl)}</small>`:''}</div><div class="tm">${r.v.slice(0,3).map(o=>mtxt(o.sec)).join(' · ')}</div>${sv&&sv.r==='yes'?`<div class="why">✓ Os sirve: bajad en ${esc(sv.p.n)}</div>`:sv&&sv.r==='maybe'?`<div class="why m">Vuestra línea: mirad que vaya hacia ${esc(sv.p.n)}</div>`:''}</div>`}).join('')}</div>`}).join('')||'<p class="small">Ahora no hay trenes anunciados en esta estación.</p>';
+     return`<div class="dep ${cls}" style="--lc:${TL[l]||'#7c868d'}"><div class="to">→ ${esc(r.to)}${pl?`<small>${esc(pl)}</small>`:''}</div><div class="tm">${r.v.slice(0,3).map(o=>mtxt(o.sec)).join(' · ')}</div>${sv&&sv.r==='yes'?`<div class="why">${ic('check')}Os sirve: bajad en ${esc(sv.p.n)}</div>`:sv&&sv.r==='maybe'?`<div class="why m">Vuestra línea: mirad que vaya hacia ${esc(sv.p.n)}</div>`:''}</div>`}).join('')}</div>`}).join('')||'<p class="small">Ahora no hay trenes anunciados en esta estación.</p>';
   }
-  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${Math.round(s.d)} m · ${walk} min a pie</span>${relStation(s)?'<span class="okb">✓ Vuestra línea</span>':''}</h3>${s.ll?`<div class="stgm">${gmLink(s.ll)}</div>`:''}${body}</div>`;
+  return`<div class="stn ${relStation(s)?'rel':''}" id="stn-${mx.stations.indexOf(s)}"><h3>${esc(s.n)} <span class="dist">${ic('walk','sm')}${walk} min · ${Math.round(s.d)} m</span>${relStation(s)?`<span class="okb">${ic('check')}Vuestra línea</span>`:''}${s.ll?gmLink(s.ll,'h3b'):''}</h3>${body}</div>`;
  }).join('');
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mopen]');if(!b)return;const s=mx.stations.find(x=>x.n===b.dataset.mopen);if(!s)return;mx.open[s.n]=1;b.textContent='Cargando…';
@@ -1509,8 +1560,8 @@ function loadNet(){
   netIndex();NET.ok=ALLX.every(l=>mx.seq[l]);NET.p=null;return NET.ok})();
 }
 function netStations(){if(!Object.keys(NET.idx).length)netIndex();return Object.values(NET.idx).sort((a,b)=>a.n.localeCompare(b.n,'es'))}
-function gmLink(ll,cls){return`<a class="btn sm ${cls||''}" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">🧭 Cómo llegar</a>`}
-function stPopup(s,where){return`<div class="stpop"><b>🚇 ${esc(s.n)}</b><div class="legs">${s.lines.map(l=>pill(l)).join('')}</div><div class="stbtn"><button class="btn sm au" data-stgo="${esc(s.k)}">🚆 Trenes</button>${gmLink(s.ll)}</div></div>`}
+function gmLink(ll,cls){return`<a class="btn sm ${cls||''}" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}" target="_blank" rel="noopener">${ic('nav')}Ruta</a>`}
+function stPopup(s,where){return`<div class="stpop"><b>${esc(s.n)}</b><div class="legs">${s.lines.map(l=>pill(l)).join('')}</div><div class="stbtn"><button class="btn sm au" data-stgo="${esc(s.k)}">${ic('train')}Trenes</button>${gmLink(s.ll)}</div></div>`}
 /* Dibuja la red: líneas (las de hi resaltadas) y todas las estaciones, que se pueden pulsar */
 function drawNet(m,lyL,lyS,hi,mark,vis){
  hi=hi||[];mark=mark||[];const V=vis||ALLX;
@@ -1520,7 +1571,7 @@ function drawNet(m,lyL,lyS,hi,mark,vis){
  Object.values(NET.idx).forEach(s=>{const on=mark.includes(s.k);if(!on&&!s.lines.some(l=>V.includes(l)))return;const ic=s.lines.length>1;
   L.circleMarker(s.ll,{renderer:m._cv,radius:on?7:ic?4.5:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:ic?1.6:1.2,fillColor:'#fff',fillOpacity:1})
    .bindTooltip(esc(s.n),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''})
-   .bindPopup(stPopup(s),{maxWidth:250,autoPanPaddingTopLeft:[10,110],autoPanPaddingBottomRight:[10,70]}).addTo(lyS)});
+   .bindPopup(stPopup(s),{maxWidth:280,minWidth:240,autoPanPaddingTopLeft:[10,110],autoPanPaddingBottomRight:[10,70]}).addTo(lyS)});
 }
 function goStation(k){const s=NET.idx[k];if(!s)return false;mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a la estación '+s.n;mx.stations=[];return true}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stgo]');if(!b)return;e.preventDefault();if(!goStation(b.dataset.stgo))return;
@@ -1532,22 +1583,22 @@ function placeOpts(){
  SITES.forEach(s=>{if(!P[s.k])sites.push({v:'x:'+s.k,n:s.n})});
  sites.sort((a,b)=>a.n.localeCompare(b.n,'es'));
  const st=netStations();
- return`<option value="">…o junto a…</option><option value="h:">🏨 El hotel</option><optgroup label="⭐ Sitios de interés">${sites.map(o=>`<option value="${o.v}">📍 ${esc(o.n)}</option>`).join('')}</optgroup>`+
-  (st.length?`<optgroup label="🚇 Estaciones de metro">${st.map(s=>`<option value="e:${esc(s.k)}">🚇 ${esc(s.n)}</option>`).join('')}</optgroup>`:'<optgroup label="🚇 Estaciones de metro"><option disabled>Cargando estaciones…</option></optgroup>');
+ return`<option value="">…o junto a…</option><option value="h:">El hotel</option><optgroup label="Sitios de interés">${sites.map(o=>`<option value="${o.v}">${esc(o.n)}</option>`).join('')}</optgroup>`+
+  (st.length?`<optgroup label="Estaciones de metro">${st.map(s=>`<option value="e:${esc(s.k)}">${esc(s.n)}</option>`).join('')}</optgroup>`:'<optgroup label="Estaciones de metro"><option disabled>Cargando estaciones…</option></optgroup>');
 }
 function renderMetro(){
  stopMetro();if(mmap){mmap.remove();mmap=null}
  const LG=legs();
  $('#view').innerHTML=`<section class="sec"><h2>Metro cerca</h2><p class="lead">Trenes en directo en las estaciones cercanas.</p>
  <div class="mstep"><div class="mlab1 mrow">1 · ¿Dónde estáis?<label class="mrad">Radio <select id="mrad" aria-label="Radio de búsqueda">${RADS.map(r=>`<option value="${r}" ${r===mrad()?'selected':''}>${kmTxt(r)}</option>`).join('')}</select></label></div>
-  <div class="mbar"><button class="btn au" id="mgps">📍 Cerca de mí</button>
+  <div class="mbar"><button class="btn au" id="mgps">${ic('loc')}Yo</button>
   <select id="mplace" aria-label="O buscar junto a un sitio o una estación">${placeOpts()}</select></div></div>
  <div class="mstep"><div class="mlab1">2 · Trayecto de la agenda <small>(opcional)</small></div>
   <select id="mlegsel" aria-label="Trayecto de la agenda"><option value="">Ninguno</option>${DAYS.filter(d=>LG.some(x=>x.d===d)).map(d=>`<optgroup label="${esc(d.tab)}">${LG.filter(x=>x.d===d).map(x=>`<option value="${esc(x.id)}" ${mx.leg&&mx.leg.id===x.id?'selected':''}>${esc(x.it.t+' · '+x.it.h)}</option>`).join('')}</optgroup>`).join('')}</select>
   <div class="legs" id="mlegs"></div></div>
  <p id="mst" aria-live="polite"></p>
  <div class="fig mfig" id="mfig" hidden></div>
- <div class="mkey" id="mkey" hidden><span><i class="kme"></i> Vosotros</span><span><i class="kpin"></i> Punto de búsqueda</span><span><i class="knst"></i> Estación en el radio</span><span>⚪ Pulsad cualquier estación</span></div>
+ <div class="mkey" id="mkey" hidden><span><i class="kme"></i> Vosotros</span><span><i class="kpin"></i> Punto de búsqueda</span><span><i class="knst"></i> Estación en el radio</span><span>Pulsad cualquier estación para ver sus trenes</span></div>
  <div id="mlist"></div>
  <p class="small" style="margin-top:18px">Datos: Powered by TfL Open Data. Los trenes de National Rail (Stansted Express, Greater Anglia) no salen aquí: mirad las pantallas de la estación.</p></section>`;
  drawLeg();
@@ -1579,7 +1630,7 @@ function drawMetroMap(){
  fig.hidden=false;const k=$('#mkey');if(k)k.hidden=false;
  if(!mmap||!document.getElementById('mmap')){
   if(mmap){mmap.remove();mmap=null}
-  fig.innerHTML='<div id="mmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button>'+mcBtn()+'<div class="mapbtns"><button class="btn sm" id="mbme">📍 Yo</button><button class="btn sm" id="mbnear">🎯 Zona</button><button class="btn sm" id="mbleg">🚇 Trayecto</button><button class="btn sm" id="mblin" aria-expanded="false">🎨 Líneas<span id="mlinn"></span></button></div><div class="xfp" id="mlp" hidden></div>';
+  fig.innerHTML='<div id="mmap"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button>'+mcBtn()+'</div><div class="mapbtns"><button class="btn sm" id="mbme">'+ic('loc')+'Yo</button><button class="btn sm" id="mbnear">'+ic('zone')+'Zona</button><button class="btn sm" id="mbleg">'+ic('route')+'Trayecto</button><button class="btn sm" id="mblin" aria-expanded="false">'+ic('layers')+'Líneas<span id="mlinn"></span></button></div><div class="xfp" id="mlp" hidden></div>';
   mmap=L.map('mmap',{zoomSnap:.5,tap:true});fig._map=mmap;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(mmap);
   ['lines','st','leg','me','trn'].forEach(k=>mly[k]=L.layerGroup().addTo(mmap));
@@ -1629,7 +1680,7 @@ function mVis(){if(mlin.all)return ALLX;const v=[...mlin.sel];if(mlin.near)nearL
 function mlinCount(){const n=$('#mlinn');if(n)n.textContent=mlin.all?'':' · '+mVis().length}
 function mlpDraw(){const p=$('#mlp');if(!p)return;const nl=nearLines();
  const ck=(id,on,lab,st)=>`<label class="lck"${st?` style="--lc:${st}"`:''}><input type="checkbox" data-ml="${id}" ${on?'checked':''}>${lab}</label>`;
- p.innerHTML=`<div class="xfph"><b>Líneas visibles</b><button class="btn sm" id="mlpx" aria-label="Cerrar">✕</button></div>
+ p.innerHTML=`<div class="xfph"><b>Líneas visibles</b><button class="btn sm" id="mlpx" aria-label="Cerrar">${ic('x')}</button></div>
  <div class="lcks">${ck('all',mlin.all,'<b>Todas</b>')}${ck('near',mlin.near,'<span><b>Las del radio ('+kmTxt(mrad())+')</b>'+(nl.length?' <small>· '+nl.map(l=>LNM[l]||l).join(', ')+'</small>':' <small>· elegid antes dónde estáis</small>')+'</span>')}</div>
  <div class="lcks two">${ALLX.map(l=>ck(l,mlin.sel.includes(l),`<i class="lsw"></i>${LNM[l]||l}`,TL[l])).join('')}</div>`;
  $('#mlpx').onclick=()=>{p.hidden=true;$('#mblin').setAttribute('aria-expanded','false')};
@@ -1666,7 +1717,7 @@ function moveTrains(){
  mx.stations.forEach(s=>s.ids.forEach(id=>{const x=mx.arr[id];if(!x)return;x.a.forEach(a=>{const sec=a.timeToStation-(now-x.t)/1000;if(sec<-15||sec>900)return;const k=a.lineId+'|'+(a.vehicleId||a.destinationName+'|'+Math.round((x.t/1000+a.timeToStation)/90));if(!best[k]||sec<best[k].sec)best[k]={a,sec}})}));
  const seen={};
  Object.entries(best).forEach(([k,o])=>{const p=trainPos(o.a,o.sec);if(!p)return;seen[k]=1;const sv=serves(o.a);const ok=sv&&sv.r==='yes';
-  const tip=`${lname(o.a.lineId,o.a.lineName)} → ${clean(o.a.destinationName)||clean(o.a.towards)||'?'}<br>${o.sec<45?'Llegando a':'A '+Math.max(1,Math.floor(o.sec/60))+' min de'} ${esc(clean(o.a.stationName))}${ok?'<br><b>✓ Os sirve</b>':''}`;
+  const tip=`${lname(o.a.lineId,o.a.lineName)} → ${clean(o.a.destinationName)||clean(o.a.towards)||'?'}<br>${o.sec<45?'Llegando a':'A '+Math.max(1,Math.floor(o.sec/60))+' min de'} ${esc(clean(o.a.stationName))}${ok?'<br><b>Os sirve</b>':''}`;
   let m=mly.trnM[k];
   const html=`<div class="trn ${ok?'ok':''}" style="--lc:${TL[o.a.lineId]||'#7c868d'}">${arrow(p.h)}</div>`;
   if(!m){m=mly.trnM[k]=L.marker(p.ll,{icon:L.divIcon({className:'trnw',html,iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:ok?800:700}).bindTooltip(tip,{direction:'top',offset:[0,-10]}).addTo(mly.trn);m._h=html}
@@ -1675,12 +1726,48 @@ function moveTrains(){
  Object.keys(mly.trnM).forEach(k=>{if(!seen[k]){mly.trnM[k].remove();delete mly.trnM[k]}});
 }
 
+/* ---------- Iconos de línea (un solo estilo en toda la app) ---------- */
+const IC={
+head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
+nav:'<path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5z"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+train:'<rect x="5.5" y="3.5" width="13" height="12.5" rx="3"/><path d="M5.5 10.5h13M8.5 20.5l2-4M15.5 20.5l-2-4"/>',
+loc:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',
+zone:'<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><path d="M12 7.5a3.5 3.5 0 0 1 3.5 3.5c0 2.6-3.5 5.5-3.5 5.5S8.5 13.6 8.5 11A3.5 3.5 0 0 1 12 7.5z"/>',
+route:'<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',
+layers:'<path d="M12 3.5 21 8.5l-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+contrast:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+bed:'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+all:'<path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="2.5"/>',
+web:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6 2.5 2.5V21M8 12l2.5-4 3.5 1 2 3.5M12.5 15l-1-5"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/>',
+star:'<path d="m12 3.5 2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',
+museum:'<path d="M3 9.5 12 4l9 5.5M4.5 20h15M6 10.5v7M10 10.5v7M14 10.5v7M18 10.5v7"/>',
+tree:'<path d="M12 3 6.5 10h3L5.5 15.5h5V20h3v-4.5h5L14.5 10h3z"/>',
+spark:'<path d="M10 3.5l1.6 4.9 4.9 1.6-4.9 1.6L10 16.5l-1.6-4.9-4.9-1.6 4.9-1.6zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/>',
+bolt:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+kid:'<circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2a3.8 3.8 0 0 0 6.4 0M9.3 10v.1M14.7 10v.1"/>',
+metro:'<rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 11h14M8.5 20.5l2-4M15.5 20.5l-2-4"/>',
+tag:'<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+euro:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 8.5a3.5 3.5 0 0 0-5 3.2V16M8 12.5h5M8 16h7"/>'
+};
+function ic(k,c){return`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`}
+
 /* ---------- Explorar: sitios de interés ----------
    c: categorías (la primera manda en el icono) · f: gratis · pr: precio · pp: aprox. por persona
    dd: abierto 28,29,30,31,1 → '1' sí, '0' cerrado, 'p' horario especial, '?' sin confirmar
    st: [estación, líneas TfL, min a pie] · th: desde el hotel · src: of = web oficial, gu = guía, pl = plan del viaje
    ck: fecha de la comprobación · a: audioguía (clave de A) */
-const CAT={imp:['⭐','Imprescindibles','#5b3f9e'],mus:['🏛️','Museos','#0b6e99'],mer:['🎄','Mercados navideños','#0b7a3b'],luz:['✨','Luces de Navidad','#b26b00'],hp:['⚡','Harry Potter','#8a1c2b'],nin:['🧒','Para las niñas','#d9231b']};
+const CAT={imp:[ic('star'),'Imprescindibles','#5b3f9e'],mus:[ic('museum'),'Museos','#0b6e99'],mer:[ic('tree'),'Mercados navideños','#0b7a3b'],luz:[ic('spark'),'Luces de Navidad','#b26b00'],hp:[ic('bolt'),'Harry Potter','#8a1c2b'],nin:[ic('kid'),'Para las niñas','#d9231b']};
 const NUT='Aviso para Sofía: en los puestos de dulces suele haber frutos de cáscara (turrón, garrapiñadas, crepes con Nutella). Llevadle algo suyo o preguntad "Does this contain nuts?".';
 const SITES=[
 {k:'wes',r:5,rz:'Icono de Londres, gratis y muy visual.',c:['imp'],f:1,pr:'Gratis por fuera',dur:'30–45 min',hr:'Por fuera, a cualquier hora. Big Ben da las horas.',dd:'11111',i:'El Parlamento y la torre del reloj, junto al río. La mejor foto, desde el puente de Westminster.',kid:'Esperad a que den las horas: la campana suena fuerte.',st:[['Westminster','jubilee district circle',2]],th:'Victoria line hasta Green Park y Jubilee line hasta Westminster: unos 30 min.',a:'wes',src:'pl'},
@@ -1744,8 +1831,8 @@ function xdist(s){return meLL?hav(meLL,s.ll):null}
 const km=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
 function xlines(s){const r=[];(s.st||[]).forEach(t=>t[1].split(' ').forEach(l=>{if(l&&TL[l]&&!r.includes(l))r.push(l)}));return r}
 const CSHORT={imp:'Top',mus:'Museos',mer:'Mercados',luz:'Luces',hp:'Potter',nin:'Niñas'};
-function chipsHtml(withDay){return`<div class="xbar" role="group" aria-label="Filtrar">${Object.entries(CAT).map(([k,v])=>`<button class="ib" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}" title="${esc(v[1])}"><span>${v[0]}</span>${CSHORT[k]}</button>`).join('')}<button class="ib" id="xfree" aria-pressed="${ex.free}" style="--xc:#0b7a3b" title="Solo gratis"><span>💷</span>Gratis</button></div>
- <div class="xsel"><b id="xlh"></b>${withDay?`<select id="xday" aria-label="Abierto el día"><option value="">Todos los días</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select>`:''}<select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>★ Interés</option><option value="d" ${ex.ord==='d'?'selected':''}>📍 Cerca</option></select></div>`}
+function chipsHtml(withDay){return`<div class="xbar" role="group" aria-label="Filtrar">${Object.entries(CAT).map(([k,v])=>`<button class="ib" data-xc="${k}" aria-pressed="${ex.cats.includes(k)}" style="--xc:${v[2]}" title="${esc(v[1])}"><span>${v[0]}</span>${CSHORT[k]}</button>`).join('')}<button class="ib" id="xfree" aria-pressed="${ex.free}" style="--xc:#0b7a3b" title="Solo gratis"><span>${ic('tag')}</span>Gratis</button></div>
+ <div class="xsel"><b id="xlh"></b>${withDay?`<select id="xday" aria-label="Abierto el día"><option value="">Todos los días</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select>`:''}<select id="xord" aria-label="Ordenar"><option value="r" ${ex.ord==='r'?'selected':''}>★ Interés</option><option value="d" ${ex.ord==='d'?'selected':''}>Más cerca</option></select></div>`}
 function bindChips(after){
  document.querySelectorAll('[data-xc]').forEach(b=>b.onclick=()=>{const c=b.dataset.xc;if(!c)ex.cats=[];else ex.cats=ex.cats.includes(c)?ex.cats.filter(x=>x!==c):[...ex.cats,c];
   document.querySelectorAll('[data-xc]').forEach(x=>x.setAttribute('aria-pressed',ex.cats.includes(x.dataset.xc)));xsave();after(true)});
@@ -1759,7 +1846,7 @@ function xlist(v){
  const near=ex.ord==='d'&&meLL;const d=[...v].sort((a,b)=>near?xdist(a)-xdist(b):(b.r-a.r)||((meLL?xdist(a)-xdist(b):0)));
  const h=$('#xlh');if(h)h.textContent=v.length+' sitios'+(ex.ord==='d'&&!meLL?' · buscando…':'');
  el.innerHTML=d.map(s=>{const c=CAT[s.c[0]];const m=xdist(s);
-  return`<div class="xrow ${ex.sel===s.k?'on':''}"><button class="xmain" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b><small>${stars(s.r)} ${esc(s.dur.split(/[ (]·|\(| ·/)[0].trim())}${m!=null?' · '+km(m):''}</small></span>${xprice(s)}</button>${s.a&&A[s.a]?`<button class="xau" data-a="${s.a}" aria-label="Audioguía de ${esc(s.n)}">▶</button>`:''}</div>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
+  return`<div class="xrow ${ex.sel===s.k?'on':''}"><button class="xmain" data-xs="${s.k}"><span class="xe" style="--xc:${c[2]}">${c[0]}</span><span class="xn"><b>${esc(s.n)}</b><small>${stars(s.r)} ${esc(s.dur.split(/[ (]·|\(| ·/)[0].trim())}${m!=null?' · '+km(m):''}</small></span>${xprice(s)}</button>${s.a&&A[s.a]?`<button class="xau" data-a="${s.a}" aria-label="Audioguía de ${esc(s.n)}">${ic('head')}<span>Audio</span></button>`:''}</div>`}).join('')||'<p class="small">Ningún sitio con estos filtros.</p>';
 }
 function xprice(s){return`<span class="xpr ${s.f?'f':'p'}">${s.f?'Gratis':'£'}</span>`}
 function renderExplore(){
@@ -1767,7 +1854,7 @@ function renderExplore(){
  $('#view').innerHTML=`<section class="sec"><h2>Explorar Londres</h2>
  ${chipsHtml(true)}
  <div class="fig xfig" id="xfig"></div>
- <div class="mkey"><span><b class="kd f"></b> Gratis</span><span><b class="kd p">£</b> De pago</span><span><b class="kd h">H</b> Hotel</span><span><span class="me" style="display:inline-block;width:14px;height:14px;vertical-align:middle;border-width:2px"></span> Vosotros</span></div>
+ <div class="mkey"><span><b class="kd f"></b> Gratis</span><span><b class="kd p">£</b> De pago</span><span><b class="kd h">${ic('bed')}</b> Hotel</span><span><span class="me" style="display:inline-block;width:14px;height:14px;vertical-align:middle;border-width:2px"></span> Vosotros</span></div>
  <p id="xmsg" class="small" hidden></p>
  <div id="xlist" class="xlist"></div>
  <p class="small" style="margin-top:18px">Las estrellas son el interés para vuestra familia. Precios y horarios: cada ficha dice de dónde salen y cuándo se miraron; confirmadlos antes de ir. Datos del metro: Powered by TfL Open Data.</p></section>`;
@@ -1779,10 +1866,10 @@ function renderExplore(){
 function renderSites(){
  if(xmap){xmap.remove();xmap=null}
  const extra=Object.keys(A).filter(k=>!SITES.some(s=>s.a===k));
- $('#view').innerHTML=`<section class="sec"><h2>Sitios y audioguías</h2><p class="lead">Tocad un sitio para ver su ficha, o ▶ para oír su audioguía.</p>
+ $('#view').innerHTML=`<section class="sec"><h2>Sitios y audioguías</h2><p class="lead">Tocad un sitio para ver su ficha, o Audio para oír su audioguía.</p>
  ${chipsHtml(false)}
  <div id="xlist" class="xlist"></div>
- ${extra.length?`<h3 class="xlh">Otras audioguías</h3><div class="xlist">${extra.map(k=>`<div class="xrow"><span class="xmain"><span class="xe" style="--xc:#0098d4">🎧</span><span class="xn"><b>${esc(A[k].h)}</b></span></span><button class="xau" data-a="${k}" aria-label="Audioguía">▶</button></div>`).join('')}</div>`:''}
+ ${extra.length?`<h3 class="xlh">Otras audioguías</h3><div class="xlist">${extra.map(k=>`<div class="xrow"><span class="xmain"><span class="xe" style="--xc:#0098d4">${ic('head')}</span><span class="xn"><b>${esc(A[k].h)}</b></span></span><button class="xau" data-a="${k}" aria-label="Audioguía">${ic('head')}<span>Audio</span></button></div>`).join('')}</div>`:''}
  <p class="small" style="margin-top:18px">Las audioguías usan la voz en español del móvil: con el selector "Voz" del reproductor podéis elegir otra.</p></section>`;
  bindChips(()=>xlist(xvisible(false)));
  xlist(xvisible(false));
@@ -1791,12 +1878,12 @@ function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
 function xdrawMap(){
  const fig=$('#xfig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="xmap"></div><button class="btn sm fsb" data-full aria-label="Pantalla completa">⛶</button>'+mcBtn()+'<div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">⚙️ Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">🔭 Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">📍</button><button class="btn sm" id="xbhot" title="Hotel">🏨</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">🚇</button></div><div class="xfp" id="xfp" hidden></div>';
+ fig.innerHTML='<div id="xmap"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button>'+mcBtn()+'</div><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">'+ic('filter')+'Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">'+ic('all')+'Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">'+ic('loc')+'Yo</button><button class="btn sm" id="xbhot" title="Hotel">'+ic('bed')+'Hotel</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">'+ic('metro')+'Metro</button></div><div class="xfp" id="xfp" hidden></div>';
  xmap=L.map('xmap',{zoomSnap:.5,tap:true});fig._map=xmap;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
  ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
  xmap.setView([51.508,-0.115],12.5);
- L.marker(HOTEL.ll,{icon:L.divIcon({className:'',html:'<div class="xm h">H</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:900,title:HOTEL.n}).on('click',()=>xselect('hotel')).addTo(xmap);
+ L.marker(HOTEL.ll,{icon:L.divIcon({className:'',html:'<div class="xm h">'+ic('bed')+'</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:900,title:HOTEL.n}).on('click',()=>xselect('hotel')).addTo(xmap);
  $('#xball').onclick=()=>xfit();
  $('#xbme').onclick=()=>xlocate(true);
  $('#xbhot').onclick=()=>xmap.setView(HOTEL.ll,15);
@@ -1806,7 +1893,7 @@ function xdrawMap(){
 }
 /* Filtros dentro del mapa (multiselección), sincronizados con la fila de iconos */
 function xfpDraw(){const f=$('#xfp');if(!f)return;
- f.innerHTML=`<div class="xfph"><b>Qué ver en el mapa</b><button class="btn sm" id="xfpok">Listo</button></div>${Object.entries(CAT).map(([k,v])=>`<label class="xfi"><input type="checkbox" data-xfc="${k}" ${ex.cats.includes(k)?'checked':''}> ${v[0]} ${esc(v[1])}</label>`).join('')}<label class="xfi"><input type="checkbox" id="xfpfree" ${ex.free?'checked':''}> 💷 Solo gratis</label><label class="xfi xfd">📅 <select id="xfpday"><option value="">Todos los días</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select></label><p class="small">Sin ningún tipo marcado se ven todos.</p>`;
+ f.innerHTML=`<div class="xfph"><b>Qué ver en el mapa</b><button class="btn sm" id="xfpok">Listo</button></div>${Object.entries(CAT).map(([k,v])=>`<label class="xfi"><input type="checkbox" data-xfc="${k}" ${ex.cats.includes(k)?'checked':''}> ${v[0]} ${esc(v[1])}</label>`).join('')}<label class="xfi"><input type="checkbox" id="xfpfree" ${ex.free?'checked':''}> Solo gratis</label><label class="xfi xfd">${ic('cal')}<select id="xfpday"><option value="">Todos los días</option>${XDAYS.map(d=>`<option value="${d[0]}" ${ex.day===d[0]?'selected':''}>Abre ${d[1]}</option>`).join('')}</select></label><p class="small">Sin ningún tipo marcado se ven todos.</p>`;
  f.querySelectorAll('[data-xfc]').forEach(c=>c.onchange=()=>{const k=c.dataset.xfc;ex.cats=c.checked?[...ex.cats.filter(x=>x!==k),k]:ex.cats.filter(x=>x!==k);xsync()});
  $('#xfpfree').onchange=e=>{ex.free=e.target.checked;xsync()};
  $('#xfpday').onchange=e=>{ex.day=e.target.value;xsync()};
@@ -1826,29 +1913,29 @@ function xrefresh(fit){
  xlist(v);
 }
 function xdays(s){return`<div class="xdays" aria-label="Qué días abre">${XDAYS.map((d,i)=>{const v=s.dd[i];return`<span class="xd x${v==='1'?'y':v==='0'?'n':v==='p'?'p':'q'}"><b>${d[1]}</b>${v==='1'?'Abierto':v==='0'?'Cerrado':v==='p'?'Especial':'¿?'}</span>`}).join('')}</div>`}
-function xstations(st){return st.map(t=>`<div class="xst"><b>${esc(t[0])}</b>${t[2]?` <span class="small">🚶 ${t[2]} min</span>`:''}<div class="legs">${t[1].split(' ').filter(Boolean).map(l=>pill(l)).join('')}</div></div>`).join('')}
+function xstations(st){return st.map(t=>`<div class="xst"><b>${esc(t[0])}</b>${t[2]?` <span class="small">${ic('walk','sm')}${t[2]} min</span>`:''}<div class="legs">${t[1].split(' ').filter(Boolean).map(l=>pill(l)).join('')}</div></div>`).join('')}
 /* En la agenda: qué parada lleva a esta ficha */
 function agendaRefs(k){const r=[];DAYS.forEach(d=>d.items.forEach(it=>{if(it.p===k&&!r.some(x=>x.d===d))r.push({d,it})}));return r}
 function siteHtml(k){
- if(k==='hotel')return`<div class="xh"><span class="xe big" style="--xc:#17131f">🏨</span><div><h3>${esc(HOTEL.n)}</h3><p class="small">Junto a la estación de Tottenham Hale (zona 3)</p></div></div>
+ if(k==='hotel')return`<div class="xh"><span class="xe big" style="--xc:#17131f">${ic('bed')}</span><div><h3>${esc(HOTEL.n)}</h3><p class="small">Junto a la estación de Tottenham Hale (zona 3)</p></div></div>
   <h4>Cómo se mueve uno desde aquí</h4>
-  <div class="xst"><b>Tottenham Hale</b> <span class="small">🚶 4 min</span><div class="legs">${pill('victoria')}</div></div>
+  <div class="xst"><b>Tottenham Hale</b> <span class="small">${ic('walk','sm')}4 min</span><div class="legs">${pill('victoria')}</div></div>
   <ul class="xul"><li><b>Victoria line</b> directa al centro: King's Cross en unos 10 min, Oxford Circus en unos 17, Green Park en unos 19 y Victoria en unos 21. Hacia el hotel, trenes dirección <b>Walthamstow Central</b>.</li>
   <li><b>Tren</b> (Greater Anglia) a Liverpool Street en unos 15 min y a Stratford: se paga igual con la tarjeta.</li>
   <li><b>Stansted Express</b> al aeropuerto: el de las 06:18 del 1 ene.</li></ul>
-  <div class="acts"><button class="btn au" data-xlive="hotel">🚆 Trenes en directo</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">🧭 Cómo volver</a></div>`;
+  <div class="acts"><button class="btn au" data-xlive="hotel">${ic('train')}Trenes</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL.ll[0]},${HOTEL.ll[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a></div>`;
  const s=SITE[k];if(!s)return'';
  const m=xdist(s);const refs=agendaRefs(k);
  return`<div class="xh"><span class="xe big" style="--xc:${CAT[s.c[0]][2]}">${CAT[s.c[0]][0]}</span><div><h3>${esc(s.n)}</h3><div class="xcats">${s.c.map(c=>`<span class="tag" style="color:${CAT[c][2]}">${CAT[c][0]} ${esc(CAT[c][1])}</span>`).join('')}</div></div></div>
  <p class="xrate">${stars(s.r)} <span>${esc(s.rz)}</span></p>
- ${s.a&&A[s.a]?`<button class="btn au wide" data-a="${s.a}">▶ Escuchar la audioguía</button>`:''}
+ ${s.a&&A[s.a]?`<button class="btn au wide" data-a="${s.a}">${ic('head')}Audio</button>`:''}
  <div class="xprice ${s.f?'f':'p'}"><b>${s.f?'Gratis':'De pago'}</b>${s.pr!=='Gratis'?`<span>${esc(s.pr)}</span>`:''}${s.pp?`<small>${esc(s.pp)}</small>`:''}</div>
- <dl class="xfacts"><dt>⏱️ Visita</dt><dd>${esc(s.dur)}</dd><dt>🕒 Horario</dt><dd>${esc(s.hr)}</dd>${m!=null?`<dt>📍 Distancia</dt><dd>A ${km(m)} de vosotros</dd>`:''}${refs.length?`<dt>📅 En el plan</dt><dd>${refs.map(r=>`<a href="#dia-${r.d.id}" data-goday>${esc(r.d.tab)}, ${r.it.t}</a>`).join(' · ')}</dd>`:''}</dl>
+ <dl class="xfacts"><dt>${ic('clock','sm')}Visita</dt><dd>${esc(s.dur)}</dd><dt>${ic('clock','sm')}Horario</dt><dd>${esc(s.hr)}</dd>${m!=null?`<dt>${ic('pin','sm')}Distancia</dt><dd>A ${km(m)} de vosotros</dd>`:''}${refs.length?`<dt>${ic('cal','sm')}En el plan</dt><dd>${refs.map(r=>`<a href="#dia-${r.d.id}" data-goday>${esc(r.d.tab)}, ${r.it.t}</a>`).join(' · ')}</dd>`:''}</dl>
  ${xdays(s)}
- <p>${esc(s.i)}</p>${s.kid?`<p class="xkid">👧 ${esc(s.kid)}</p>`:''}${s.nut?`<p class="xnut">⚠️ ${esc(s.nut)}</p>`:''}
+ <p>${esc(s.i)}</p>${s.kid?`<p class="xkid">${ic('kid','sm')}${esc(s.kid)}</p>`:''}${s.nut?`<p class="xnut">${ic('alert','sm')}${esc(s.nut)}</p>`:''}
  <h4>Metro para llegar</h4>${xstations(s.st)}
  <div class="go" style="--c:#0098d4"><b>Desde el hotel:</b> ${esc(s.th)}</div>
- <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">🧭 Cómo llegar</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">🚆 Trenes en directo</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">🌐 Web</a>`:''}</div>
+ <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a>${s.st[0]&&s.st[0][1]?`<button class="btn" data-xlive="${s.k}">${ic('train')}Trenes</button>`:''}${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${ic('web')}Web</a>`:''}</div>
  <p class="small xsrc">${esc(SRC[s.src])}.</p>`;
 }
 /* Ficha en primer plano. Se abre encima de lo que estabais viendo y "Volver" (o el botón atrás del móvil) os deja donde estabais */
@@ -1864,7 +1951,7 @@ function xselect(k){
  openSite(k);
 }
 /* Mapas a pantalla completa */
-function setFull(fig,on){if(!fig)return;fig.classList.toggle('full',on);document.body.classList.toggle('lockf',on);const b=fig.querySelector('[data-full]');if(b){b.textContent=on?'✕':'⛶';b.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa')}setTimeout(()=>{try{if(fig.isConnected&&fig._map)fig._map.invalidateSize()}catch(e){}},60)}
+function setFull(fig,on){if(!fig)return;fig.classList.toggle('full',on);document.body.classList.toggle('lockf',on);const b=fig.querySelector('[data-full]');if(b){b.innerHTML=on?ic('x'):ic('full');b.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa')}setTimeout(()=>{try{if(fig.isConnected&&fig._map)fig._map.invalidateSize()}catch(e){}},60)}
 function toggleFull(fig){if(!fig)return;if(fig.classList.contains('full')){if(history.state&&history.state.full)history.back();else setFull(fig,false)}else{history.pushState(Object.assign({},history.state,{full:1}),'');setFull(fig,true)}}
 function applyState(st){st=st||{};showSheet(st.sheet||null);const f=document.querySelector('.fig.full');if(f&&!st.full)setFull(f,false)}
 window.addEventListener('popstate',e=>applyState(e.state));
@@ -1886,7 +1973,7 @@ async function xmetro(){
    sq.ls.forEach(c=>L.polyline(c,{color:TL[l]||'#7c868d',weight:strong?5:3,opacity:strong?.85:.4,interactive:false}).addTo(xly.lines));
    Object.values(sq.st).forEach(c=>{const n=norm(c[2]);if(done[n])return;const on=names.includes(n);done[n]=1;
     const ns=NET.idx[n]||{k:n,n:c[2],lines:[l]};
-    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).bindPopup(stPopup(ns),{maxWidth:250,autoPanPaddingTopLeft:[10,110],autoPanPaddingBottomRight:[10,70]}).addTo(xly.st)})});
+    L.circleMarker([c[0],c[1]],{radius:on?7:3.5,color:on?'#0b7a3b':'#17131f',weight:on?3:1.2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c[2]),{permanent:on,direction:'right',offset:[8,0],className:on?'ntip':''}).bindPopup(stPopup(ns),{maxWidth:280,minWidth:240,autoPanPaddingTopLeft:[10,110],autoPanPaddingBottomRight:[10,70]}).addTo(xly.st)})});
  };
  draw();
  let fail=0;
@@ -1901,8 +1988,8 @@ function xdrawMe(){
 function xlocate(center){
  if(!navigator.geolocation){xmsg('Este navegador no puede dar vuestra ubicación.');return}
  const b=$('#xbme');if(b&&!meLL)b.textContent='Buscando…';
- navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#xbme');if(b)b.textContent='📍 Yo';xmsg('');xdrawMe();xlist(xvisible(!!xmap));if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
-  e=>{const b=$('#xbme');if(b)b.textContent='📍 Yo';xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
+ navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);const b=$('#xbme');if(b)b.innerHTML=ic('loc')+'Yo';xmsg('');xdrawMe();xlist(xvisible(!!xmap));if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
+  e=>{const b=$('#xbme');if(b)b.innerHTML=ic('loc')+'Yo';xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
   {enableHighAccuracy:true,maximumAge:20000,timeout:20000});
 }
 document.addEventListener('click',e=>{
@@ -1916,15 +2003,15 @@ document.addEventListener('click',e=>{
 /* Transporte de la agenda en una o dos líneas: [línea, hasta, paradas, nota] · ['walk', min, calle] · ['note', texto] */
 const TRL={sx:['Stansted Express','#5c6670'],ga:['Tren','#d70428']};
 function trHtml(tr){return`<div class="trn2">${tr.map(s=>{
- if(s[0]==='walk')return`<span class="tw">🚶 <b>${s[1]} min</b>${s[2]?` <small>${esc(s[2])}</small>`:''}</span>`;
+ if(s[0]==='walk')return`<span class="tw">${ic('walk','sm')}<b>${s[1]} min</b>${s[2]?` <small>${esc(s[2])}</small>`:''}</span>`;
  if(s[0]==='note')return`<span class="tn">${esc(s[1])}</span>`;
  const c=TRL[s[0]];const p=c?`<span class="lp" style="--lc:${c[1]}">${c[0]}</span>`:pill(s[0]);
  return`<span class="tl">${p} <b>${esc(s[1])}</b>${s[2]?` <small>${s[2]} parada${s[2]>1?'s':''}</small>`:''}${s[3]?` <small>${esc(s[3])}</small>`:''}</span>`}).join('<span class="sep" aria-hidden="true">›</span>')}</div>`}
 /* Color del mapa de fondo: gris, suave o en color (se guarda en el móvil) */
 const MCN=['Gris','Suave','Color'];
 function mcGet(){const v=ls.get('lon-mapcol');return v===0||v===1||v===2?v:1}
-function mcApply(){const v=mcGet();document.body.classList.remove('mc0','mc1','mc2');document.body.classList.add('mc'+v);document.querySelectorAll('[data-mapcol]').forEach(b=>{b.innerHTML='◐ '+MCN[v];b.setAttribute('aria-label','Color del mapa: '+MCN[v]+'. Pulsad para cambiar')})}
-function mcBtn(){const v=mcGet();return`<button class="btn sm mcb" data-mapcol aria-label="Color del mapa: ${MCN[v]}. Pulsad para cambiar">◐ ${MCN[v]}</button>`}
+function mcApply(){const v=mcGet();document.body.classList.remove('mc0','mc1','mc2');document.body.classList.add('mc'+v);document.querySelectorAll('[data-mapcol]').forEach(b=>{b.innerHTML=ic('contrast');b.setAttribute('aria-label','Color del mapa: '+MCN[v]+'. Pulsad para cambiar')})}
+function mcBtn(){const v=mcGet();return`<button class="btn sm mcb" data-mapcol aria-label="Color del mapa: ${MCN[v]}. Pulsad para cambiar">${ic('contrast')}</button>`}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-mapcol]'))return;ls.set('lon-mapcol',(mcGet()+1)%3);mcApply()});
 mcApply();
 
@@ -1944,7 +2031,7 @@ const RES=[
  {d:'Vie 1',t:'6:18',h:'Stansted Express → Stansted',i:'Llega 6:55. Ida de los 4: 47,45 £. Revisar horarios a mediados de diciembre.',s:'todo'},
  {d:'Vie 1',t:'9:05',h:'Vuelo Stansted → Zaragoza',i:'Llega 12:20.',s:'ok'}
 ];
-const RST={ok:['✓ Reservado','ok'],todo:['Pendiente','todo'],chk:['Comprobar','chk'],opt:['Opcional','opt']};
+const RST={ok:[ic('check','sm')+'Reservado','ok'],todo:['Pendiente','todo'],chk:['Comprobar','chk'],opt:['Opcional','opt']};
 function resHtml(){
  const n=RES.filter(r=>r.s==='todo'||r.s==='chk').length;
  let last='';
@@ -1999,7 +2086,7 @@ function play(k){
 function speak(){
  document.querySelectorAll('#ptxt span').forEach(s=>s.classList.toggle('on',+s.dataset.i===qi));
  const on=$('#ptxt span.on');if(on)on.scrollIntoView({block:'nearest'});
- if(qi>=q.length){$('#pstat').textContent='Terminado. Pulsa ▶ para repetir.';return}
+ if(qi>=q.length){$('#pstat').textContent='Terminado. Pulsa Audio para repetir.';return}
  const u=new SpeechSynthesisUtterance(q[qi]);u.lang='es-ES';const v=voice();if(v)u.voice=v;u.rate=slow?0.78:0.95;
  u.onend=()=>{if(cur!==u)return;qi++;speak()};
  u.onerror=()=>{};
