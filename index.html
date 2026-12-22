@@ -1137,7 +1137,7 @@ const LINES={el:['Elizabeth line','#6950a1'],vi:['Victoria line','#0098d4'],sx:[
 const DAYS=[
 {id:'28',d:'2026-12-28',tab:'Lun 28',name:'Lunes 28 · Llegada',sub:'Vuelo, Stansted Express y primera noche en el hotel',items:[
  {t:'16:05',p:'stn',v:'fly',h:'Vuelo Zaragoza → Stansted',x:'Llegada a las 17:15, hora de Londres. En Reino Unido es una hora menos que en España: el móvil cambia solo, el reloj de pulsera no.',tags:['ok:Comprado']},
- {t:'17:58',p:'stn',h:'Stansted Express → Tottenham Hale',x:'El tren sale de la estación que hay debajo de la terminal. El 28 solo circula entre Stansted y Tottenham Hale, justo lo que necesitamos. Billete solo hasta Tottenham Hale. Si os da tiempo, coged uno anterior.',tags:['todo:Billete por comprar','chk:Revisar horario']},
+ {t:'17:58',p:'stn',h:'Stansted Express → Tottenham Hale',x:'El tren sale de la estación que hay debajo de la terminal. Llega a las 18:30. El tren sigue hasta Liverpool Street: bajaos en Tottenham Hale. Billete solo hasta Tottenham Hale. Si os da tiempo, coged uno anterior.',tags:['todo:Billete por comprar']},
  {t:'18:35',p:'th',tr:[['sx','Tottenham Hale',0,'unos 37 min']],v:'sx',h:'Tottenham Hale',x:'Antes de salir de la estación, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal del metro el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'vic'},
  {t:'18:45',p:'th',tr:[['walk',4,'desde la estación']],v:'walk',go:'4 min a pie desde la estación.',h:'Check-in en el hotel',x:'Opción cómoda: cenar en el restaurante del hotel con el Meal Deal, que incluye el desayuno del 29 (las niñas desayunan gratis). Preguntad en recepción si el restaurante abre en Nochevieja y reservad mesa.',tags:['ok:Reservado','todo:Preguntar por la cena del 31']}
 ]},
@@ -1180,7 +1180,7 @@ const DAYS=[
  {t:'20:00',p:'th',tr:[['ga','Tottenham Hale',0,'desde Liverpool St, 15 min']],ln:'central:OXC victoria:TMH',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
 ]},
 {id:'1',d:'2027-01-01',tab:'Vie 1',name:'Viernes 1 · Vuelta a casa',sub:'Es festivo: el transporte va con horario especial',items:[
- {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno: preguntad en el check-in a qué hora abre el del hotel el día 1. Si abre a las 6:00–6:30, desayunad y coged el tren de las 06:33 (llega hacia las 07:08); si no, en el aeropuerto o algo comprado la víspera.',tags:['chk:Comprobar horario festivo','todo:Billete Stansted Express']},
+ {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno: preguntad en el check-in a qué hora abre el del hotel el día 1. Si abre a las 6:00–6:30, desayunad y coged el tren de las 06:33 (llega hacia las 07:08); si no, en el aeropuerto o algo comprado la víspera.',tags:['todo:Billete Stansted Express']},
  {t:'6:18',p:'th',tr:[['walk',4,'a la estación']],v:'walk',h:'Stansted Express',x:'Llega a Stansted a las 06:55. Si vais con tiempo, hay otro a las 05:48.'},
  {t:'6:55',p:'stn',tr:[['sx','Stansted',0,'unos 37 min']],v:'sx',h:'Aeropuerto de Stansted',x:'Solo maleta de cabina: directos al control de seguridad.',tags:['chk:Hora estimada']},
  {t:'9:05',p:'stn',h:'Vuelo Stansted → Zaragoza',x:'Llegada a las 12:20, hora española.',tags:['ok:Comprado']}
@@ -2028,7 +2028,7 @@ const RES=[
  {d:'Mar 29',t:'14:00',h:'Winter Wonderland',i:'Entrada 14:00–15:00, pista familiar 16:00–16:45 y 30 £ de atracciones. Pagado (88,50 £).',s:'ok'},
  {d:'Jue 31',t:'13:00',h:'Larch + subida al Sky Garden',i:'4 personas, hasta 14:30. Se paga allí, sin efectivo (unas 95 £ + servicio). Cancelación gratis hasta 24 h antes.',s:'ok'},
  {d:'Jue 31',t:'',h:'Avisar a Larch de la alergia',i:'Correo a restaurants@skygarden.london al menos 48 h antes.',s:'todo'},
- {d:'Vie 1',t:'6:18',h:'Stansted Express → Stansted',i:'Llega 6:55. Ida de los 4: 47,45 £. Revisar horarios a mediados de diciembre.',s:'todo'},
+ {d:'Vie 1',t:'6:18',h:'Stansted Express → Stansted',i:'Llega 6:55. Ida de los 4: 47,45 £.',s:'todo'},
  {d:'Vie 1',t:'9:05',h:'Vuelo Stansted → Zaragoza',i:'Llega 12:20.',s:'ok'}
 ];
 const RST={ok:[ic('check','sm')+'Reservado','ok'],todo:['Pendiente','todo'],chk:['Comprobar','chk'],opt:['Opcional','opt']};
