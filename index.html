@@ -1055,6 +1055,63 @@ svg.ic.sm{width:15px;height:15px;vertical-align:-2.5px;margin-right:3px}
 @media(max-width:480px){.it{grid-template-columns:3.4em minmax(0,1fr);gap:0 10px}.it .t{font-size:19px}.logo{width:46px;height:46px}}
 @media(prefers-reduced-motion:no-preference){.it.next .t{animation:blink 2.4s ease-in-out infinite}}
 @keyframes blink{50%{opacity:.55}}
+/* ===== 22 dic · tiempo (Open-Meteo) ===== */
+.wxday{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:0 0 6px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.wxday b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.wxday .wxic svg.ic{width:26px;height:26px;color:var(--pur)}
+.wxday span{display:inline-flex;align-items:center;gap:2px}
+.wxw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.wxa{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;color:#7a4a00;background:light-dark(#fff1d6,#3a2a0c)}
+.wxa.s3,.wxa.s4,.wxa.s5{color:light-dark(#a31d16,#ffb3ad);background:light-dark(#fde6e4,#3a1513)}
+.wxa svg.ic.sm{margin-right:1px}
+.wxst{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:12.5px;color:var(--mut)}
+.wxst>span{display:flex;flex-direction:column;line-height:1.3}
+.wxst em{font-style:normal;color:var(--warn);font-weight:700}
+.wxst.old>span{color:var(--warn);font-weight:700}
+.wxst .btn.sm{min-height:32px;padding:2px 10px;font-size:13px;box-shadow:none;flex:none}
+.wxit{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;width:100%;margin-top:8px;padding:5px 8px;border:0;border-radius:10px;background:var(--soft);text-align:left;font-size:13.5px;line-height:1.35;cursor:pointer;color:var(--ink)}
+.wxit .wxic svg.ic{width:22px;height:22px;color:var(--pur)}
+.wxit .wxt{flex:1 1 150px}
+.wxit .wxmap{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:700;color:var(--pur)}
+.wxit .wxmap svg.ic{width:15px;height:15px}
+.wxit:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.wxov{image-rendering:auto;pointer-events:none}
+.wxp{position:absolute;top:10px;left:8px;right:58px;z-index:1001;background:var(--bg);border-radius:14px;padding:8px;box-shadow:0 2px 12px rgba(0,0,0,.28);font-size:13px}
+.fig.full .wxp{top:calc(10px + env(safe-area-inset-top,0px))}
+.wxseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.wxseg .ib{flex-direction:row;justify-content:center;gap:4px;min-height:34px;font-size:12.5px;--xc:var(--pur)}
+.wxseg .ib svg.ic{width:16px;height:16px}
+.wxtl{display:flex;align-items:center;gap:6px;margin-top:6px}
+.wxtl .wxpl{flex:none;width:36px;min-height:34px;padding:0;justify-content:center;background:var(--pur);color:var(--bg);border:0;box-shadow:none}
+.wxtl .wxpl svg.ic{color:var(--bg)}
+.wxtl select{flex:none;font:inherit;font-size:13px;min-height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 4px}
+.wxtl input{flex:1;min-width:0;accent-color:#5b3f9e}
+.wxtl b{flex:none;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;width:44px;text-align:right}
+.wxlg{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--mut)}
+.wxlg i{height:8px;border-radius:4px}
+.wxlgn{grid-column:2;display:flex;justify-content:space-between}
+.wxp .wxst{margin:6px 0 0;font-size:11.5px}
+.wxp .wxst .btn.sm{min-height:28px;font-size:12px;padding:0 8px}
+.wxtl2{display:inline-block;font:800 13px/1 "Hanken Grotesk",sans-serif;color:#17131f;background:rgba(255,255,255,.85);border-radius:6px;padding:3px 5px}
+.wxar{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 1.5px #fff)}
+.wxar svg{width:20px;height:20px;fill:none;stroke:#17131f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wxar small{font:800 10.5px/1 "Hanken Grotesk",sans-serif;color:#17131f;background:rgba(255,255,255,.85);border-radius:4px;padding:1px 3px}
+
+.mctl .wxb[aria-pressed=true]{background:var(--pur);color:var(--bg)}
+.wxbt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:6px}
+.wxbt .wxlg{margin-top:0}
+.wxmini{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.25;color:var(--mut);text-align:right}
+.wxmini.old{color:var(--warn);font-weight:700}
+.wxmini a{color:var(--mut)}
+.wxmini .btn.sm{width:32px;min-height:32px;padding:0;justify-content:center;box-shadow:none}
+
+.wxday{flex-wrap:nowrap;white-space:nowrap;gap:12px;overflow:hidden}
+.wxit{flex-wrap:nowrap;gap:8px;white-space:nowrap}
+.wxit .wxt{flex:1 1 auto;display:flex;gap:10px;align-items:center;overflow:hidden}
+.wxit .wxt small{font-size:12px;color:var(--mut);margin-left:4px}
+.wxit .wxt span{display:inline-flex;align-items:center}
+.wxwi{margin:4px 0 0}
+
 </style>
 
 <header class="top">
@@ -1267,6 +1324,7 @@ function route(){
  if(!h){const t=todayId();h=t?'dia-'+t:'dia-28'}
  tabs(h);
  if(h!=='metro')stopMetro();
+ if(h!=='explorar')wxPlay(false);
  if(!(history.state&&history.state.sheet))showSheet(null);
  if(h!=='explorar'&&h!=='sitios'&&xmap){xmap.remove();xmap=null}
  if(h==='explorar')return renderExplore();
@@ -1283,6 +1341,7 @@ function renderDay(d){
  const nums=numbered(d);const ni=nowInfo();
  const usedLines=[...new Set(d.items.map(i=>i.v).filter(v=>v&&v!=='fly'))];
  $('#view').innerHTML=`<div class="dayhd"><div><h2>${esc(d.name)}</h2><p>${esc(d.sub)}</p></div></div>
+ <div id="wxday"></div>
  <div class="fig" id="fig"></div>
  <div class="legend">${usedLines.map(v=>`<span><i class="${v==='walk'?'w':''}" style="background:${LINES[v][1]}"></i>${LINES[v][0]}</span>`).join('')}<span>Metro: trazado orientativo · A pie: ruta por calles</span></div>
  <p id="mapmsg" hidden></p>
@@ -1294,6 +1353,7 @@ function renderDay(d){
    <div class="hd" style="margin-top:${it.go&&!it.tr?'10px':'0'}"><span class="n">${nums[i]}</span><h3>${esc(it.h)}</h3></div>
    ${it.x?`<p>${esc(it.x)}</p>`:''}
    ${it.tags?`<div class="tags">${it.tags.map(tagHtml).join('')}</div>`:''}
+   <div data-wxi="${i}"></div>
    <div class="acts one">
     ${it.a?`<button class="btn au" data-a="${it.a}">${ic('head')}Audio</button>`:''}${SITE[it.p]?`<button class="btn" data-xs="${it.p}">${ic('info')}Info</button>`:''}
     <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${pl[0]},${pl[1]}&travelmode=transit" target="_blank" rel="noopener">${ic('nav')}Ruta</a>
@@ -1301,7 +1361,7 @@ function renderDay(d){
    </div>
   </div></li>`}).join('')}</ol>
  ${d.extra?`<div class="note">${d.extra}</div>`:''}`;
- drawMap(d,nums);
+ drawMap(d,nums);wxPaint();
 }
 
 /* ---------- Mapa ---------- */
@@ -1414,7 +1474,8 @@ function renderInfo(){
   <li>El mapa de calles necesita datos; las zonas y rutas a pie que ya hayáis visto quedan guardadas.</li><li>"Mi ubicación" pide permiso la primera vez y marca un punto azul.</li>
   <li>"Metro cerca" necesita datos: muestra los próximos trenes en directo de las estaciones cercanas (radio de 250 m a 5 km; 1 km por defecto).</li>
   <li>"Cómo llegar" abre Google Maps con la ruta en transporte público.</li>
-  <li>Lo que marcáis como hecho se guarda solo en vuestro móvil.</li></ul></div>
+  <li>Lo que marcáis como hecho se guarda solo en vuestro móvil.</li>
+  <li>El tiempo (previsión de <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>) se actualiza al abrir la app si tiene más de 1 hora, cada hora con la app abierta y con el botón Actualizar. Sin conexión se ve la última guardada, con su hora. Es una previsión, no un radar: a más de 5 o 6 días vista es solo orientativa.</li></ul></div>
  </div></section>`;
  tickNow();
 }
@@ -1728,6 +1789,22 @@ function moveTrains(){
 
 /* ---------- Iconos de línea (un solo estilo en toda la app) ---------- */
 const IC={
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+csun:'<path d="M8.5 3.5v1.5M3.5 8.5H5M5 5l1 1M12 5l-1 1"/><path d="M5.6 11.3A3.5 3.5 0 1 1 11.8 8"/><path d="M8 20h9.5a3.5 3.5 0 0 0 0-7h-.3A5 5 0 0 0 7.6 14 3 3 0 0 0 8 20z"/>',
+cmoon:'<path d="M11.5 7.8A4 4 0 0 1 6.2 3.5a4.5 4.5 0 0 0-.6 7.3"/><path d="M8 20h9.5a3.5 3.5 0 0 0 0-7h-.3A5 5 0 0 0 7.6 14 3 3 0 0 0 8 20z"/>',
+cloud:'<path d="M7 19h10.5a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 19z"/>',
+fog:'<path d="M6 10.5a6 6 0 0 1 11.6-1.3A3.5 3.5 0 0 1 18 16H6.5"/><path d="M3 13.5h8M5 19.5h14M8 16h3"/>',
+rain:'<path d="M7 15h10.5a3.8 3.8 0 0 0 .3-7.6 6 6 0 0 0-11.5 1.6A3.1 3.1 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+snow:'<path d="M7 14h10.5a3.8 3.8 0 0 0 .3-7.6 6 6 0 0 0-11.5 1.6A3.1 3.1 0 0 0 7 14z"/><path d="M8 17.5v.1M12 19.5v.1M16 17.5v.1M10 21v.1M14 21v.1"/>',
+storm:'<path d="M7 14h10.5a3.8 3.8 0 0 0 .3-7.6 6 6 0 0 0-11.5 1.6A3.1 3.1 0 0 0 7 14z"/><path d="M12.5 14l-2 3.5h3l-2 3.5"/>',
+wind:'<path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h7"/>',
+drop:'<path d="M12 3.5s-6 6.5-6 10.5a6 6 0 0 0 12 0c0-4-6-10.5-6-10.5z"/>',
+therm:'<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+pause:'<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/>',
+refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',
+map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/>',
 head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
 nav:'<path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5z"/>',
@@ -1860,6 +1937,7 @@ function renderExplore(){
  <p class="small" style="margin-top:18px">Las estrellas son el interés para vuestra familia. Precios y horarios: cada ficha dice de dónde salen y cuándo se miraron; confirmadlos antes de ir. Datos del metro: Powered by TfL Open Data.</p></section>`;
  bindChips(fit=>xrefresh(fit));
  xdrawMap();xrefresh(true);
+ if(wxm.focus){xmap.setView(wxm.focus,13);wxm.focus=null;scrollTo(0,0)}
  if(meLL)xdrawMe();
  try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')xlocate(false)}).catch(()=>{})}catch(e){}
 }
@@ -1878,7 +1956,7 @@ function xmsg(t){const m=$('#xmsg');if(m){m.textContent=t;m.hidden=!t}}
 function xdrawMap(){
  const fig=$('#xfig');
  if(!window.L){fig.innerHTML='<p class="small" style="padding:16px">No se pudo cargar el mapa.</p>';return}
- fig.innerHTML='<div id="xmap"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button>'+mcBtn()+'</div><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">'+ic('filter')+'Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">'+ic('all')+'Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">'+ic('loc')+'Yo</button><button class="btn sm" id="xbhot" title="Hotel">'+ic('bed')+'Hotel</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">'+ic('metro')+'Metro</button></div><div class="xfp" id="xfp" hidden></div>';
+ fig.innerHTML='<div id="xmap"></div><div class="mctl"><button class="btn sm fsb" data-full aria-label="Pantalla completa">'+ic('full')+'</button>'+mcBtn()+'<button class="btn sm wxb" id="xbwx" aria-pressed="'+wxm.on+'" aria-label="Tiempo: lluvia, viento y temperatura hora a hora">'+ic('cloud')+'</button></div><div class="mapbtns"><button class="btn sm" id="xbfil" aria-expanded="false">'+ic('filter')+'Filtros<span id="xfn"></span></button><button class="btn sm" id="xball" title="Ver todos los sitios">'+ic('all')+'Todo</button><button class="btn sm" id="xbme" title="Mi ubicación">'+ic('loc')+'Yo</button><button class="btn sm" id="xbhot" title="Hotel">'+ic('bed')+'Hotel</button><button class="btn sm" id="xbmet" aria-pressed="'+ex.all+'" title="Toda la red de metro">'+ic('metro')+'Metro</button></div><div class="wxp" id="wxp" hidden></div><div class="xfp" id="xfp" hidden></div>';
  xmap=L.map('xmap',{zoomSnap:.5,tap:true});fig._map=xmap;
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'gtiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · TfL Open Data'}).addTo(xmap);
  ['lines','st','sites','me'].forEach(k=>xly[k]=L.layerGroup().addTo(xmap));
@@ -1889,7 +1967,7 @@ function xdrawMap(){
  $('#xbhot').onclick=()=>xmap.setView(HOTEL.ll,15);
  $('#xbmet').onclick=e=>{ex.all=!ex.all;e.currentTarget.setAttribute('aria-pressed',ex.all);xmetro()};
  $('#xbfil').onclick=e=>{const f=$('#xfp');f.hidden=!f.hidden;e.currentTarget.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)xfpDraw()};
- xmetro();
+ xmetro();wxMapInit();
 }
 /* Filtros dentro del mapa (multiselección), sincronizados con la fila de iconos */
 function xfpDraw(){const f=$('#xfp');if(!f)return;
@@ -2039,6 +2117,166 @@ function resHtml(){
   return hd+`<div class="rrow"><span class="rt">${r.t||'—'}</span><div class="rb"><b>${esc(r.h)}</b><small>${esc(r.i)}</small></div><span class="rs ${RST[r.s][1]}">${RST[r.s][0]}</span></div>`}).join('')}</div>`;
 }
 
+/* ---------- Tiempo (Open-Meteo, gratis y sin clave; CC BY 4.0) ----------
+   Una sola petición: rejilla de 8×7 puntos sobre Londres + Stansted, hora a hora del 28 dic al 1 ene.
+   La agenda usa el punto de la rejilla más cercano a cada parada; el mapa pinta la rejilla interpolada.
+   Se guarda en localStorage ('lon-wx') y se actualiza al abrir la app si tiene más de 1 h, cada hora con la app abierta y con el botón. */
+const WXG={la0:51.39,dla:.04,nr:7,lo0:-.33,dlo:.06,nc:8,ex:[[51.886,0.239]]};
+const WXK={T:'temperature_2m',A:'apparent_temperature',P:'precipitation_probability',R:'precipitation',S:'snowfall',C:'weather_code',V:'visibility',G:'wind_gusts_10m',D:'wind_direction_10m'};
+const WX0='2026-12-28',WX1='2027-01-01';
+let wx=ls.get('lon-wx'),wxBusy=false,wxErr='';
+if(wx&&(wx.v!==1||wx.h0!==WX0))wx=null;
+function wxPts(){const p=[];for(let r=0;r<WXG.nr;r++)for(let c=0;c<WXG.nc;c++)p.push([+(WXG.la0+r*WXG.dla).toFixed(3),+(WXG.lo0+c*WXG.dlo).toFixed(3)]);return p.concat(WXG.ex)}
+function wxLoc(ll){if(hav(ll,WXG.ex[0])<15000)return WXG.nr*WXG.nc;const r=Math.max(0,Math.min(WXG.nr-1,Math.round((ll[0]-WXG.la0)/WXG.dla))),c=Math.max(0,Math.min(WXG.nc-1,Math.round((ll[1]-WXG.lo0)/WXG.dlo)));return r*WXG.nc+c}
+function ldnNow(){const f={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>f[x.type]=x.value);return{d:f.year+'-'+f.month+'-'+f.day,h:+f.hour}}
+const dOff=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i===1?x-1:+x)))/864e5);
+const addDays=(d,n)=>{const t=new Date(Date.UTC(...d.split('-').map((x,i)=>i===1?x-1:+x))+n*864e5);return t.toISOString().slice(0,10)};
+function wxIdx(d,t){const[h,m]=t.split(':').map(Number);return dOff(WX0,d)*24+Math.round(h+m/60)}
+function wxNowIdx(){const n=ldnNow();return dOff(WX0,n.d)*24+n.h}
+function wxGet(k,loc,i){if(!wx||i<0||i>=wx.n)return null;const v=wx.d[k][loc][i];return v==null?null:v}
+async function wxFetch(force){
+ if(wxBusy)return;const today=ldnNow().d;
+ let end=addDays(today,15);if(end>WX1)end=WX1;
+ if(end<WX0){wxErr='La previsión llega como mucho a 16 días: aparecerá a partir del 13 de diciembre.';wxPaint();return}
+ if(!force&&wx&&today>WX1)return;
+ wxBusy=true;wxPaint();
+ const pts=wxPts();
+ const url='https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&hourly='+Object.values(WXK).join(',')+'&timezone=Europe%2FLondon&start_date='+WX0+'&end_date='+end;
+ try{
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
+  const r=await fetch(url,{signal:ctl.signal});clearTimeout(tm);
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||!j||j.error){wxErr=r.status===429||(j&&/limit/i.test(j.reason||''))?'El servicio del tiempo ha llegado a su límite de hoy: se ve la última previsión guardada.':'No se ha podido actualizar el tiempo.';throw 0}
+  const a=Array.isArray(j)?j:[j];
+  const d={};Object.keys(WXK).forEach(k=>d[k]=a.map(x=>x.hourly[WXK[k]].map(v=>v==null?null:(k==='V'?Math.round(v):+(+v).toFixed(1)))));
+  wx={v:1,h0:WX0,n:a[0].hourly.time.length,t:Date.now(),d};wxErr='';
+  ls.set('lon-wx',wx);WXIMG.clear();
+ }catch(e){if(!wxErr)wxErr=navigator.onLine===false?'Sin conexión: se ve la última previsión guardada.':'No se ha podido actualizar el tiempo.'}
+ wxBusy=false;wxPaint();if(wxm.on&&xmap)wxDraw();
+}
+function wxMaybe(){if(document.visibilityState==='hidden')return;if(!wx||Date.now()-wx.t>=36e5)wxFetch(false)}
+/* Códigos WMO → icono y texto */
+function wxCode(c,i){const h=((i%24)+24)%24,night=h<8||h>=16;
+ if(c==null)return['cloud',''];
+ if(c>=95)return['storm','Tormenta'];
+ if(c===85||c===86)return['snow','Chubascos de nieve'];
+ if(c>=71&&c<=77)return['snow','Nieve'];
+ if(c===82)return['rain','Chubascos fuertes'];
+ if(c>=80)return['rain','Chubascos'];
+ if(c===65||c===67)return['rain','Lluvia fuerte'];
+ if(c>=61)return['rain','Lluvia'];
+ if(c>=51)return['rain','Llovizna'];
+ if(c===45||c===48)return['fog','Niebla'];
+ if(c===3)return['cloud','Nublado'];
+ if(c>=1)return[night?'cmoon':'csun','Poco nuboso'];
+ return[night?'moon':'sun','Despejado']}
+/* Avisos por hora: solo lo que molesta de verdad */
+function wxWarn(loc,i){
+ const R=wxGet('R',loc,i),P=wxGet('P',loc,i),G=wxGet('G',loc,i),A=wxGet('A',loc,i),S=wxGet('S',loc,i),V=wxGet('V',loc,i),C=wxGet('C',loc,i);const w=[];
+ if(C!=null&&C>=95)w.push([5,'Tormenta','storm']);
+ if(S!=null&&S>=.2)w.push([4,'Nieve','snow']);
+ if(R!=null&&R>=4)w.push([4,'Lluvia fuerte','rain']);else if(R!=null&&R>=1&&(P==null||P>=50))w.push([2,'Lluvia','rain']);
+ if(G!=null&&G>=70)w.push([4,'Rachas muy fuertes','wind']);else if(G!=null&&G>=50)w.push([3,'Viento fuerte','wind']);
+ if(A!=null&&A<=-3)w.push([2,'Mucho frío','therm']);
+ if(V!=null&&V<1000)w.push([2,'Niebla','fog']);
+ return w}
+const n0=v=>Math.round(v);
+function wxStamp(){if(!wx)return'';const t=new Date(wx.t),n=new Date();const hm=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+ const y=new Date(n);y.setDate(n.getDate()-1);const same=(a,b)=>a.toDateString()===b.toDateString();
+ const dd=same(t,n)?'hoy':same(t,y)?'ayer':['dom','lun','mar','mié','jue','vie','sáb'][t.getDay()]+' '+t.getDate();
+ return'Actualizado '+dd+' a las '+hm}
+function wxOld(){return wx&&Date.now()-wx.t>6*36e5}
+function wxBar(){return`<div class="wxst ${wxOld()?'old':''}"><span>${wxBusy?'Actualizando el tiempo…':wx?esc(wxStamp())+(wxOld()?' · puede estar antigua':''):'Sin previsión todavía'}${wxErr?`<em>${esc(wxErr)}</em>`:''}</span><button class="btn sm" data-wxup ${wxBusy?'disabled':''}>${ic('refresh')}Actualizar</button></div>`}
+function wxMini(){const t=wx?new Date(wx.t):null;return`<div class="wxmini ${wxOld()||wxErr?'old':''}" title="${esc(wxErr||wxStamp())}"><span>${wxBusy?'…':t?(wxStamp().replace('Actualizado ','').replace(' a las',''))+'<br>':'Sin datos<br>'}<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></span><button class="btn sm" data-wxup aria-label="Actualizar el tiempo" ${wxBusy?'disabled':''}>${ic('refresh')}</button></div>`}
+/* Horas de un día de la agenda, con el lugar donde estaréis a cada hora */
+function wxSpan(d){const its=d.items.map(it=>({i:wxIdx(d.d,it.t),loc:wxLoc(P[it.p])}));const r=[];
+ for(let i=its[0].i;i<=its[its.length-1].i;i++){let loc=its[0].loc;its.forEach(x=>{if(x.i<=i)loc=x.loc});r.push([loc,i])}return r}
+function wxDayHtml(d){
+ if(!wx)return wxBar();
+ const sp=wxSpan(d).filter(([l,i])=>i<wx.n);if(!sp.length)return`<div class="wxday"><span class="small">La previsión de este día aún no está disponible (llega a 16 días).</span></div>`+wxBar();
+ let T=[],P=0,G=0,R=0;const codes={};sp.forEach(([l,i])=>{const t=wxGet('T',l,i);if(t!=null)T.push(t);P=Math.max(P,wxGet('P',l,i)||0);G=Math.max(G,wxGet('G',l,i)||0);R+=wxGet('R',l,i)||0;const c=wxGet('C',l,i);if(c!=null)codes[c]=(codes[c]||0)+1});
+ const top=Object.keys(codes).map(Number).sort((a,b)=>(b>=51)-(a>=51)||codes[b]-codes[a])[0];const[ik,txt]=wxCode(top,12);
+ /* avisos agrupados en franjas: "Lluvia de 13 a 15 h" */
+ const fr=[];sp.forEach(([l,i])=>wxWarn(l,i).forEach(w=>{const f=fr.find(x=>x.t===w[1]&&x.b===i-1);if(f){f.b=i}else fr.push({t:w[1],ik:w[2],s:w[0],a:i,b:i})}));
+ const hh=i=>((i%24)+24)%24;
+ return`<div class="wxday" title="${esc(txt)}"><span class="wxic" aria-label="${esc(txt)}">${ic(ik)}</span><b>${T.length?n0(Math.max(...T))+'° / '+n0(Math.min(...T))+'°':''}</b><span>${ic('drop','sm')}${n0(P)}%${R>=.5?' · '+R.toFixed(1).replace('.',',')+' mm':''}</span><span>${ic('wind','sm')}${n0(G)} km/h</span></div>
+ ${fr.length?`<div class="wxw">${fr.sort((a,b)=>b.s-a.s||a.a-b.a).slice(0,4).map(f=>`<span class="wxa s${f.s}">${ic(f.ik,'sm')}${esc(f.t)} ${f.a===f.b?'a las '+hh(f.a)+' h':'de '+hh(f.a)+' a '+hh(f.b+1)+' h'}</span>`).join('')}</div>`:''}${wxBar()}`}
+function wxItemHtml(d,it){
+ if(!wx)return'';const i=wxIdx(d.d,it.t),loc=wxLoc(P[it.p]);const T=wxGet('T',loc,i);if(T==null)return'';
+ const A=wxGet('A',loc,i),Pp=wxGet('P',loc,i),R=wxGet('R',loc,i),G=wxGet('G',loc,i);const[ik,txt]=wxCode(wxGet('C',loc,i),i);
+ const bits=[`<b>${n0(T)}°</b>${A!=null&&Math.abs(A-T)>=2?' <small>sens. '+n0(A)+'°</small>':''}`,`${ic('drop','sm')}${n0(Pp||0)}%`,`${ic('wind','sm')}${n0(G||0)} km/h`];
+ const w=wxWarn(loc,i).sort((a,b)=>b[0]-a[0]);
+ return`<button class="wxit" data-wxgo="${i}" data-wxp="${it.p}" title="${esc(txt)}. Ver en el mapa del tiempo" aria-label="${esc(txt)}. Ver en el mapa del tiempo"><span class="wxic">${ic(ik)}</span><span class="wxt">${bits.map(b=>`<span>${b}</span>`).join('')}</span><span class="wxmap">${ic('map')}</span></button>${w.length?`<div class="wxw wxwi">${w.slice(0,2).map(x=>`<span class="wxa s${x[0]}">${ic(x[2],'sm')}${esc(x[1])}</span>`).join('')}</div>`:''}`}
+function wxPaint(){
+ const h=location.hash.slice(1)||'';const d=DAYS.find(x=>'dia-'+x.id===h)||(!h.startsWith('dia-')&&!['explorar','sitios','metro','info','audioguias'].includes(h)?DAYS.find(x=>x.id===(todayId()||'28')):null);
+ const el=$('#wxday');if(el&&d)el.innerHTML=wxDayHtml(d);
+ if(d)document.querySelectorAll('[data-wxi]').forEach(x=>{x.innerHTML=wxItemHtml(d,d.items[+x.dataset.wxi])});
+ const pb=$('#wxpst');if(pb)pb.innerHTML=wxMini();
+}
+/* ---- Capa del tiempo en el mapa de Explorar ---- */
+let wxm=Object.assign({on:false,ly:'R'},ls.get('lon-wxm')||{});wxm.i=null;wxm.play=null;wxm.focus=null;
+let wxOv=null,wxLab=null;const WXIMG=new Map();
+const WXR={
+ R:{n:'Lluvia',u:'mm/h',s:[[.05,[120,190,255,0]],[.2,[110,180,255,.5]],[1,[40,120,235,.62]],[3,[25,60,200,.72]],[6,[125,45,195,.78]],[12,[205,30,160,.82]]],lg:['0,2','1','3','6','12+']},
+ G:{n:'Viento',u:'rachas km/h',s:[[10,[70,180,110,.22]],[30,[150,205,70,.38]],[45,[245,205,40,.5]],[60,[245,125,30,.6]],[75,[220,40,40,.68]]],lg:['10','30','45','60','75+']},
+ T:{n:'Temp',u:'°C',s:[[-5,[45,70,205,.55]],[0,[95,160,235,.48]],[5,[175,215,205,.42]],[10,[250,200,90,.48]],[15,[245,130,40,.55]]],lg:['-5','0','5','10','15']}};
+function wxCol(s,v){if(v<=s[0][0])return s[0][1];for(let k=1;k<s.length;k++){if(v<=s[k][0]){const[a,ca]=s[k-1],[b,cb]=s[k];const f=(v-a)/(b-a);return ca.map((x,j)=>x+(cb[j]-x)*f)}}return s[s.length-1][1]}
+function wxImg(ly,i){const key=ly+i;if(WXIMG.has(key))return WXIMG.get(key);
+ const S=24,W=(WXG.nc-1)*S+1,H=(WXG.nr-1)*S+1;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');const im=cx.createImageData(W,H);
+ const g=(r,c)=>{const v=wxGet(ly,r*WXG.nc+c,i);return v==null?0:v};const sc=WXR[ly].s;
+ for(let y=0;y<H;y++){const fr=(H-1-y)/S,r0=Math.min(WXG.nr-2,Math.floor(fr)),ty=fr-r0;
+  for(let x=0;x<W;x++){const fc=x/S,c0=Math.min(WXG.nc-2,Math.floor(fc)),tx=fc-c0;
+   const v=(g(r0,c0)*(1-tx)+g(r0,c0+1)*tx)*(1-ty)+(g(r0+1,c0)*(1-tx)+g(r0+1,c0+1)*tx)*ty;
+   const col=wxCol(sc,v),p=(y*W+x)*4;im.data[p]=col[0];im.data[p+1]=col[1];im.data[p+2]=col[2];im.data[p+3]=Math.round(col[3]*255)}}
+ cx.putImageData(im,0,0);const u=cv.toDataURL();WXIMG.set(key,u);return u}
+function wxBounds(){return[[WXG.la0,WXG.lo0],[WXG.la0+(WXG.nr-1)*WXG.dla,WXG.lo0+(WXG.nc-1)*WXG.dlo]]}
+const WXD=['Lun 28','Mar 29','Mié 30','Jue 31','Vie 1'];
+function wxDef(){const n=wxNowIdx();if(wx&&n>=0&&n<wx.n)return n;return wx&&34<wx.n?34:0}
+function wxPanel(){const p=$('#wxp');if(!p)return;
+ if(wxm.i==null)wxm.i=wxDef();const nd=wx?Math.ceil(wx.n/24):5;
+ p.innerHTML=`<div class="wxseg" role="group" aria-label="Capa del tiempo">${[['R','rain','Lluvia'],['G','wind','Viento'],['T','therm','Temp']].map(([k,i,t])=>`<button class="ib" data-wxly="${k}" aria-pressed="${wxm.ly===k}">${ic(i)}${t}</button>`).join('')}</div>
+ <div class="wxtl"><button class="btn sm wxpl" id="wxplay" aria-label="Reproducir hora a hora">${ic(wxm.play?'pause':'play')}</button><select id="wxdsel" aria-label="Día">${WXD.slice(0,nd).map((t,k)=>`<option value="${k}" ${Math.floor(wxm.i/24)===k?'selected':''}>${t}</option>`).join('')}</select><input type="range" id="wxh" min="0" max="23" step="1" value="${wxm.i%24}" aria-label="Hora"><b id="wxhl"></b></div>
+ <div class="wxbt"><div class="wxlg"><span>${WXR[wxm.ly].u}</span><i style="background:linear-gradient(90deg,${WXR[wxm.ly].s.map(s=>`rgba(${s[1].slice(0,3).map(Math.round).join(',')},${Math.max(.35,s[1][3])})`).join(',')})"></i><span class="wxlgn">${WXR[wxm.ly].lg.map(x=>`<small>${x}</small>`).join('')}</span></div>
+ <div id="wxpst">${wxMini()}</div></div>`;
+ p.querySelectorAll('[data-wxly]').forEach(b=>b.onclick=()=>{wxm.ly=b.dataset.wxly;wxSave();wxPanel();wxDraw()});
+ $('#wxplay').onclick=()=>wxPlay(!wxm.play);
+ $('#wxdsel').onchange=e=>{wxSet(+e.target.value*24+(wxm.i%24))};
+ $('#wxh').oninput=e=>{wxPlay(false);wxSet(Math.floor(wxm.i/24)*24+ +e.target.value)};
+ wxLabel()}
+function wxSave(){ls.set('lon-wxm',{on:wxm.on,ly:wxm.ly})}
+function wxLabel(){const l=$('#wxhl');if(l)l.textContent=String(wxm.i%24).padStart(2,'0')+':00';const s=$('#wxdsel');if(s)s.value=Math.floor(wxm.i/24);const h=$('#wxh');if(h)h.value=wxm.i%24}
+function wxSet(i){if(!wx)return;wxm.i=Math.max(0,Math.min(wx.n-1,i));wxLabel();wxDraw()}
+function wxPlay(on){if(wxm.play){clearInterval(wxm.play);wxm.play=null}
+ if(on&&wx){if(wxm.i>=wx.n-1)wxm.i=0;wxm.play=setInterval(()=>{if(!xmap||!wx||wxm.i>=wx.n-1){wxPlay(false);return}wxSet(wxm.i+1)},800)}
+ const b=$('#wxplay');if(b){b.innerHTML=ic(wxm.play?'pause':'play');b.setAttribute('aria-label',wxm.play?'Pausa':'Reproducir hora a hora')}}
+function wxDraw(){
+ if(!xmap)return;if(!wxm.on||!wx){if(wxOv){wxOv.remove();wxOv=null}if(wxLab){wxLab.remove();wxLab=null}return}
+ if(wxm.i==null)wxm.i=wxDef();if(wxm.i>=wx.n)wxm.i=wx.n-1;
+ const u=wxImg(wxm.ly,wxm.i);
+ if(wxOv)wxOv.setUrl(u);else{wxOv=L.imageOverlay(u,wxBounds(),{interactive:false,className:'wxov'}).addTo(xmap);wxOv.bringToBack()}
+ if(!wxLab)wxLab=L.layerGroup().addTo(xmap);wxLab.clearLayers();
+ if(wxm.ly==='R')return;
+ for(let r=0;r<WXG.nr;r++)for(let c=0;c<WXG.nc;c++){const loc=r*WXG.nc+c;const ll=[WXG.la0+r*WXG.dla,WXG.lo0+c*WXG.dlo];
+  if(wxm.ly==='T'){if((r+c)%2)continue;const t=wxGet('T',loc,wxm.i);if(t==null)continue;
+   L.marker(ll,{icon:L.divIcon({className:'',html:`<span class="wxtl2">${n0(t)}°</span>`,iconSize:[34,20],iconAnchor:[17,10]}),interactive:false,keyboard:false}).addTo(wxLab)}
+  else{const g=wxGet('G',loc,wxm.i),dd=wxGet('D',loc,wxm.i);if(g==null||dd==null)continue;
+   L.marker(ll,{icon:L.divIcon({className:'',html:`<span class="wxar"><svg viewBox="0 0 24 24" style="transform:rotate(${dd+180}deg)"><path d="M12 3v16M6 13l6 7 6-7"/></svg><small>${n0(g)}</small></span>`,iconSize:[30,34],iconAnchor:[15,17]}),interactive:false,keyboard:false}).addTo(wxLab)}}
+}
+function wxMapOn(on){
+ wxm.on=on;wxSave();const b=$('#xbwx');if(b)b.setAttribute('aria-pressed',on);
+ const p=$('#wxp');if(p)p.hidden=!on;
+ if(on){wxPanel();if(!wx)wxFetch(true)}else wxPlay(false);
+ wxDraw();
+}
+function wxMapInit(){wxOv=null;wxLab=null;const b=$('#xbwx');if(b)b.onclick=()=>wxMapOn(!wxm.on);if(wxm.on)wxMapOn(true)}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-wxup]')){wxFetch(true);return}
+ const g=e.target.closest('[data-wxgo]');if(g){wxm.on=true;wxSave();wxm.i=+g.dataset.wxgo;const p=P[g.dataset.wxp];wxm.focus=p?[p[0],p[1]]:null;location.hash='#explorar';return}
+});
+document.addEventListener('visibilitychange',wxMaybe);
+window.addEventListener('online',wxMaybe);
+setInterval(wxMaybe,5*6e4);
+
 /* ---------- Lectura en voz alta ---------- */
 const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
 /* Voces: getVoices() puede llegar vacío y rellenarse después (voiceschanged).
@@ -2103,6 +2341,7 @@ document.addEventListener('click',e=>{
 
 function tickNow(){const el=$('#now');if(!el)return;const n=nowInfo();el.innerHTML=`<b>${esc(n.title)}</b><span>${esc(n.txt)}</span><small>28 de diciembre – 1 de enero · base en Tottenham Hale</small>`}
 tickNow();setInterval(tickNow,60000);
+setTimeout(wxMaybe,300);
 window.addEventListener('hashchange',route);
 route();
 
