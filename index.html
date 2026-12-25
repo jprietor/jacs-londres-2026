@@ -1459,7 +1459,7 @@ function renderDay(d){
 const THAMES=[[-0.20,51.466],[-0.186,51.474],[-0.175,51.481],[-0.16,51.4835],[-0.145,51.4845],[-0.13,51.4865],[-0.1225,51.494],[-0.1215,51.5015],[-0.1185,51.5075],[-0.112,51.5097],[-0.104,51.5095],[-0.096,51.5085],[-0.087,51.5078],[-0.0755,51.5053],[-0.063,51.5045],[-0.05,51.5065],[-0.036,51.5085],[-0.026,51.503],[-0.016,51.491],[-0.004,51.489],[0.004,51.499],[0.01,51.507],[0.03,51.5085],[0.06,51.505],[0.1,51.504],[0.15,51.49]];
 let map=null,meLayer=null,meLL=null,meAcc=0,watchId=null,dayBounds=null,routeFail=false;
 const rcache=ls.get('lon-routes')||{};
-function stops(d,nums){const s=[];d.items.forEach((it,i)=>{const last=s[s.length-1];if(last&&last.n===nums[i])return;s.push({n:nums[i],k:it.p,v:it.v,w:it.w,opt:it.opt,t:it.t,h:it.h,ll:P[it.p],again:s.some(x=>x.n===nums[i])})});return s}
+function stops(d,nums){const s=[];d.items.forEach((it,i)=>{const last=s[s.length-1];if(last&&last.n===nums[i])return;s.push({n:nums[i],k:it.p,v:it.v,ln:it.ln,w:it.w,opt:it.opt,t:it.t,h:it.h,ll:P[it.p],again:s.some(x=>x.n===nums[i])})});return s}
 function mapMsg(t){const m=$('#mapmsg');if(m){m.textContent=t;m.hidden=!t}}
 async function walkRoute(a,b,w){
  const pts=[a,...(w||[]),b];
@@ -1492,6 +1492,21 @@ function startLocate(center){
   {enableHighAccuracy:true,maximumAge:15000,timeout:30000});
  }catch(e){clearTimeout(tm);mapMsg('No se pudo pedir la ubicación aquí.')}
 }
+/* Recorrido en metro de un tramo 'linea:EST linea:EST': sube en la estación de la línea más cercana al punto de partida
+   (o donde bajó el tramo anterior) y sigue el orden de estaciones de TfL hasta la de bajada. */
+async function metroPath(from,ln){
+ const out=[];let cur=null;
+ for(const part of ln.split(' ').filter(Boolean)){
+  const [l,code]=part.split(':');const to='940GZZLU'+code;
+  const sq=await loadSeq(l);if(!sq||!sq.st||!sq.st[to])return null;
+  if(!cur||!sq.st[cur]){let best=null,bd=1e9;Object.entries(sq.st).forEach(([id,c])=>{const d=(c[0]-from[0])**2+((c[1]-from[1])*.62)**2;if(d<bd){bd=d;best=id}});cur=best}
+  let path=null;
+  for(const r of[...(sq.inbound||[]),...(sq.outbound||[])]){const i=r.indexOf(cur),j=r.indexOf(to);if(i>=0&&j>=0&&i<j){const sl=r.slice(i,j+1);if(!path||sl.length<path.length)path=sl}}
+  if(!path)return null;
+  out.push({l,c:path.map(id=>sq.st[id]).filter(Boolean).map(c=>[c[0],c[1]])});cur=to;
+ }
+ return out;
+}
 function drawMap(d,nums){
  if(map){map.remove();map=null;meLayer=null}
  const fig=$('#fig');
@@ -1518,6 +1533,9 @@ function drawMap(d,nums){
      L.polyline(r.c,{className:'walkc',weight:8,interactive:false}).addTo(map);
      L.polyline(r.c,{className:'walk',weight:4.5}).bindTooltip('A pie: '+(r.m<1000?r.m+' m':(r.m/1000).toFixed(1).replace('.',',')+' km')+' · unos '+Math.max(1,Math.round(r.m/70))+' min',{sticky:true}).addTo(map);
     });
+   }else if(s.ln){
+    /* Tramo en metro: se dibuja por las estaciones de la línea (no en línea recta). Si no hay datos de TfL, no se dibuja. */
+    const m0=map;metroPath(a,s.ln).then(segs=>{if(map!==m0||!segs)return;segs.forEach(g=>L.polyline(g.c,{color:TL[g.l]||LINES[v][1],weight:4,dashArray:'10 8',opacity:.8}).bindTooltip((LNAME[g.l]||(LNM[g.l]||g.l)+' line')+' (por sus estaciones)',{sticky:true}).addTo(map))});
    }else{
     L.polyline([[a[0],a[1]],[b[0],b[1]]],{color:LINES[v][1],weight:4,dashArray:'10 8',opacity:.75}).bindTooltip(LINES[v][0]+' (trazado orientativo)',{sticky:true}).addTo(map);
    }
