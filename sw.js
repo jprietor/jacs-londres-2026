@@ -1,5 +1,5 @@
-const APP='londres-app-v12',TILES='londres-tiles-v1',ROUTES='londres-routes-v1';
-const SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const APP='londres-app-v13',TILES='londres-tiles-v1',ROUTES='londres-routes-v1';
+const SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','regalo-carta.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![APP,TILES,ROUTES].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function trim(name,max){const c=await caches.open(name);const ks=await c.keys();for(let i=0;i<ks.length-max;i++)await c.delete(ks[i])}

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -1112,12 +1112,104 @@ svg.ic.sm{width:15px;height:15px;vertical-align:-2.5px;margin-right:3px}
 .wxit .wxt span{display:inline-flex;align-items:center}
 .wxwi{margin:4px 0 0}
 
+
+/* ---------- Regalo de Papá Noel: nieve en la cabecera, botón y ventana de bienvenida por pasos ---------- */
+.top{position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
+.top::before{content:"";position:absolute;left:0;right:0;top:-120px;height:calc(100% + 240px);pointer-events:none;opacity:.9;
+ background-image:radial-gradient(1.6px 1.6px at 12px 18px,#fff 50%,transparent 60%),radial-gradient(1.2px 1.2px at 70px 52px,#fff 50%,transparent 60%),radial-gradient(2px 2px at 118px 30px,#fff 50%,transparent 60%),radial-gradient(1.3px 1.3px at 160px 96px,#fff 50%,transparent 60%),radial-gradient(1.8px 1.8px at 42px 104px,#fff 50%,transparent 60%),radial-gradient(1.1px 1.1px at 200px 70px,#fff 50%,transparent 60%);
+ background-size:220px 120px}
+@media(prefers-reduced-motion:no-preference){.top::before{animation:hsnow 9s linear infinite}@keyframes hsnow{to{transform:translateY(120px)}}}
+.gbtn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:#c8102e;border:0;color:#fff;border-radius:999px;min-height:32px;padding:0 12px 0 9px;font:800 13px/1 "Hanken Grotesk",sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.gbtn svg.ic{width:17px;height:17px;color:#fff;stroke-width:2}
+.gbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ginfo{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#a50e26,#c8102e);color:#fff}
+.ginfo .gi0{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.ginfo .gi0 svg.ic{width:24px;height:24px;color:#fff}
+.ginfo div{flex:1;min-width:0}.ginfo b{display:block;font-size:16px}.ginfo small{display:block;opacity:.9;font-size:13px;line-height:1.35}
+.ginfo .btn{flex:none;background:#fff;color:#a50e26;border-color:#fff}
+.ginfo .btn svg.ic{color:#a50e26}
+.gift{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;background:rgba(20,12,32,.74);padding:16px;color-scheme:light}
+.gift[hidden]{display:none}
+.gcard{position:relative;width:min(500px,100%);height:min(860px,100%);display:flex;flex-direction:column;overflow:hidden;border-radius:22px;color:#2b2333;font:16px/1.5 Lora,Georgia,serif;
+ background:#f3ead8;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.55),transparent 45%),radial-gradient(circle at 90% 90%,rgba(180,140,90,.14),transparent 50%);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@media(max-width:560px){.gift{padding:0}.gcard{border-radius:0;height:100%;width:100%}}
+.gsnow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 60%),radial-gradient(2.5px 2.5px at 140px 80px,#fff 50%,transparent 60%),radial-gradient(1.8px 1.8px at 90px 150px,#fff 50%,transparent 60%),radial-gradient(2.2px 2.2px at 220px 20px,#fff 50%,transparent 60%),radial-gradient(1.6px 1.6px at 260px 190px,#fff 50%,transparent 60%);background-size:300px 220px}
+@media(prefers-reduced-motion:no-preference){.gsnow{animation:gsn 14s linear infinite}@keyframes gsn{from{background-position:0 -220px}to{background-position:40px 0}}}
+.gx{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(43,35,51,.08);color:#2b2333;display:grid;place-items:center;cursor:pointer}
+.gx svg.ic{width:20px;height:20px}
+.gstage{position:relative;z-index:1;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 10px}
+.gstep{display:none}.gstep.on{display:block}
+@media(prefers-reduced-motion:no-preference){.gstep.on{animation:gin .45s ease-out both}.gstep.on.back{animation-name:ginb}@keyframes gin{from{opacity:0;transform:translateX(26px)}}@keyframes ginb{from{opacity:0;transform:translateX(-26px)}}
+ .gstep.on .gpop{animation:gpop .5s ease-out both;animation-delay:calc(var(--i,0)*110ms + 150ms)}@keyframes gpop{from{opacity:0;transform:translateY(14px) scale(.97)}}}
+.gk{font:700 13px/1.2 Lora,serif;letter-spacing:.22em;text-transform:uppercase;color:#a3242c;margin:6px 0 4px}
+.gh{font:italic 700 clamp(32px,9vw,44px)/1.05 "Playfair Display",Georgia,serif;color:#22202e;margin:0 0 10px}
+.gh.sm{font-size:clamp(28px,7.5vw,36px)}
+.gfam{font:italic 400 21px/1.3 Lora,serif;color:#a3242c;margin:0 0 10px}
+.gp{margin:0 0 10px;font-size:16.5px}
+.gdate{font-weight:700;color:#a3242c;margin:0 0 6px}
+.gsig{font:400 46px/1 "Great Vibes",cursive;color:#1f2f6b;margin:2px 0 0;padding-bottom:4px;border-bottom:1.5px solid #1f2f6b;display:inline-block;transform:rotate(-3deg)}
+.gart{position:relative;margin:-20px -22px 14px;margin-top:calc(-20px - env(safe-area-inset-top,0px));height:min(36vh,300px);overflow:hidden}
+.gart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.gart::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:linear-gradient(transparent,#f3ead8)}
+.gstamp{position:absolute;z-index:2;right:14px;bottom:10px;width:92px;height:92px;transform:rotate(-10deg);opacity:.9}
+/* envoltorio */
+.gwrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0 20px}
+.gbox{width:min(62vw,240px);height:auto;overflow:visible;cursor:pointer;margin:10px 0 14px}
+.gbox .lid{transform-origin:120px 92px;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .8s}
+.gbox.shake{animation:gshake 1.6s ease-in-out infinite}
+@keyframes gshake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}85%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
+.gbox.open{animation:none}.gbox.open .lid{transform:translate(30px,-120px) rotate(28deg);opacity:0}
+.gbox .glow{opacity:0;transition:opacity .6s}.gbox.open .glow{opacity:1}
+.gspark{position:absolute;left:50%;top:45%;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:5;animation:gsp 1.1s ease-out forwards}
+@keyframes gsp{from{transform:translate(-50%,-50%) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(540deg);opacity:0}}
+/* listas */
+.glist{display:grid;gap:10px;margin:12px 0 6px}
+.gli{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.55);border:1px solid rgba(120,90,60,.18);border-radius:14px;padding:10px 12px}
+.gli .go0{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#a3242c;color:#fff}
+.gli:nth-child(even) .go0{background:#1f6b45}
+.gli .go0 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gli b{display:block;font:700 16.5px/1.25 Lora,serif;color:#22202e}.gli span{display:block;font-size:14.5px;line-height:1.4;color:#4a4152}
+.gli .gday{flex:none;width:52px;text-align:center;border-radius:10px;background:#22202e;color:#f3ead8;padding:5px 0;font:700 12px/1.1 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.gli .gday em{display:block;font:italic 700 22px/1.05 "Playfair Display",serif;letter-spacing:0;text-transform:none}
+/* entradas */
+.gtk{display:flex;margin:12px 0;border-radius:12px;background:#fffaf0;box-shadow:0 2px 0 rgba(120,90,60,.18),0 8px 18px rgba(80,50,30,.12);overflow:hidden;
+ -webkit-mask:radial-gradient(circle 9px at 78px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 78px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;
+ mask:radial-gradient(circle 9px at 78px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 78px 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.gtk .ts{flex:none;width:78px;background:var(--tc,#a3242c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;border-right:2px dashed rgba(255,255,255,.7);font-family:"Hanken Grotesk",sans-serif;text-align:center}
+.gtk .ts small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.gtk .ts b{font:italic 700 26px/1 "Playfair Display",serif}
+.gtk .ts i{font-style:normal;font-weight:800;font-size:15px;margin-top:4px}
+.gtk .tb{flex:1;min-width:0;padding:10px 14px}
+.gtk .tb b{display:block;font:700 17px/1.2 Lora,serif;color:#22202e}
+.gtk .tb span{display:block;font-size:14px;line-height:1.4;color:#4a4152;margin-top:3px}
+.gtk .tb em{display:inline-block;margin-top:6px;font:800 11px/1 "Hanken Grotesk",sans-serif;letter-spacing:.14em;color:var(--tc,#a3242c);border:1.5px solid;border-radius:4px;padding:3px 6px;font-style:normal}
+.gend{text-align:center;padding-top:6px}
+.gend .gbig{font:italic 700 clamp(40px,12vw,56px)/1 "Playfair Display",serif;color:#a3242c;margin:14px 0 6px}
+.gend .gcount{display:inline-block;margin:10px 0 14px;padding:10px 18px;border-radius:14px;background:#22202e;color:#f3ead8;font:700 15px "Hanken Grotesk",sans-serif}
+.gend .gcount b{display:block;font:italic 700 34px/1.1 "Playfair Display",serif;color:#fff}
+.gfoot{position:relative;z-index:2;padding:8px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(120,90,60,.2);background:rgba(243,234,216,.94)}
+.gnav{display:flex;align-items:center;gap:10px}
+.gdots{flex:1;display:flex;justify-content:center;gap:7px}
+.gdots i{width:8px;height:8px;border-radius:50%;background:rgba(43,35,51,.22);transition:all .25s}
+.gdots i.on{width:22px;border-radius:4px;background:#a3242c}
+.gb{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(43,35,51,.25);background:transparent;color:#2b2333;font:700 15px "Hanken Grotesk",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gb.main{background:#a3242c;border-color:#a3242c;color:#fff}
+.gb svg.ic{width:17px;height:17px}
+.gb[hidden]{display:inline-flex;visibility:hidden}
+.gb:focus-visible,.gx:focus-visible{outline:3px solid #1f2f6b;outline-offset:2px}
+.gopen{font-size:18px;min-height:52px;padding:0 26px;margin-top:6px}
+.gcard:focus{outline:none}
+.gchk{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font:500 14px "Hanken Grotesk",sans-serif;color:#4a4152;cursor:pointer}
+.gchk input{width:20px;height:20px;accent-color:#a3242c;margin:0}
 </style>
 
 <header class="top">
   <div class="wrap">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-width="5"/><rect x="2" y="16.5" width="36" height="7" rx="1" fill="#fff"/></svg>
     <h1>Londres en familia</h1>
+    <button class="gbtn" type="button" data-gift aria-label="Abrir el regalo de Papá Noel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4.5" rx="1"/><path d="M5 13v7.5h14V13M12 8.5v12M12 8.5c-1.6-3.6-6-4.6-6-2.1 0 1.6 3.4 2.1 6 2.1zM12 8.5c1.6-3.6 6-4.6 6-2.1 0 1.6-3.4 2.1-6 2.1z"/></svg>Regalo</button>
   </div>
 </header>
 
@@ -1194,7 +1286,7 @@ const LINES={el:['Elizabeth line','#6950a1'],vi:['Victoria line','#0098d4'],sx:[
 const DAYS=[
 {id:'28',d:'2026-12-28',tab:'Lun 28',name:'Lunes 28 · Llegada',sub:'Vuelo, Stansted Express y primera noche en el hotel',items:[
  {t:'16:05',p:'stn',v:'fly',h:'Vuelo Zaragoza → Stansted',x:'Llegada a las 17:15, hora de Londres. En Reino Unido es una hora menos que en España: el móvil cambia solo, el reloj de pulsera no.',tags:['ok:Comprado']},
- {t:'17:58',p:'stn',h:'Stansted Express → Tottenham Hale',x:'El tren sale de la estación que hay debajo de la terminal. Llega a las 18:30. El tren sigue hasta Liverpool Street: bajaos en Tottenham Hale. Billete solo hasta Tottenham Hale. Si os da tiempo, coged uno anterior.',tags:['todo:Billete por comprar']},
+ {t:'17:58',p:'stn',h:'Stansted Express → Tottenham Hale',x:'El tren sale de la estación que hay debajo de la terminal. Llega a las 18:30. El tren sigue hasta Liverpool Street: bajaos en Tottenham Hale. Billete solo hasta Tottenham Hale. Si os da tiempo, coged uno anterior.',tags:['ok:Billete comprado']},
  {t:'18:35',p:'th',tr:[['sx','Tottenham Hale',0,'unos 37 min']],v:'sx',h:'Tottenham Hale',x:'Antes de salir de la estación, comprad la Oyster de la niña de 12 (7 £ más saldo) y pedid al personal del metro el descuento Young Visitor, con ella delante.',tags:['todo:Oyster de la de 12'],a:'vic'},
  {t:'18:45',p:'th',tr:[['walk',4,'desde la estación']],v:'walk',go:'4 min a pie desde la estación.',h:'Check-in en el hotel',x:'Opción cómoda: cenar en el restaurante del hotel con el Meal Deal, que incluye el desayuno del 29 (las niñas desayunan gratis). Preguntad en recepción si el restaurante abre en Nochevieja y reservad mesa.',tags:['ok:Reservado','todo:Preguntar por la cena del 31']}
 ]},
@@ -1237,7 +1329,7 @@ const DAYS=[
  {t:'20:00',p:'th',tr:[['ga','Tottenham Hale',0,'desde Liverpool St, 15 min']],ln:'central:OXC victoria:TMH',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
 ]},
 {id:'1',d:'2027-01-01',tab:'Vie 1',name:'Viernes 1 · Vuelta a casa',sub:'Es festivo: el transporte va con horario especial',items:[
- {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno: preguntad en el check-in a qué hora abre el del hotel el día 1. Si abre a las 6:00–6:30, desayunad y coged el tren de las 06:33 (llega hacia las 07:08); si no, en el aeropuerto o algo comprado la víspera.',tags:['todo:Billete Stansted Express']},
+ {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno: preguntad en el check-in a qué hora abre el del hotel el día 1. Si abre a las 6:00–6:30, desayunad y coged el tren de las 06:33 (llega hacia las 07:08); si no, en el aeropuerto o algo comprado la víspera.',tags:['ok:Billete Stansted Express']},
  {t:'6:18',p:'th',tr:[['walk',4,'a la estación']],v:'walk',h:'Stansted Express',x:'Llega a Stansted a las 06:55. Si vais con tiempo, hay otro a las 05:48.'},
  {t:'6:55',p:'stn',tr:[['sx','Stansted',0,'unos 37 min']],v:'sx',h:'Aeropuerto de Stansted',x:'Solo maleta de cabina: directos al control de seguridad.',tags:['chk:Hora estimada']},
  {t:'9:05',p:'stn',h:'Vuelo Stansted → Zaragoza',x:'Llegada a las 12:20, hora española.',tags:['ok:Comprado']}
@@ -1299,7 +1391,7 @@ function nowInfo(){
  DAYS.forEach(d=>d.items.forEach(it=>all.push({d,it,when:at(d.d,it.t)})));
  const nx=all.find(x=>x.when>now);
  const start=at('2026-12-28','16:05');
- if(now<start){const days=Math.ceil((start-now)/864e5);return{title:days>1?'Faltan '+days+' días':'¡Mañana nos vamos!',txt:'Lo primero: lunes 28, 16:05, vuelo a Stansted',nx}}
+ if(now<start){const days=Math.round((new Date(2026,11,28)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);return{title:days>1?'Faltan '+days+' días':'¡Mañana nos vamos!',txt:'Lo primero: lunes 28, 16:05, vuelo a Stansted',nx}}
  if(!nx)return{title:'Viaje terminado',txt:'¡Bienvenidos a casa!',nx:null};
  return{title:'Lo siguiente · '+nx.d.tab,txt:nx.it.t+' · '+nx.it.h,nx};
 }
@@ -1446,7 +1538,7 @@ function renderAudio(){
  <div class="note"><h3>Si no se oye o suena en inglés</h3><ul><li>Subid el volumen y quitad el modo silencio.</li><li>Android: Ajustes › Sistema › Idiomas › Salida de texto a voz, y descargad la voz en español para que funcione sin internet.</li><li>iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España).</li></ul></div></section>`;
 }
 function renderInfo(){
- $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><div class="note now2" id="now"></div>${resHtml()}<p>Lo que conviene llevar a mano. Los horarios y precios de esta app salen del plan del viaje; los marcados como "revisar" hay que confirmarlos en la web oficial unos días antes.</p>
+ $('#view').innerHTML=`<section class="sec"><h2>Info útil</h2><div class="ginfo"><span class="gi0">${ic('gift')}</span><div><b>El regalo de Papá Noel</b><small>Todo lo que trae el viaje, paso a paso.</small></div><button class="btn" type="button" data-gift>${ic('gift')}Abrir</button></div><div class="note now2" id="now"></div>${resHtml()}<p>Lo que conviene llevar a mano durante el viaje.</p>
  <div class="info">
  <div class="note"><h3>Metro y Stansted Express</h3><ul>
   <li>Tottenham Hale está en la zona 3: se paga como zonas 1–3.</li>
@@ -1463,12 +1555,6 @@ function renderInfo(){
   <li>Vuelta: vie 1, 9:05 → 12:20.</li>
   <li>Solo maleta de cabina de 10 kg.</li>
   <li>Hotel junto a la estación de Tottenham Hale. Desayuno desde 11,99 £ por adulto; las niñas desayunan gratis con él.</li></ul></div>
- <div class="note"><h3>Revisar antes de ir</h3><ul>
-  <li><a href="https://www.nhm.ac.uk" target="_blank" rel="noopener">Natural History Museum</a> y <a href="https://www.sciencemuseum.org.uk" target="_blank" rel="noopener">Science Museum</a>: reserva gratis y horario del 29.</li>
-  <li><a href="https://www.householddivision.org.uk" target="_blank" rel="noopener">Cambio de guardia</a> del 30.</li>
-  <li><a href="https://skygarden.london" target="_blank" rel="noopener">Sky Garden</a> del 31 y, si queréis entrar, <a href="https://www.towerbridge.org.uk" target="_blank" rel="noopener">Tower Bridge</a>.</li>
-  <li><a href="https://boroughmarket.org.uk" target="_blank" rel="noopener">Borough Market</a>: horario de Nochevieja.</li>
-  <li><a href="https://tfl.gov.uk" target="_blank" rel="noopener">TfL</a>: primer tren del 1 de enero y obras de fin de semana.</li></ul></div>
  <div class="note"><h3>Para usarla sin internet</h3><ul>
   <li>Abrid la app una vez con wifi en el hotel: la agenda y las audioguías ya quedan cargadas mientras no cerréis la pestaña.</li>
   <li>El mapa de calles necesita datos; las zonas y rutas a pie que ya hayáis visto quedan guardadas.</li><li>"Mi ubicación" pide permiso la primera vez y marca un punto azul.</li>
@@ -1789,6 +1875,7 @@ function moveTrains(){
 
 /* ---------- Iconos de línea (un solo estilo en toda la app) ---------- */
 const IC={
+gift:'<rect x="3.5" y="8.5" width="17" height="4.5" rx="1"/><path d="M5 13v7.5h14V13M12 8.5v12M12 8.5c-1.6-3.6-6-4.6-6-2.1 0 1.6 3.4 2.1 6 2.1zM12 8.5c1.6-3.6 6-4.6 6-2.1 0 1.6-3.4 2.1-6 2.1z"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
 moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
 csun:'<path d="M8.5 3.5v1.5M3.5 8.5H5M5 5l1 1M12 5l-1 1"/><path d="M5.6 11.3A3.5 3.5 0 1 1 11.8 8"/><path d="M8 20h9.5a3.5 3.5 0 0 0 0-7h-.3A5 5 0 0 0 7.6 14 3 3 0 0 0 8 20z"/>',
@@ -2095,25 +2182,23 @@ mcApply();
 
 /* ---------- Reservas (Info útil): fecha, hora, qué es y estado. Sin datos personales ni números de reserva ---------- */
 const RES=[
- {d:'Antes',t:'',h:'ETA de los 4',i:'Pagadas y aprobadas.',s:'ok'},
- {d:'Antes',t:'26 dic',h:'Winter Wonderland: ¿cambiar de día?',i:'Solo si la previsión es mala. Hasta el sáb 26 a las 14:00 de Londres, con cargo.',s:'opt'},
+ {d:'Antes',t:'',h:'ETA de los 4',i:'Permiso para entrar en el Reino Unido: aprobado.',s:'ok'},
  {d:'Lun 28',t:'16:05',h:'Vuelo Zaragoza → Stansted',i:'Llega 17:15. Maleta de cabina de 10 kg.',s:'ok'},
- {d:'Lun 28',t:'17:58',h:'Stansted Express → Tottenham Hale',i:'Unos 37 min. Billete solo hasta Tottenham Hale.',s:'todo'},
- {d:'Lun 28',t:'18:45',h:'Hotel en Tottenham Hale, 4 noches',i:'Habitación familiar, pagada (654 £). Cancelable gratis hasta el 25 dic.',s:'ok'},
- {d:'Lun 28',t:'',h:'Oyster de la mayor + Young Visitor',i:'No se reserva: se compra al llegar en la máquina de la estación (7 £ + saldo) y el personal pone el descuento, con ella delante.',s:'todo'},
- {d:'Mar 29',t:'10:00',h:'Science Museum',i:'Entrada 10:00–10:30, 4 personas. Gratis.',s:'ok'},
- {d:'Mar 29',t:'11:45',h:'Natural History Museum',i:'4 personas. Gratis.',s:'ok'},
- {d:'Mar 29',t:'14:00',h:'Winter Wonderland',i:'Entrada 14:00–15:00, pista familiar 16:00–16:45 y 30 £ de atracciones. Pagado (88,50 £).',s:'ok'},
- {d:'Jue 31',t:'13:00',h:'Larch + subida al Sky Garden',i:'4 personas, hasta 14:30. Se paga allí, sin efectivo (unas 95 £ + servicio). Cancelación gratis hasta 24 h antes.',s:'ok'},
- {d:'Jue 31',t:'',h:'Avisar a Larch de la alergia',i:'Correo a restaurants@skygarden.london al menos 48 h antes.',s:'todo'},
- {d:'Vie 1',t:'6:18',h:'Stansted Express → Stansted',i:'Llega 6:55. Ida de los 4: 47,45 £.',s:'todo'},
+ {d:'Lun 28',t:'17:58',h:'Stansted Express → Tottenham Hale',i:'Unos 37 min. Billete de grupo en el móvil: los 4 juntos.',s:'ok'},
+ {d:'Lun 28',t:'18:45',h:'Hotel en Tottenham Hale, 4 noches',i:'Habitación familiar, junto a la estación.',s:'ok'},
+ {d:'Lun 28',t:'',h:'Oyster de la mayor + Young Visitor',i:'Se compra al llegar en la máquina de la estación (7 £ + saldo) y el personal pone el descuento, con ella delante.',s:'est'},
+ {d:'Mar 29',t:'10:00',h:'Science Museum',i:'Entrada 10:00–10:30, 4 personas.',s:'ok'},
+ {d:'Mar 29',t:'11:45',h:'Natural History Museum',i:'4 personas.',s:'ok'},
+ {d:'Mar 29',t:'14:00',h:'Winter Wonderland',i:'Entrada 14:00–15:00, pista de hielo familiar 16:00–16:45 y 30 £ para atracciones.',s:'ok'},
+ {d:'Jue 31',t:'13:00',h:'Larch + subida al Sky Garden',i:'Comida para 4, hasta 14:30, y después al jardín de arriba. Se paga allí, sin efectivo.',s:'ok'},
+ {d:'Vie 1',t:'6:18',h:'Stansted Express → Stansted',i:'Llega 6:55. El mismo billete de grupo: los 4 juntos.',s:'ok'},
  {d:'Vie 1',t:'9:05',h:'Vuelo Stansted → Zaragoza',i:'Llega 12:20.',s:'ok'}
 ];
-const RST={ok:[ic('check','sm')+'Reservado','ok'],todo:['Pendiente','todo'],chk:['Comprobar','chk'],opt:['Opcional','opt']};
+const RST={ok:[ic('check','sm')+'Reservado','ok'],tren:['Billete','opt'],est:['En la estación','opt'],todo:['Pendiente','todo'],chk:['Comprobar','chk'],opt:['Opcional','opt']};
 function resHtml(){
  const n=RES.filter(r=>r.s==='todo'||r.s==='chk').length;
  let last='';
- return`<div class="note res"><h3>Reservas <small>${RES.filter(r=>r.s==='ok').length} hechas · ${n} pendientes</small></h3>${RES.map(r=>{const hd=r.d!==last?`<div class="rday">${r.d==='Antes'?'Antes de ir':r.d}</div>`:'';last=r.d;
+ return`<div class="note res"><h3>Reservas <small>cortesía de Papá Noel</small></h3>${RES.map(r=>{const hd=r.d!==last?`<div class="rday">${r.d==='Antes'?'Antes de ir':r.d}</div>`:'';last=r.d;
   return hd+`<div class="rrow"><span class="rt">${r.t||'—'}</span><div class="rb"><b>${esc(r.h)}</b><small>${esc(r.i)}</small></div><span class="rs ${RST[r.s][1]}">${RST[r.s][0]}</span></div>`}).join('')}</div>`;
 }
 
@@ -2344,6 +2429,121 @@ tickNow();setInterval(tickNow,60000);
 setTimeout(wxMaybe,300);
 window.addEventListener('hashchange',route);
 route();
+/* ---------- Regalo de Papá Noel: ventana de bienvenida por pasos ----------
+   Sale la primera vez en cada dispositivo. Se guarda en localStorage 'lon-regalo' (1 = no volver a mostrar).
+   Se abre también con el botón Regalo de la cabecera, desde Info útil y con ?regalo en la dirección (el QR). */
+const GI={
+ plane:'<path d="M10.5 13.5 3 11l1.2-1.6 8 .9 4.6-4.9c.8-.8 2.2-.9 2.8-.3.6.6.5 2-.3 2.8l-4.9 4.6.9 8L13.7 21l-2.5-7.5"/><path d="M6.5 16.5 4 20"/>',
+ train:'<rect x="5.5" y="3.5" width="13" height="13" rx="3.5"/><path d="M5.5 10.5h13M8 20.5l2-4M16 20.5l-2-4"/><circle cx="9" cy="13.6" r=".7"/><circle cx="15" cy="13.6" r=".7"/>',
+ bed:'<path d="M3 18.5V6M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="11" r="2"/>',
+ tube:'<circle cx="12" cy="12" r="7"/><path d="M3 12h18"/>',
+ fw:'<path d="M12 21v-7M12 14l-4-4M12 14l4-4M12 14V6M7 6l1.5 1.5M17 6l-1.5 1.5M12 3v.5M4.5 11H5M19 11h.5"/>',
+ phone:'<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.5"/><path d="M10.5 18h3"/>',
+ star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'
+};
+const gsv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${GI[k]||NAVI[k]||''}</svg>`;
+const GSTAMP=`<svg class="gstamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gsc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><g fill="none" stroke="#a3242c" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="27"/></g><text font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="9.5" letter-spacing="2" fill="#a3242c"><textPath href="#gsc">LONDON · ENGLAND · NAVIDAD 2026 ·</textPath></text><text x="50" y="48" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="11" fill="#a3242c">28 DIC</text><text x="50" y="61" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="11" fill="#a3242c">1 ENE</text></svg>`;
+const GBOX=`<svg class="gbox shake" viewBox="0 0 240 230" role="img" aria-label="Caja de regalo"><g class="glow"><circle cx="120" cy="110" r="95" fill="#ffd76a" opacity=".35"/><circle cx="120" cy="110" r="60" fill="#fff3c4" opacity=".6"/></g>
+<rect x="38" y="105" width="164" height="115" rx="8" fill="#c8102e"/><rect x="38" y="105" width="164" height="18" fill="#000" opacity=".12"/><rect x="108" y="105" width="24" height="115" fill="#f2c14e"/>
+<g class="lid"><rect x="26" y="78" width="188" height="34" rx="7" fill="#e0263f"/><rect x="108" y="78" width="24" height="34" fill="#f2c14e"/>
+<path d="M120 78c-14-30-52-38-52-16 0 14 30 16 52 16z" fill="#f2c14e" stroke="#c99a2b" stroke-width="2"/><path d="M120 78c14-30 52-38 52-16 0 14-30 16-52 16z" fill="#f2c14e" stroke="#c99a2b" stroke-width="2"/><circle cx="120" cy="76" r="9" fill="#e8b23a"/></g>
+<g fill="#fff" opacity=".85"><circle cx="62" cy="150" r="3"/><circle cx="170" cy="190" r="3"/><circle cx="80" cy="200" r="2.5"/><circle cx="178" cy="140" r="2.5"/></g></svg>`;
+function gDays(){const st=new Date('2026-12-28T16:05:00'),now=new Date();
+ if(now<st){const d=Math.round((new Date(2026,11,28)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);return d>1?`<span>Faltan</span><b>${d} días</b><span>para el viaje</span>`:`<b>¡Mañana!</b><span>nos vamos a Londres</span>`}
+ if(now<new Date('2027-01-01T12:20:00'))return`<b>¡Ya estáis en Londres!</b><span>Disfrutad cada momento</span>`;
+ return`<b>¡Feliz 2027!</b><span>Bienvenidos a casa</span>`}
+function giftSteps(){return[
+`<div class="gwrap"><p class="gk">Ha llegado un regalo</p><h2 class="gh sm">Para la familia<br>Prieto Aldea</h2>${GBOX}<p class="gp" style="max-width:20em">Viene del Polo Norte y hay que abrirlo en familia.</p><button class="gb main gopen" type="button" data-gopen>${ic('gift')}Abrir</button></div>`,
+`<div class="gart"><img src="regalo-carta.jpg" alt="Dibujo del Big Ben nevado con un autobús rojo y un árbol de Navidad" width="480" height="829">${GSTAMP}</div>
+<p class="gk">¡Jo, jo, jo!</p><h2 class="gh">¡Os vais a Londres!</h2><p class="gfam">Para la familia Prieto Aldea</p>
+<p class="gp">Sofía me pidió en su carta pasar la Nochevieja en un lugar nuevo, y que no fuera Nueva York ni Boston, que ya os esperan en abril. Lo he pensado bien y el destino es Londres, para toda la familia.</p>
+<p class="gdate">Del 28 de diciembre al 1 de enero · ¡Nochevieja incluida!</p><p class="gp" style="margin:0"><i>Con todo mi cariño,</i></p><p class="gsig">Papá Noel</p>`,
+`<p class="gk">Dentro del regalo</p><h2 class="gh sm">Todo lo que trae</h2><div class="glist">${[
+ ['plane','Avión de ida y vuelta','De Zaragoza a Londres el lunes 28 por la tarde. Vuelta el 1 de enero por la mañana.'],
+ ['train','Un tren rápido','El Stansted Express os lleva del aeropuerto a Londres en 37 minutos.'],
+ ['bed','4 noches de hotel','Una habitación para los cuatro, al lado del metro.'],
+ ['tube','Metro por todo Londres','La línea azul clarito os deja en el centro en 15 minutos.'],
+ ['fw','Nochevieja en Londres','¡Uvas dos veces! A las 23:00 con España y a las 24:00 con Londres.'],
+ ['phone','Esta app','Con mapas, audioguías y el tiempo. Os la enseño al final.']
+].map((x,i)=>`<div class="gli gpop" style="--i:${i}"><span class="go0">${gsv(x[0])}</span><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`,
+`<p class="gk">Vuestras entradas</p><h2 class="gh sm">Ya están reservadas</h2>${[
+ ['Mar','29','10:00','Science Museum','Cohetes, máquinas y experimentos para tocar.','#1f2f6b'],
+ ['Mar','29','11:45','Natural History Museum','Dinosaurios gigantes y el esqueleto de una ballena azul.','#1f6b45'],
+ ['Mar','29','14:00','Winter Wonderland','La gran feria de Navidad de Hyde Park: atracciones y pista de hielo a las 16:00.','#a3242c'],
+ ['Jue','31','13:00','Comida y Sky Garden','Comida de Nochevieja y, después, un jardín en lo alto de un rascacielos con todo Londres a vuestros pies.','#7a4a12']
+].map((x,i)=>`<div class="gtk gpop" style="--i:${i};--tc:${x[5]}"><div class="ts"><small>${x[0]}</small><b>${x[1]}</b><i>${x[2]}</i></div><div class="tb"><b>${x[3]}</b><span>${x[4]}</span><em>ADMITE 4</em></div></div>`).join('')}`,
+`<p class="gk">Lo que vais a ver</p><h2 class="gh sm">Cinco días de aventura</h2><div class="glist">${[
+ ['Lun','28','¡Llegada!','Avión, tren rápido y primera noche en Londres.'],
+ ['Mar','29','Museos y feria de Navidad','Dinosaurios, Winter Wonderland, patinaje y las luces de Oxford Street y la juguetería Hamleys.'],
+ ['Mié','30','Big Ben y luces','El paso de cebra de los Beatles, el Big Ben, la guardia a caballo y las luces de Covent Garden.'],
+ ['Jue','31','La Torre y Nochevieja','La Torre de Londres, cruzar el Tower Bridge a pie, el mercado de Borough y el Sky Garden.'],
+ ['Vie','1','Vuelta a casa','Con la maleta llena de recuerdos.']
+].map((x,i)=>`<div class="gli gpop" style="--i:${i}"><span class="gday">${x[0]}<em>${x[1]}</em></span><div><b>${x[2]}</b><span>${x[3]}</span></div></div>`).join('')}</div><p class="gp" style="font-size:14.5px"><i>Y si os da tiempo, algún rincón secreto de Harry Potter…</i></p>`,
+`<p class="gk">Dentro de esta app</p><h2 class="gh sm">Vuestra guía mágica</h2><div class="glist">${[
+ ['agenda','Agenda','El plan de cada día con su mapa, las horas y qué metro coger.'],
+ ['explorar','Explorar','Todos los sitios en un mapa, con estrellas y el tiempo hora a hora.'],
+ ['sitios','Sitios','Audioguías en español: el móvil os cuenta la historia de cada sitio y acaba con un reto.'],
+ ['metro','Metro','Los próximos trenes en directo de las estaciones cercanas.'],
+ ['info','Info','Lo práctico del viaje y este regalo, para abrirlo otra vez cuando queráis.']
+].map((x,i)=>`<div class="gli gpop" style="--i:${i}"><span class="go0">${gsv(x[0])}</span><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`,
+`<div class="gend"><p class="gk">Y esto es todo… por ahora</p><p class="gbig">¡Feliz Navidad!</p><div class="gcount gpop">${gDays()}</div><p class="gp">Portaos bien, abrigaos mucho y no os separéis en el metro.</p><p class="gp" style="margin:0"><i>Nos vemos en Londres,</i></p><p class="gsig">Papá Noel</p></div>`
+]}
+let gS=0;
+function giftBuild(){
+ let g=$('#gift');if(g)return g;
+ g=document.createElement('div');g.id='gift';g.className='gift';g.hidden=true;g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label','El regalo de Papá Noel');
+ const st=giftSteps();
+ g.innerHTML=`<div class="gcard"><div class="gsnow"></div><button class="gx" type="button" data-gclose aria-label="Cerrar">${ic('x')||'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'}</button>
+ <div class="gstage" id="gstage">${st.map((h,i)=>`<section class="gstep" data-gs="${i}">${h}</section>`).join('')}</div>
+ <div class="gfoot"><div class="gnav"><button class="gb" type="button" id="gprev">${ic('back')||''}Atrás</button><div class="gdots" id="gdots">${st.slice(1).map(()=>'<i></i>').join('')}</div><button class="gb main" type="button" id="gnext">Siguiente</button></div>
+ <label class="gchk"><input type="checkbox" id="gno" checked>No volver a mostrar</label></div></div>`;
+ document.body.appendChild(g);
+ const N=st.length;
+ g.addEventListener('click',e=>{
+  if(e.target.closest('[data-gclose]')||e.target===g)return giftClose();
+  if(e.target.closest('[data-gopen]')||e.target.closest('.gbox'))return giftUnwrap();
+ });
+ $('#gprev').onclick=()=>giftGo(gS-1);
+ $('#gnext').onclick=()=>gS>=N-1?giftClose():giftGo(gS+1);
+ let tx=null,ty=0;const stg=$('#gstage');
+ stg.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ stg.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dy)<50&&gS>0){if(dx<0&&gS<N-1)giftGo(gS+1);else if(dx>0&&gS>1)giftGo(gS-1)}},{passive:true});
+ document.addEventListener('keydown',e=>{if(g.hidden)return;if(e.key==='Escape')giftClose();else if(e.key==='ArrowRight'&&gS>0&&gS<N-1)giftGo(gS+1);else if(e.key==='ArrowLeft'&&gS>1)giftGo(gS-1)});
+ return g;
+}
+function giftGo(i){
+ const g=$('#gift'),ss=g.querySelectorAll('.gstep'),N=ss.length;i=Math.max(0,Math.min(N-1,i));
+ const back=i<gS;gS=i;
+ ss.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('back',k===i&&back)});
+ $('#gstage').scrollTop=0;
+ g.querySelector('.gnav').style.visibility=i===0?'hidden':'visible';
+ $('#gprev').hidden=i<=1;
+ $('#gnext').innerHTML=i>=N-1?`${ic('check')}Empezar`:'Siguiente';
+ g.querySelectorAll('#gdots i').forEach((d,k)=>d.classList.toggle('on',k===i-1));
+ if(i===N-1){const c=g.querySelector('.gcount');if(c)c.innerHTML=gDays()}
+}
+function giftUnwrap(){
+ const b=$('#gift .gbox');if(!b||b.classList.contains('open'))return;
+ b.classList.remove('shake');b.classList.add('open');
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!red){const card=$('#gift .gcard');const cols=['#c8102e','#f2c14e','#1f6b45','#ffffff','#1f2f6b'];
+  for(let k=0;k<34;k++){const sp=document.createElement('i');sp.className='gspark';const a=Math.random()*Math.PI*2,r=90+Math.random()*170;
+   sp.style.cssText=`--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-60}px;background:${cols[k%5]};animation-delay:${Math.random()*.15}s;${k%3?'':'border-radius:50%;'}`;card.appendChild(sp);setTimeout(()=>sp.remove(),1400)}}
+ setTimeout(()=>giftGo(1),red?100:950);
+}
+function giftOpen(){
+ const g=giftBuild();const b=g.querySelector('.gbox');b.classList.remove('open');b.classList.add('shake');
+ $('#gno').checked=true;g.hidden=false;document.documentElement.style.overflow='hidden';giftGo(0);
+ const gc=g.querySelector('.gcard');gc.tabIndex=-1;setTimeout(()=>gc.focus({preventScroll:true}),50);
+}
+function giftClose(){
+ const g=$('#gift');if(!g||g.hidden)return;
+ ls.set('lon-regalo',$('#gno').checked?1:0);
+ g.hidden=true;document.documentElement.style.overflow='';
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-gift]'))giftOpen()});
+try{if(/(^|[?&])regalo/.test(location.search)||!ls.get('lon-regalo'))setTimeout(giftOpen,250)}catch(e){}
+
 
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}}catch(e){}
 try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startLocate(false)}).catch(()=>{})}catch(e){}
