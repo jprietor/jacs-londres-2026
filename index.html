@@ -2368,6 +2368,14 @@ const syn=window.speechSynthesis;let q=[],qi=0,cur=null,slow=false,paused=false;
    Se prefiere Premium > Mejorada > normal, y es-ES antes que otros españoles.
    'auto' = la mejor que exponga el navegador; 'sys' = no fijar voz (decide el sistema). */
 let VOX=[],vsel=ls.get('lon-voz')||'auto';
+/* Android: Chrome lista idiomas, no voces reales, y si se fija una cuyo paquete no está
+   instalado lee en inglés. En 'auto' solo se pone lang y decide el motor del móvil. */
+const ANDROID=/Android/i.test(navigator.userAgent);
+/* Sin speechSynthesis (navegador de Xiaomi, visor de WhatsApp...): ofrecer abrir en Chrome. */
+function noTTS(){
+ const pv=$('#player .pv');if(pv)pv.style.display='none';
+ const u=location.host+location.pathname;
+ $('#pstat').innerHTML=ANDROID?`Este navegador no lee en voz alta. <a href="intent://${esc(u)}#Intent;scheme=https;package=com.android.chrome;end" style="color:#ffd84d;font-weight:700">Abrir en Chrome</a> o leed el texto.`:'Este navegador no puede leer en voz alta: leed el texto.'}
 function vq(v){const t=(v.voiceURI+' '+v.name).toLowerCase();
  if(/premium|neural|natural/.test(t))return 3;
  if(/enhanced|mejorad|siri/.test(t))return 2;
@@ -2376,12 +2384,12 @@ function vq(v){const t=(v.voiceURI+' '+v.name).toLowerCase();
 function vqName(n){return['básica','normal','mejorada','premium'][n]}
 function loadVoices(){
  if(!syn)return;
- const all=syn.getVoices().filter(v=>/^es/i.test(v.lang));
- const sc=v=>vq(v)*10+(/^es[-_]ES$/i.test(v.lang)?2:0)+(v.localService?1:0)-(/eloquence/i.test(v.voiceURI)?5:0);
+ const all=syn.getVoices().filter(v=>/^(es|spa)([-_]|$)/i.test(v.lang||'')||/espa(ñ|n)ol|spanish/i.test(v.name||''));
+ const sc=v=>vq(v)*10+(/^es[-_]es$/i.test(v.lang)?2:0)+(v.localService?1:0)-(/eloquence/i.test(v.voiceURI)?5:0);
  VOX=all.sort((a,b)=>sc(b)-sc(a));
  const sel=$('#pvoice');if(!sel)return;
  const seen={};
- sel.innerHTML=`<option value="auto">Automática (la mejor disponible)</option><option value="sys">La del sistema (Ajustes del móvil)</option>`+
+ sel.innerHTML=`<option value="auto">${ANDROID?'Automática (la española del móvil)':'Automática (la mejor disponible)'}</option><option value="sys">La del sistema (Ajustes del móvil)</option>`+
   VOX.filter(v=>!seen[v.voiceURI]&&(seen[v.voiceURI]=1)).map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} · ${esc(v.lang)} · ${vqName(vq(v))}</option>`).join('');
  if(vsel!=='auto'&&vsel!=='sys'&&!VOX.some(v=>v.voiceURI===vsel))vsel='auto';
  sel.value=vsel;
@@ -2390,18 +2398,20 @@ function voice(){
  if(!syn)return null;if(!VOX.length)loadVoices();
  if(vsel==='sys')return null;
  if(vsel!=='auto'){const v=VOX.find(x=>x.voiceURI===vsel);if(v)return v}
+ if(ANDROID)return null;
  return VOX[0]||null}
 function vstat(){const v=voice();
  if(vsel==='sys')return 'Leyendo con la voz del sistema';
+ if(!v&&ANDROID)return 'Leyendo con la voz española del móvil';
  return v?`Voz: ${v.name} (${vqName(vq(v))})`:'Sin voz en español instalada: puede sonar con acento'}
-if(syn){loadVoices();if(syn.addEventListener)syn.addEventListener('voiceschanged',loadVoices);else syn.onvoiceschanged=loadVoices;setTimeout(loadVoices,800)}
+if(syn){loadVoices();if(syn.addEventListener)syn.addEventListener('voiceschanged',loadVoices);else syn.onvoiceschanged=loadVoices;[300,800,1500,3000,6000].forEach(t=>setTimeout(loadVoices,t))}
 $('#pvoice').onchange=e=>{vsel=e.target.value;ls.set('lon-voz',vsel);$('#pstat').textContent=vstat();if(syn&&q.length&&qi<q.length){cur=null;syn.cancel();speak()}};
 function play(k){
  const g=A[k];if(!g)return;
  $('#player').hidden=false;$('#ptitle').textContent=g.h;
  const parts=[...g.s,'Reto: '+g.r];
  $('#ptxt').innerHTML=g.s.map((s,i)=>`<span data-i="${i}">${esc(s)}</span> `).join('')+`<span class="reto" data-i="${g.s.length}">Reto: ${esc(g.r)}</span>`;
- if(!syn){$('#pstat').textContent='Este móvil no puede leer en voz alta: leed el texto.';return}
+ if(!syn){noTTS();return}
  syn.cancel();q=parts;qi=0;paused=false;$('#ppause').textContent='Pausa';
  loadVoices();$('#pstat').textContent=vstat();
  speak();
