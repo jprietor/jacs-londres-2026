@@ -1263,6 +1263,7 @@ const P={
  bnd:[51.5142,-0.1494,'Bond Street'],
  abb:[51.5320,-0.1772,'Abbey Road'],
  wes:[51.5007,-0.1246,'Big Ben'],
+ wrr:[51.5258,-0.1385,'Parada del bus 24 (Warren Street)'],
  hg:[51.5049,-0.1287,'Horse Guards'],
  buc:[51.5014,-0.1419,'Buckingham'],
  sb:[51.5058,-0.1163,'South Bank'],
@@ -1304,8 +1305,9 @@ const DAYS=[
  {t:'20:55',p:'th',tr:[['victoria','Tottenham Hale',7]],ln:'victoria:TMH',v:'vi',h:'Llegada al hotel'}
 ],extra:'<h3>Si llueve mucho</h3><p>Cambiad este día por el miércoles 30. La entrada de Winter Wonderland se puede cambiar de fecha hasta 72 horas antes (como tarde el sábado 26 a las 14:00) pagando un cargo, así que hay que decidirlo con la previsión del tiempo. El Science Museum sirve de plan a cubierto.</p>'},
 {id:'30',d:'2026-12-30',tab:'Mié 30',name:'Miércoles 30 · Westminster, Abbey Road y luces',sub:'Big Ben, guardia a caballo, mercadillo junto al río, Abbey Road, Andén 9¾ y luces de Navidad',items:[
- {t:'9:45',p:'th',h:'Salida del hotel',x:'Antes, desayuno en el hotel. Unos 30 minutos hasta Westminster.'},
- {t:'10:15',p:'wes',tr:[['victoria','Green Park',8],['jubilee','Westminster',1]],ln:'victoria:GPK jubilee:WSM',v:'ju',go:'<b>Victoria line</b> hasta Green Park (8 paradas) y <b>Jubilee line</b> una parada hasta Westminster.',h:'Big Ben, Parlamento y Abadía (por fuera)',tags:['free:Gratis por fuera'],a:'wes'},
+ {t:'9:30',p:'th',h:'Salida del hotel',x:'Antes, desayuno en el hotel. Hoy se va en autobús rojo de dos pisos hasta Westminster: unos 45 minutos en total.'},
+ {t:'9:50',p:'wrr',tr:[['victoria','Warren Street',6],['walk',2,'Euston Road']],ln:'victoria:WRR',v:'vi',go:'<b>Victoria line</b> hasta Warren Street (6 paradas) y salid a Euston Road.',h:'Bus 24 de dos pisos',x:'Parada "Warren Street Station / Euston Road", hacia Pimlico. Pasa cada 9–13 min y se paga con la misma tarjeta (la pequeña, gratis). Subid al piso de arriba y sentaos delante: bajaréis por Tottenham Court Road, Leicester Square, Trafalgar Square y Whitehall, pasando por Horse Guards. Bajad en Westminster / Parliament Square, unos 20 min.',tags:['free:Gratis con el tope diario']},
+ {t:'10:15',p:'wes',tr:[['b24','Westminster',0,'unos 20 min']],v:'bus',go:'<b>Bus 24</b> hasta Westminster / Parliament Square (unos 20 min).',h:'Big Ben, Parlamento y Abadía (por fuera)',tags:['free:Gratis por fuera'],a:'wes'},
  {t:'10:45',p:'hg',tr:[['walk',5,'Whitehall']],v:'walk',go:'5 min a pie por Whitehall.',h:'Cambio de guardia a caballo',x:'Horse Guards Parade. Los miércoles empieza a las 11:00 y dura una media hora: llegad a las 10:45 para coger sitio en primera fila.',tags:['free:Gratis','ok:Confirmado en la web oficial'],a:'hg'},
  {t:'11:30',p:'buc',tr:[['walk',5,"St James's Park"]],v:'walk',go:'Horse Guards da al parque: entrad por detrás.',h:'St James\'s Park (opcional)',x:'Paseo por el lago, donde viven pelícanos, con el palacio de Buckingham al fondo. Si vais justos, saltadlo.',tags:['free:Gratis'],a:'buc',opt:1},
  {t:'12:20',p:'sb',tr:[['walk',20,'puente de Westminster']],v:'walk',w:[[51.5009,-0.1240],[51.5008,-0.1195],[51.5031,-0.1197]],go:'A pie por el puente de Westminster, unos 20 min.',h:'South Bank: mercadillo y comida',x:'El mercadillo abre de 11:00 a 22:00. Comemos en los puestos: se paga en cada uno y no hay que reservar. Llevad algo para Sofía por si acaso. El London Eye (110–140 £ los 4), mejor no: el Sky Garden de mañana es gratis.',tags:['free:Paseo gratis','pay:Comida en los puestos'],a:'sb'},
@@ -1326,8 +1328,8 @@ const DAYS=[
  {t:'13:00',p:'lar',tr:[['walk',15,'cruzando London Bridge; salid 12:40']],v:'walk',w:[[51.5062,-0.0879],[51.5092,-0.0878]],go:'Salid a las 12:40: cruzad London Bridge a pie (15 min). Está en la planta baja del edificio del Sky Garden, enfrente de su entrada.',h:'Comida en Larch',x:'Reservado de 13:00 a 14:30 para 4. Menú de 2 platos con postre a 34,50 £ por adulto; las niñas, menú infantil a 12,95 £. Unas 95 £ más servicio si lo añaden. Se paga allí, sin efectivo. Llegad puntuales: guardan la mesa 30 min.',tags:['ok:Reservado 13:00','pay:Unas 95 £']},
  {t:'14:30',p:'sky',tr:[['walk',1,'justo enfrente']],v:'walk',go:'Justo enfrente de Larch.',h:'Sky Garden',x:'La subida va incluida con la comida de Larch. Hay control de seguridad como en el aeropuerto. Llevad abrigo: el jardín tiene ventilación natural y hace frío. El 31 seguramente cierra pronto por la fiesta de Nochevieja.',tags:['ok:Incluido con Larch'],a:'sky'},
  {t:'15:45',p:'lea',tr:[['walk',3,'Lime Street']],v:'walk',go:'3 min a pie por Lime Street.',h:'Leadenhall Market',x:'Opcional, cubierto y gratis. A esta hora ya es de noche y está iluminado.',tags:['hp:Harry Potter · opcional','free:Gratis'],a:'lea',opt:1},
- {t:'16:30',p:'lst',tr:[['walk',7]],v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Tren de Greater Anglia directo a Tottenham Hale (unos 15 min; vale la tarjeta contactless). Si no os cuadra, Central line hasta Oxford Circus y Victoria line.'},
- {t:'20:00',p:'th',tr:[['ga','Tottenham Hale',0,'desde Liverpool St, 15 min']],ln:'central:OXC victoria:TMH',v:'tr',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
+ {t:'16:30',p:'lst',tr:[['walk',7]],v:'walk',go:'7 min a pie.',h:'Vuelta desde Liverpool Street',x:'Metro de vuelta al hotel, unos 25–30 min: Circle, Hammersmith & City o Metropolitan hasta King\'s Cross y Victoria line hasta Tottenham Hale. Tarde libre en el hotel.'},
+ {t:'20:00',p:'th',tr:[['circle',"King's Cross",4,'o H&C / Metropolitan'],['victoria','Tottenham Hale',4]],ln:'circle:KSX victoria:TMH',v:'vi',h:'Cena de Nochevieja en el hotel',x:'En el restaurante, a la carta (sin Meal Deal, porque el desayuno del 1 no lo usaréis). Si no abre o está lleno: comida del súper en la habitación. Fuegos en directo por la BBC a medianoche y maletas hechas, que mañana se madruga.',tags:['chk:Confirmar que abre']}
 ]},
 {id:'1',d:'2027-01-01',tab:'Vie 1',name:'Viernes 1 · Vuelta a casa',sub:'Es festivo: el transporte va con horario especial',items:[
  {t:'6:05',p:'th',h:'Salida del hotel',x:'4 min a pie hasta la estación de Tottenham Hale. Desayuno: preguntad en el check-in a qué hora abre el del hotel el día 1. Si abre a las 6:00–6:30, desayunad y coged el tren de las 06:33 (llega hacia las 07:08); si no, en el aeropuerto o algo comprado la víspera.',tags:['ok:Billete Stansted Express']},
@@ -1604,7 +1606,7 @@ function renderInfo(){
 
 /* ---------- Metro cerca (datos en directo de TfL) ---------- */
 const TFL='https://api.tfl.gov.uk';
-const ST={GPK:'Green Park',SKS:'South Kensington',HPC:'Hyde Park Corner',TMH:'Tottenham Hale',SJW:"St John's Wood",WSM:'Westminster',KSX:"King's Cross St Pancras",LSQ:'Leicester Square',TWH:'Tower Hill',OXC:'Oxford Circus',BST:'Baker Street'};
+const ST={GPK:'Green Park',SKS:'South Kensington',HPC:'Hyde Park Corner',TMH:'Tottenham Hale',SJW:"St John's Wood",WSM:'Westminster',KSX:"King's Cross St Pancras",LSQ:'Leicester Square',TWH:'Tower Hill',OXC:'Oxford Circus',BST:'Baker Street',WRR:'Warren Street'};
 const TL={bakerloo:'#b36305',central:'#e32017',circle:'#ffd300',district:'#00782a','hammersmith-city':'#f3a9bb',jubilee:'#a0a5a9',metropolitan:'#9b0056',northern:'#000000',piccadilly:'#003688',victoria:'#0098d4','waterloo-city':'#95cdba',elizabeth:'#6950a1',dlr:'#00a4a7',liberty:'#5d6061',lioness:'#faa61a',mildmay:'#0071fd',suffragette:'#5bbd72',weaver:'#823a62',windrush:'#ef4d5e'};
 const LIGHT={circle:1,'hammersmith-city':1,'waterloo-city':1,lioness:1};
 const LNAME={elizabeth:'Elizabeth line',dlr:'DLR','hammersmith-city':'Hammersmith & City','waterloo-city':'Waterloo & City'};
@@ -2202,7 +2204,7 @@ document.addEventListener('click',e=>{
   mx.pos=[s.ll[0],s.ll[1]];mx.where='junto a '+s.n;mx.stations=[];mx.goto=1;history.replaceState(null,'','#metro');showSheet(null);route();scrollTo(0,0)}
 });
 /* Transporte de la agenda en una o dos líneas: [línea, hasta, paradas, nota] · ['walk', min, calle] · ['note', texto] */
-const TRL={sx:['Stansted Express','#5c6670'],ga:['Tren','#d70428']};
+const TRL={sx:['Stansted Express','#5c6670'],ga:['Tren','#d70428'],b24:['Bus 24','#e1251b']};
 function trHtml(tr){return`<div class="trn2">${tr.map(s=>{
  if(s[0]==='walk')return`<span class="tw">${ic('walk','sm')}<b>${s[1]} min</b>${s[2]?` <small>${esc(s[2])}</small>`:''}</span>`;
  if(s[0]==='note')return`<span class="tn">${esc(s[1])}</span>`;
