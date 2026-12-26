@@ -928,9 +928,8 @@ body.lock .player{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) +
 .xau{flex-basis:46px}
 .xpr{font-size:11px;padding:1px 6px}
 .xlist{gap:6px}
-.xbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
-.xbar .ib{overflow:hidden;white-space:nowrap;font-size:12px;min-height:50px;padding-left:0;padding-right:0}
-.xbar .ib svg{width:20px;height:20px}
+.xbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
+.xbar .ib{overflow:hidden;white-space:nowrap;font-size:10.5px;min-height:42px;padding-left:0;padding-right:0}
 .ib{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--mut);font:700 10.5px/1.1 "Hanken Grotesk",sans-serif;cursor:pointer;min-height:44px}
 .ib span{font-size:17px;line-height:1.1}
 .ib[aria-pressed=true]{background:var(--xc);border-color:var(--xc);color:#fff}
@@ -2241,9 +2240,10 @@ function xdrawMe(){
 }
 function xlocate(center){
  if(!navigator.geolocation){xmsg('Este navegador no puede dar vuestra ubicación.');return}
- const b=$('#xbme');if(b&&!meLL)b.textContent='Buscando…';
- navigator.geolocation.getCurrentPosition(p=>{meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);if(center){ex.ref=null;ex.refN=''}const b=$('#xbme');if(b)b.innerHTML=ic('loc')+'Yo';xmsg('');xdrawMe();xlist(xvisible(!!xmap));if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
-  e=>{const b=$('#xbme');if(b)b.innerHTML=ic('loc')+'Yo';xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
+ let done=false;if(center&&!meLL)xmsg('Buscando vuestra ubicación…');
+ const tm=setTimeout(()=>{if(!done&&center)xmsg('No llega la ubicación. Si el navegador pregunta, permitidla; si no, probad otra vez.')},12000);
+ navigator.geolocation.getCurrentPosition(p=>{done=true;clearTimeout(tm);meLL=[p.coords.latitude,p.coords.longitude];meAcc=Math.min(p.coords.accuracy||0,300);if(center){ex.ref=null;ex.refN=''}const b=$('#xbme');if(b)b.innerHTML=ic('loc')+'Yo';xmsg('');xdrawMe();xlist(xvisible(!!xmap));if(center&&xmap)xmap.setView(meLL,Math.max(xmap.getZoom(),15))},
+  e=>{done=true;clearTimeout(tm);if(!center&&e.code!==1)return;xmsg(e.code===1?'Sin permiso de ubicación. Activadlo en los ajustes del navegador para esta web.':'No llega la ubicación. Probad otra vez.')},
   {enableHighAccuracy:true,maximumAge:20000,timeout:20000});
 }
 document.addEventListener('click',e=>{
